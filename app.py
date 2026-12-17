@@ -1,50 +1,43 @@
 """
-AtomAI — DPO Explorer
-======================
-Local Flask demo for the AtomAI double-perovskite-oxide search engine.
+AtomAI — DPO Explorer (v56 — PythonAnywhere Editorial Edition)
+==============================================================
+Flask web application for the AtomAI double-perovskite-oxide search engine,
+combining the v51/v52 Cloudflare server-side pagination/sorting API and
+VocabPulse v67 editorial redesign with PythonAnywhere WSGI optimizations.
 
-Data files expected (place these in the data/ folder):
-    data/dpo_database.csv
+Data files expected in data/ (lowercase on Linux/Git; DATA/ also accepted):
+    data/dpo_database.parquet   (preferred — fast, low-memory startup)
+    data/dpo_database.csv       (fallback if Parquet is absent)
     data/elements.csv
-
-dpo_database.csv columns:
-    Formula, DPO_Type, A_site_key, B_site_key, Formula_with_Oxidation_State,
-    mu, mu_a, mu_b, tolerance_factor, Band_Gap, stable, mean_confidence,
-    Material_Status
-
-    - A_site_key / B_site_key are comma-separated pairs, e.g. "Bi, Ag".
-      Order does NOT matter (Ag,Bi == Bi,Ag), so we index on a sorted tuple.
-    - Formula_with_Oxidation_State is a comma-separated list of ion labels
-      matching elements.csv's Atom_Key, e.g. "Bi3+, Ag1+, Bi5+, Ag3+".
-
-elements.csv columns:
-    Atom_Key, Element, Oxidation_State, Atomic_Number, radii,
-    Ionization_Energy, Electronegativity, Electron_Affinity, Atomic_Volume,
-    HOMO, LUMO, Zunger_Radius, Group, Period, Block, Melting_Point,
-    Boiling_Point, Thermal_Conductivity
-
-    - One row per ion (Atom_Key is the primary key, e.g. "Ag1+").
-
-PERFORMANCE NOTE
------------------
-The DPO database has 500k+ rows. Scanning it row-by-row on every search
-request would be far too slow. Instead, we build an in-memory dictionary
-index ONCE at startup, keyed by (sorted A-site tuple, sorted B-site tuple).
-Every search after that is an O(1) dictionary lookup.
 """
 
+import gc
+import math
+import mimetypes
 import os
 import re
 from collections import defaultdict
+from functools import lru_cache
 from pathlib import Path
 
 import pandas as pd
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, render_template, request, url_for
+from markupsafe import Markup, escape
 
-app = Flask(__name__)
+APP_VERSION = "v56"
 
-BASE_DIR = Path(__file__).parent
-# Accept either "data/" or "DATA/" — Linux hosts (Render) are case-sensitive.
+# Ensure 3D .glb models always get the proper glTF binary MIME type
+mimetypes.add_type("model/gltf-binary", ".glb")
+
+BASE_DIR = Path(__file__).resolve().parent
+
+app = Flask(
+    __name__,
+    template_folder=str(BASE_DIR / "templates"),
+    static_folder=str(BASE_DIR / "static"),
+)
+
+# Accept either "data/" (Git/Linux default) or "DATA/" (Windows fallback)
 DATA_DIR = next(
     (d for d in (BASE_DIR / "data", BASE_DIR / "DATA") if d.is_dir()),
     BASE_DIR / "data",
@@ -54,70 +47,72 @@ DPO_PARQUET_PATH = DATA_DIR / "dpo_database.parquet"
 ELEMENTS_PATH = DATA_DIR / "elements.csv"
 
 # ----------------------------------------------------------------------
-# Load & clean data
-#
-# MEMORY NOTES (learned the hard way on a 512MB free host):
-#
-# 1. `dpo_index` used to store {key: [full row dict, ...]} — a SECOND
-#    complete copy of the entire database as Python dict objects. Fixed:
-#    it now stores lightweight integer row positions and rows are pulled
-#    from dpo_df (the single source of truth) on demand via .iloc[].
-#
-# 2. print() is buffered when Render captures it (not a real terminal), so
-#    if the process gets SIGKILL'd mid-load, buffered lines never reach
-#    the log. Every checkpoint below is flush=True so the next attempt
-#    shows exactly which step used the memory, even if it dies.
+# Logging & memory diagnostics (flush=True for PythonAnywhere server logs)
 # ----------------------------------------------------------------------
 
 try:
     import resource
 
     def _peak_mb() -> float:
-        return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024  # KB -> MB on Linux
-except ImportError:  # resource is Unix-only; harmless no-op elsewhere
+        return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0
+except ImportError:
 
     def _peak_mb() -> float:
         return -1.0
 
 
 def _log(msg: str) -> None:
-    print(f"[AtomAI] {msg} (peak {_peak_mb():,.0f} MB)", flush=True)
+    print(f"[AtomAI {APP_VERSION}] {msg} (peak {_peak_mb():,.0f} MB)", flush=True)
 
 
-_log("Loading databases...")
+# ----------------------------------------------------------------------
+# Load & clean data (runs once when the WSGI worker starts)
+# ----------------------------------------------------------------------
+
+_log(f"Loading databases from {DATA_DIR} ...")
 
 if DPO_PARQUET_PATH.exists():
-    # Fast path: Parquet is a compressed, column-oriented binary format —
-    # dramatically faster and lower-memory to load than parsing an 80MB+
-    # CSV through pandas' text parser on every deploy/restart. Build this
-    # file locally with convert_to_parquet.py and commit it; it's what
-    # makes startup reliable on a memory-constrained free host.
-    _log(f"Loading {DPO_PARQUET_PATH.name} (fast path)...")
+    _log(f"Loading {DPO_PARQUET_PATH.name} (fast Parquet path)...")
     dpo_df = pd.read_parquet(DPO_PARQUET_PATH)
     dpo_df.columns = dpo_df.columns.str.strip()
     _log("Parquet read into memory")
-else:
-    # Fallback: parse the raw CSV directly. Works anywhere, but slower and
-    # more memory-hungry — fine for local development, not recommended for
-    # a constrained free-tier deploy. Run convert_to_parquet.py once and
-    # commit the resulting .parquet file to avoid this path in production.
+elif DPO_CSV_PATH.exists():
     _log(f"No Parquet file found — parsing {DPO_CSV_PATH.name} directly...")
     dpo_df = pd.read_csv(DPO_CSV_PATH, dtype=str, keep_default_na=False, low_memory=False)
     dpo_df.columns = dpo_df.columns.str.strip()
     for col in dpo_df.columns:
         dpo_df[col] = dpo_df[col].str.strip()
-    # Columns with a small number of repeated values compress dramatically
-    # with category dtype (pandas stores each unique string once + an
-    # integer code per row, instead of a full string per row).
     for col in ("DPO_Type", "A_site_key", "B_site_key", "Material_Status"):
         if col in dpo_df.columns:
             dpo_df[col] = dpo_df[col].astype("category")
     _log("CSV read into memory")
+else:
+    raise FileNotFoundError(
+        f"Neither {DPO_PARQUET_PATH} nor {DPO_CSV_PATH} exists. "
+        "Ensure data/dpo_database.parquet is present in your repository."
+    )
 
-# Normalize "stable" into a real boolean column regardless of whether it
-# arrived as a Parquet bool or as CSV text ("1" / "True" / etc).
+# Normalize "stable" into a real boolean column
 if dpo_df["stable"].dtype != bool:
     dpo_df["stable"] = dpo_df["stable"].astype(str).str.strip().isin(["1", "1.0", "True", "true"])
+
+# Normalize Material_Status categories ONCE at startup
+if isinstance(dpo_df["Material_Status"].dtype, pd.CategoricalDtype):
+    dpo_df["Material_Status"] = dpo_df["Material_Status"].cat.rename_categories(
+        lambda s: str(s).strip()
+    )
+else:
+    dpo_df["Material_Status"] = (
+        dpo_df["Material_Status"].astype(str).str.strip().astype("category")
+    )
+
+# Ensure numeric columns are compact float32 (reusing Parquet buffers when already numeric)
+for _num_col in ("Band_Gap", "tolerance_factor", "mu", "mu_a", "mu_b", "mean_confidence"):
+    if _num_col in dpo_df.columns:
+        if pd.api.types.is_numeric_dtype(dpo_df[_num_col]):
+            dpo_df[_num_col] = dpo_df[_num_col].astype("float32", copy=False)
+        else:
+            dpo_df[_num_col] = pd.to_numeric(dpo_df[_num_col], errors="coerce").astype("float32")
 
 elements_df = pd.read_csv(
     ELEMENTS_PATH, dtype=str, keep_default_na=False, low_memory=False
@@ -126,53 +121,41 @@ elements_df.columns = elements_df.columns.str.strip()
 for col in elements_df.columns:
     elements_df[col] = elements_df[col].str.strip()
 _log("elements.csv read into memory")
-
 _log(f"{len(dpo_df):,} DPO rows, {len(elements_df):,} element rows loaded")
 
 # ----------------------------------------------------------------------
-# Build fast lookup indexes (runs once at startup)
+# Build fast O(1) lookup index (runs once at startup)
+# Preserves non-interchangeable A/A' and B/B' site pairs while allowing
+# unordered pairs within A/A' and within B/B'.
 # ----------------------------------------------------------------------
 
 
 def site_key_tuple(raw: str) -> tuple:
-    """Turn 'Bi, Ag' into a sorted tuple ('Ag', 'Bi') so order never matters."""
-    return tuple(sorted(part.strip() for part in raw.split(",") if part.strip()))
+    """Turn 'Bi, Ag' into a sorted tuple ('Ag', 'Bi') so order within a site pair never matters."""
+    return tuple(sorted(part.strip() for part in str(raw).split(",") if part.strip()))
 
 
 _log("Building search index...")
 
-# dpo_index maps (a_key, b_key) -> list of integer row positions in dpo_df.
-# No row data is copied here — just cheap ints — so this index stays a
-# small fraction of the DataFrame's own size no matter how many rows there are.
 dpo_index = defaultdict(list)
 a_site_col = dpo_df.columns.get_loc("A_site_key")
 b_site_col = dpo_df.columns.get_loc("B_site_key")
 for pos, (a_raw, b_raw) in enumerate(
     zip(dpo_df.iloc[:, a_site_col], dpo_df.iloc[:, b_site_col])
 ):
-    a_key = site_key_tuple(a_raw)
-    b_key = site_key_tuple(b_raw)
-    dpo_index[(a_key, b_key)].append(pos)
+    dpo_index[(site_key_tuple(a_raw), site_key_tuple(b_raw))].append(pos)
 
-# A_site_key / B_site_key are only needed to build the index above — drop
-# them now to free that memory since nothing after this point uses them.
+# Free A_site_key / B_site_key immediately after indexing
 dpo_df.drop(columns=["A_site_key", "B_site_key"], inplace=True)
 
-_log("Search index built")
-
 elements_index = elements_df.set_index("Atom_Key").to_dict(orient="index")
-
-# Sorted list of unique element symbols for the search dropdowns
 element_symbols = sorted(elements_df["Element"].dropna().unique())
+total_unique_elements = int(elements_df["Element"].nunique())
 
-# Counts for the homepage stat cards
 known_count = int((dpo_df["Material_Status"] == "Known").sum())
 predicted_count = int((dpo_df["Material_Status"] == "Predicted").sum())
 
-# Pre-parsed numeric Band_Gap column (float32, not float64 — halves the
-# memory of this column with no meaningful precision loss for a band gap).
-dpo_df["_band_gap_num"] = pd.to_numeric(dpo_df["Band_Gap"], errors="coerce").astype("float32")
-
+gc.collect()
 _log(f"Index built: {len(dpo_index):,} unique site-key combinations")
 _log("Ready")
 
@@ -190,7 +173,7 @@ def normalize_symbol(raw: str) -> str:
 def lookup_atoms(formula_with_os: str) -> list:
     """Split 'Bi3+, Ag1+, Bi5+, Ag3+' into ion dicts pulled from elements.csv."""
     atoms = []
-    for atom_key in (p.strip() for p in formula_with_os.split(",")):
+    for atom_key in (p.strip() for p in str(formula_with_os).split(",")):
         if not atom_key:
             continue
         info = elements_index.get(atom_key)
@@ -206,15 +189,10 @@ def to_number(value, default=None):
         value = float(value)
     except (TypeError, ValueError):
         return default
-    # NaN survives float() successfully but isn't valid in strict JSON —
-    # the browser's response.json() throws a parse error on it. Known
-    # materials in particular have no mean_confidence (that field only
-    # applies to ML-predicted rows), so this matters a lot for that column.
-    return default if value != value else value  # value != value is True only for NaN
+    return default if value != value else value
 
 
 def format_oxidation_state(raw: str) -> str:
-    """'Ba2+, Sr2+, Ni2+, W6+' -> 'Ba<sup>2+</sup> Sr<sup>2+</sup> Ni<sup>2+</sup> W<sup>6+</sup>'."""
     parts = []
     for token in (p.strip() for p in (raw or "").split(",")):
         if not token:
@@ -229,7 +207,6 @@ def format_oxidation_state(raw: str) -> str:
 
 
 def split_dpo_type(raw: str) -> dict:
-    """'Type 1: AA\u2032BB\u2032O6' -> {'label': 'Type 1', 'pattern': 'AA\u2032BB\u2032O6'}."""
     raw = (raw or "").strip()
     if ":" in raw:
         label, pattern = raw.split(":", 1)
@@ -241,9 +218,6 @@ def split_dpo_type(raw: str) -> dict:
 
 
 def build_material_dict(row: dict) -> dict:
-    """Turn one dpo_database.csv row (dict) into the material dict every
-    template / API response uses. Shared by the site-chemistry search and
-    the band-gap range search so both stay perfectly in sync."""
     dpo_type = split_dpo_type(row["DPO_Type"])
     return {
         "Formula": row["Formula"],
@@ -267,21 +241,16 @@ app.jinja_env.filters["oxidation"] = format_oxidation_state
 
 
 # ----------------------------------------------------------------------
-# Presentation helpers (no effect on data or search logic)
+# Presentation helpers
 # ----------------------------------------------------------------------
-
-from markupsafe import Markup, escape
 
 
 def chem_formula(raw: str) -> Markup:
-    """'Sr2NiWO6' -> 'Sr<sub>2</sub>NiWO<sub>6</sub>'."""
     safe = str(escape(raw or ""))
     return Markup(re.sub(r"(\d+)", r"<sub>\1</sub>", safe))
 
 
 def sci_number(value) -> str:
-    """Display a stored numeric string compactly (max 4 decimals) without
-    changing the underlying database value."""
     try:
         v = float(value)
     except (TypeError, ValueError):
@@ -293,7 +262,6 @@ def sci_number(value) -> str:
 
 
 def dpo_pattern(raw: str) -> Markup:
-    """"AA'BB'O6" -> AA&prime;BB&prime;O<sub>6</sub>."""
     safe = str(escape((raw or "").strip().replace("'", "\u2032")))
     return Markup(re.sub(r"(\d+)", r"<sub>\1</sub>", safe))
 
@@ -303,26 +271,31 @@ app.jinja_env.filters["dpo_pattern"] = dpo_pattern
 app.jinja_env.filters["sci"] = sci_number
 
 
-# Custom PNG assets ------------------------------------------------------
-# Drop your PNG files into static/icons/ (or directly into static/).
-# A slot is matched by file name (case, spaces, dashes and underscores are
-# ignored), e.g. "Elements supported.png" fills the "stat_elements" slot.
-# If no matching file exists, a blank white box of the SAME size is shown.
+# ----------------------------------------------------------------------
+# Custom PNG assets (cached in memory to avoid repeated disk scans on NFS)
+# ----------------------------------------------------------------------
 
 ASSET_SLOTS = {
-    "stat_elements": ["Elements supported", "Elements Supported"],
-    "stat_known": ["Previously known DPOs", "Previously known", "Known DPOs"],
-    "stat_predicted": ["Predicted DPOs", "Predicted"],
-    "stat_accuracy": ["ML Prediction Accuracy", "ML accuracy", "Prediction accuracy"],
-    "flow_predict": ["AI-Based Property Prediction", "AI Based Property Prediction"],
-    "flow_database": ["Curated Materials Database", "Curated Database"],
-    "flow_search": ["Interactive Search Platform", "Interactive Search"],
-    "flow_discovery": ["New Materials Discovery", "New Material Discovery"],
-    "app_solar": ["Solar Cell Materials", "Solar Cell"],
-    "app_photo": ["Photocatalysts", "Photocatalyst"],
-    "app_pec": ["PEC Water Splitting Materials", "PEC Water Splitting", "PEC"],
-    "du_logo": ["DU"],
-    "supervisor_photo": ["Supervisor", "Imtiaz Ahmed", "Dr Imtiaz Ahmed", "Imtiaz", "Principal Investigator", "PI"],
+    "stat_elements": ("Elements supported", "Elements Supported"),
+    "stat_known": ("Previously known DPOs", "Previously known", "Known DPOs"),
+    "stat_predicted": ("Predicted DPOs", "Predicted"),
+    "stat_accuracy": ("ML Prediction Accuracy", "ML accuracy", "Prediction accuracy"),
+    "flow_predict": ("AI-Based Property Prediction", "AI Based Property Prediction"),
+    "flow_database": ("Curated Materials Database", "Curated Database"),
+    "flow_search": ("Interactive Search Platform", "Interactive Search"),
+    "flow_discovery": ("New Materials Discovery", "New Material Discovery"),
+    "app_solar": ("Solar Cell Materials", "Solar Cell"),
+    "app_photo": ("Photocatalysts", "Photocatalyst"),
+    "app_pec": ("PEC Water Splitting Materials", "PEC Water Splitting", "PEC"),
+    "du_logo": ("DU",),
+    "supervisor_photo": (
+        "Supervisor",
+        "Imtiaz Ahmed",
+        "Dr Imtiaz Ahmed",
+        "Imtiaz",
+        "Principal Investigator",
+        "PI",
+    ),
 }
 
 
@@ -330,7 +303,8 @@ def _norm(name: str) -> str:
     return re.sub(r"[^a-z0-9]", "", name.lower())
 
 
-def _find_asset(aliases):
+@lru_cache(maxsize=64)
+def _find_asset(aliases: tuple):
     wanted = {_norm(a) for a in aliases}
     for folder in (BASE_DIR / "static" / "icons", BASE_DIR / "static"):
         if not folder.is_dir():
@@ -342,14 +316,10 @@ def _find_asset(aliases):
 
 
 def asset(slot: str, kind: str, alt: str = "") -> Markup:
-    """Render a custom PNG if supplied; otherwise a blank white box that has
-    exactly the same footprint (see .asset--<kind> in style.css)."""
-    from flask import url_for
-
-    path = _find_asset(ASSET_SLOTS.get(slot, [slot]))
+    path = _find_asset(ASSET_SLOTS.get(slot, (slot,)))
     if path:
         return Markup(
-            f'<img class="asset asset--{kind}" src="{url_for("static", filename=path)}" '
+            f'<img class="asset asset--{kind}" src="{url_for("static", filename=path)}?v={APP_VERSION}" '
             f'alt="{escape(alt)}">'
         )
     return Markup(f'<span class="asset asset--{kind} asset--blank" role="presentation"></span>')
@@ -358,8 +328,10 @@ def asset(slot: str, kind: str, alt: str = "") -> Markup:
 app.jinja_env.globals["asset"] = asset
 
 
-# Editable people / contact details --------------------------------------
-# Anything wrapped in [square brackets] is a placeholder to replace later.
+# ----------------------------------------------------------------------
+# Editable people / contact details
+# ----------------------------------------------------------------------
+
 DEPT = "Department of Electrical and Electronic Engineering, University of Dhaka"
 LAB_NAME = "Materials Science Research Laboratory (MSRL)"
 SUPERVISOR = {
@@ -394,35 +366,159 @@ LAB_URL = "https://sites.google.com/view/m-s-r-l/home?authuser=0"
 
 
 # ----------------------------------------------------------------------
-# Filtering (modular — add more criteria here as needed, e.g. stability,
-# Material_Status, DPO_Type, tolerance_factor, mu... every filter just
-# narrows dpo_df in memory and reuses build_material_dict for the output).
+# Server-side filtering, sorting & pagination (Cloudflare v51/v52 parity)
 # ----------------------------------------------------------------------
 
-def filter_by_band_gap(min_v: float, max_v: float, statuses=None) -> list:
-    """Return every material whose Band_Gap falls inside [min_v, max_v].
-    Rows with missing/invalid Band_Gap are ignored. Runs entirely in memory
-    against the pre-parsed _band_gap_num column. No result cap — the
-    frontend table paginates client-side, so every match is returned.
+SORT_COLUMN_MAP = {
+    "Formula": "Formula",
+    "dpo_type_label": "DPO_Type",
+    "Band_Gap": "Band_Gap",
+    "tolerance_factor": "tolerance_factor",
+    "mu": "mu",
+    "stable": "stable",
+    "Material_Status": "Material_Status",
+    "mean_confidence": "mean_confidence",
+}
 
-    statuses: optional list restricting results to those Material_Status
-    values (e.g. ["Known"], ["Predicted"], or ["Known", "Predicted"]).
-    An empty/omitted list means no status filter — every status matches.
+
+def query_formula(A: str, Ap: str, B: str, Bp: str):
+    """Exact non-interchangeable A/A' and B/B' site lookup."""
+    A, Ap, B, Bp = (
+        normalize_symbol(A),
+        normalize_symbol(Ap),
+        normalize_symbol(B),
+        normalize_symbol(Bp),
+    )
+    submitted = {"A": A, "Ap": Ap, "B": B, "Bp": Bp}
+    if not all([A, Ap, B, Bp]):
+        return None, "Please provide all four site elements (A, A\u2032, B, B\u2032).", submitted
+
+    a_key = tuple(sorted([A, Ap]))
+    b_key = tuple(sorted([B, Bp]))
+    positions = dpo_index.get((a_key, b_key))
+    if not positions:
+        return (
+            None,
+            "No Double Perovskite Oxide was found for this combination "
+            "in the current AtomAI database. Try another set of elements.",
+            submitted,
+        )
+    materials = [build_material_dict(dpo_df.iloc[pos].to_dict()) for pos in positions]
+    return materials, None, submitted
+
+
+def filter_by_band_gap_paginated(
+    min_v: float,
+    max_v: float,
+    statuses=None,
+    page: int = 1,
+    page_size: int = 25,
+    sort_key: str = "Band_Gap",
+    sort_dir: str = "asc",
+) -> dict:
+    """Server-side paginated & sorted band-gap query.
+    Fetches page_size + 1 rows on the requested page to verify has_more while
+    only serializing the active page (<= page_size rows) to keep memory and
+    response latency low on PythonAnywhere.
     """
-    mask = dpo_df["_band_gap_num"].notna() & dpo_df["_band_gap_num"].between(min_v, max_v)
+    mask = dpo_df["Band_Gap"].notna() & dpo_df["Band_Gap"].between(min_v, max_v)
     if statuses:
-        mask &= dpo_df["Material_Status"].str.strip().isin(statuses)
-    matches = dpo_df.loc[mask]
-    materials = [
-        build_material_dict(row._asdict())
-        for row in matches.itertuples(index=False)
-    ]
-    return materials
+        mask &= dpo_df["Material_Status"].isin(statuses)
+
+    total_matches = int(mask.sum())
+    total_pages = max(1, math.ceil(total_matches / page_size)) if total_matches else 1
+    page = max(1, min(page, total_pages))
+
+    if total_matches == 0:
+        return {
+            "materials": [],
+            "total_matches": 0,
+            "total_pages": 1,
+            "page": 1,
+            "page_size": page_size,
+            "has_more": False,
+            "shown": 0,
+        }
+
+    col = SORT_COLUMN_MAP.get(sort_key, "Band_Gap")
+    ascending = sort_dir != "desc"
+
+    matched_idx = dpo_df.index[mask]
+    sorted_idx = (
+        dpo_df.loc[matched_idx, col]
+        .sort_values(ascending=ascending, kind="mergesort", na_position="last")
+        .index
+    )
+
+    offset = (page - 1) * page_size
+    probe_idx = sorted_idx[offset : offset + page_size + 1]
+    has_more = len(probe_idx) > page_size
+    page_idx = probe_idx[:page_size]
+
+    page_df = dpo_df.loc[page_idx]
+    materials = [build_material_dict(row._asdict()) for row in page_df.itertuples(index=False)]
+
+    return {
+        "materials": materials,
+        "total_matches": total_matches,
+        "total_pages": total_pages,
+        "page": page,
+        "page_size": page_size,
+        "has_more": has_more,
+        "shown": len(materials),
+    }
 
 
 # ----------------------------------------------------------------------
 # Routes
 # ----------------------------------------------------------------------
+
+
+@app.route("/api/health", methods=["GET"])
+def health():
+    return jsonify(
+        {
+            "status": "ok",
+            "version": APP_VERSION,
+            "total_materials": len(dpo_df),
+            "total_known": known_count,
+            "total_predicted": predicted_count,
+            "total_elements": total_unique_elements,
+            "data_dir": DATA_DIR.name,
+        }
+    )
+
+
+@app.route("/api/formula-search", methods=["POST"])
+def formula_search_api():
+    data = request.get_json(silent=True) or request.form
+    materials, message, submitted = query_formula(
+        data.get("A", ""),
+        data.get("Ap", ""),
+        data.get("B", ""),
+        data.get("Bp", ""),
+    )
+    if message:
+        status_code = 400 if not all(submitted.values()) else 200
+        return (
+            jsonify(
+                {
+                    "materials": [],
+                    "total_matches": 0,
+                    "message": message,
+                    "submitted": submitted,
+                }
+            ),
+            status_code,
+        )
+    return jsonify(
+        {
+            "materials": materials,
+            "total_matches": len(materials),
+            "message": None,
+            "submitted": submitted,
+        }
+    )
 
 
 @app.route("/", methods=["GET", "POST"])
@@ -432,28 +528,13 @@ def home():
     submitted = {}
 
     if request.method == "POST":
-        A = normalize_symbol(request.form.get("A", ""))
-        Ap = normalize_symbol(request.form.get("Ap", ""))
-        B = normalize_symbol(request.form.get("B", ""))
-        Bp = normalize_symbol(request.form.get("Bp", ""))
-        submitted = {"A": A, "Ap": Ap, "B": B, "Bp": Bp}
+        materials, message, submitted = query_formula(
+            request.form.get("A", ""),
+            request.form.get("Ap", ""),
+            request.form.get("B", ""),
+            request.form.get("Bp", ""),
+        )
 
-        if not all([A, Ap, B, Bp]):
-            message = "Please provide all four site elements (A, A\u2032, B, B\u2032)."
-        else:
-            a_key = tuple(sorted([A, Ap]))
-            b_key = tuple(sorted([B, Bp]))
-            positions = dpo_index.get((a_key, b_key))
-
-            if not positions:
-                message = (
-                    "No Double Perovskite Oxide was found for this combination "
-                    "in the current AtomAI database. Try another set of elements."
-                )
-            else:
-                materials = [
-                    build_material_dict(dpo_df.iloc[pos].to_dict()) for pos in positions
-                ]
     return render_template(
         "index.html",
         elements=element_symbols,
@@ -461,13 +542,14 @@ def home():
         message=message,
         submitted=submitted,
         total_materials=f"{len(dpo_df):,}",
-        total_elements=f"{elements_df['Element'].nunique():,}",
-        total_elements_raw=elements_df["Element"].nunique(),
+        total_elements=f"{total_unique_elements:,}",
+        total_elements_raw=total_unique_elements,
         total_known=known_count,
         total_predicted=predicted_count,
         supervisor=SUPERVISOR,
         researchers=RESEARCHERS,
         lab_url=LAB_URL,
+        app_version=APP_VERSION,
     )
 
 
@@ -476,40 +558,60 @@ def band_gap_search():
     data = request.get_json(silent=True) or request.form
     min_v = to_number(data.get("min"))
     max_v = to_number(data.get("max"))
+
     statuses = data.get("statuses") or []
-    if isinstance(statuses, str):  # form-encoded fallback: "Known,Predicted"
+    if isinstance(statuses, str):
         statuses = [s.strip() for s in statuses.split(",") if s.strip()]
     valid_statuses = {"Known", "Predicted"}
     statuses = [s for s in statuses if s in valid_statuses]
+
     application = data.get("application")
     if application not in ("Photocatalyst", "Solar Cell"):
         application = None
+
+    try:
+        page = max(1, int(data.get("page", 1)))
+    except (TypeError, ValueError):
+        page = 1
+
+    try:
+        page_size = max(1, min(100, int(data.get("pageSize", data.get("page_size", 25)))))
+    except (TypeError, ValueError):
+        page_size = 25
+
+    sort_key = str(data.get("sortKey", "Band_Gap"))
+    if sort_key not in SORT_COLUMN_MAP:
+        sort_key = "Band_Gap"
+    sort_dir = "desc" if str(data.get("sortDir", "asc")).lower() == "desc" else "asc"
 
     if min_v is None or max_v is None:
         return jsonify({"error": "Please provide a valid minimum and maximum band gap."}), 400
     if min_v > max_v:
         min_v, max_v = max_v, min_v
 
-    materials = filter_by_band_gap(min_v, max_v, statuses)
-    return jsonify(
+    result = filter_by_band_gap_paginated(
+        min_v,
+        max_v,
+        statuses=statuses,
+        page=page,
+        page_size=page_size,
+        sort_key=sort_key,
+        sort_dir=sort_dir,
+    )
+    result.update(
         {
-            "materials": materials,
-            "total_matches": len(materials),
-            "shown": len(materials),
             "min": min_v,
             "max": max_v,
             "statuses": statuses,
             "application": application,
+            "sortKey": sort_key,
+            "sortDir": sort_dir,
         }
     )
+    return jsonify(result)
 
 
 if __name__ == "__main__":
-    # Local dev: `python app.py` still works exactly as before (debug on,
-    # localhost only). In production a WSGI server (gunicorn, see the
-    # Procfile) imports `app` directly and this block never runs — but we
-    # still read PORT/DEBUG from the environment so a host's "run command"
-    # override or a quick `python app.py` on a server behaves safely.
     port = int(os.environ.get("PORT", 5000))
     debug_mode = os.environ.get("FLASK_DEBUG", "1") == "1"
     app.run(host="0.0.0.0", port=port, debug=debug_mode)

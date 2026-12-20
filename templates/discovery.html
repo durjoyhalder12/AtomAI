@@ -1,0 +1,439 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="page-top-bar">
+    <a href="{{ url_for('home') }}#discovery" class="btn btn--back" data-back-home data-fallback-section="discovery">&larr; Back to Home</a>
+  </div>
+
+  <section class="section-block">
+    <div class="section-outer-head">
+      <span class="segment-tag segment-tag--indigo">Discovery Workflow</span>
+      <h1 class="section-outer-title">Discover Beyond Existing Materials</h1>
+      <p class="section-outer-lede justify-text">
+        A complete vertical walkthrough of the AtomAI discovery pipeline &mdash; from machine-learning model training and 67-element dataset curation through interactive browser screening and candidate validation. Click any scientific figure to inspect it in full resolution.
+      </p>
+    </div>
+
+    <div class="card card--segment card--indigo-frame card--reading">
+      <div class="disc-jump-bar" role="navigation" aria-label="Jump to discovery stage">
+        <span class="disc-jump-bar__label">Jump to stage:</span>
+        <div class="disc-jump">
+          <a href="#disc-stage-1" class="jump-pill">01 Prediction</a>
+          <a href="#disc-stage-2" class="jump-pill">02 Curation</a>
+          <a href="#disc-stage-3" class="jump-pill">03 Exploration</a>
+          <a href="#disc-stage-4" class="jump-pill">04 Validation</a>
+        </div>
+      </div>
+
+      <!-- STAGE 01 -->
+        <article class="disc-stage" id="disc-stage-1">
+          <div class="stage-divider"><span>STAGE 01 &middot; PREDICTION</span></div>
+          <div class="stage-head">
+            {{ asset('flow_predict', 'stage', 'AI-Based Property Prediction') }}
+            <div>
+              <h3>AI-Based Property Prediction</h3>
+              <p class="stage-sub">Three-stage XGBoost cascade with feature selection and threshold tuning</p>
+            </div>
+          </div>
+
+          <p class="justify-text">
+            AtomAI applies a three-stage <strong>XGBoost</strong> machine-learning pipeline to screen hypothetical double perovskite oxide (AA&#x2032;BB&#x2032;O<sub>6</sub>) compositions prior to costly quantum-mechanical simulations or laboratory synthesis. Models are trained on a <strong>90% train / 10% test</strong> split of the labeled dataset (<em>D<sub>t</sub></em> = 4,953 compounds; 497 held-out test samples), incorporating dataset balancing (majority-class dropping and minority-class weighting), systematic feature selection via <strong>Recursive Feature Elimination (RFE)</strong> and <strong>Forward Feature Selection (FFS)</strong>, and <strong>Precision&ndash;Recall (PR) curve threshold optimization</strong> (decision threshold = 0.70) to prioritize high-confidence candidates.
+          </p>
+
+          <ul class="detail-list justify-text">
+            <li><strong>Thermodynamic &amp; Structural Stability:</strong> Classifies each candidate as <em>Stable</em> or <em>Unstable</em> to eliminate chemically implausible structures early while suppressing false positives at a calibrated 0.70 probability threshold.</li>
+            <li><strong>Electronic Band Gap (<em>E<sub>g</sub></em>):</strong> First separates narrow-gap (<em>E<sub>g</sub></em> &lt; 0.5 eV) from wide-gap (<em>E<sub>g</sub></em> &ge; 0.5 eV) oxides via classification, then estimates quantitative PBE band-gap values in electron-volts (eV) via regression.</li>
+            <li><strong>Prediction Confidence:</strong> Reports a calibrated confidence score for every ML-predicted compound so researchers can rank and filter shortlisted candidates by reliability.</li>
+            <li><strong>Geometric Formability Descriptors:</strong> Incorporates the Goldschmidt tolerance factor (<em>t</em>) alongside octahedral factors (&mu;, &mu;<sub>a</sub>, &mu;<sub>b</sub>) and symmetric/antisymmetric site-pair features derived from constituent ionic properties.</li>
+          </ul>
+
+          <!-- Interactive 3-Model Switcher -->
+          <div class="model-switcher" role="tablist" aria-label="XGBoost model results">
+            <button type="button" class="model-tab is-active" role="tab" aria-selected="true" data-model-tab="stability">Stability Classifier</button>
+            <button type="button" class="model-tab" role="tab" aria-selected="false" data-model-tab="bg-classifier">Band-Gap Classifier</button>
+            <button type="button" class="model-tab" role="tab" aria-selected="false" data-model-tab="bg-regressor">Band-Gap Regressor</button>
+          </div>
+
+          <!-- Model 1: Stability Classifier -->
+          <div class="model-panel is-active" data-model-panel="stability" role="tabpanel">
+            <div class="model-meta">
+              <div class="model-meta__text">
+                <h4>Stability Classification Model (XGBoost)</h4>
+                <p class="justify-text">
+                  Forward Feature Selection (FFS) selected <strong>38 features</strong> (outperforming 39-feature RFE with higher cross-validated F1 stability). Operating at a PR-tuned threshold of <strong>0.70</strong> yields <strong>0.97 test precision</strong> (only 8 false positives out of 270 predicted stable compounds), with <strong>ROC AUC = 0.97</strong> and <strong>PR AUC = 0.98</strong>.
+                </p>
+              </div>
+              <div class="table-scroll compact-table-wrap">
+                <table class="compact-table">
+                  <thead>
+                    <tr><th class="t-left">Metric</th><th>Train (90%)</th><th>Test (10%)</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="t-left">Accuracy</td><td>0.98</td><td>0.89</td></tr>
+                    <tr><td class="t-left">Precision</td><td>0.98</td><td>0.97</td></tr>
+                    <tr><td class="t-left">F1-Score</td><td>0.99</td><td>0.91</td></tr>
+                    <tr><td class="t-left">Recall</td><td>0.99</td><td>0.86</td></tr>
+                    <tr><td class="t-left">ROC / PR AUC</td><td>&mdash;</td><td>0.97 / 0.98</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="fig-grid" data-lightbox-group="stability">
+              <figure class="fig-card">
+                <div class="fig-frame"><img src="{{ url_for('static', filename='discovery/stab_confusion.png') }}?v={{ app_version }}" alt="Stability Classifier Confusion Matrix" loading="lazy" data-zoom></div>
+                <figcaption class="justify-text"><strong>Confusion Matrix (Test, n = 497):</strong> 185 TN, 8 FP, 42 FN, and 262 TP at threshold = 0.70.</figcaption>
+              </figure>
+              <figure class="fig-card">
+                <div class="fig-frame"><img src="{{ url_for('static', filename='discovery/stab_roc.png') }}?v={{ app_version }}" alt="Stability Classifier ROC Curve" loading="lazy" data-zoom></div>
+                <figcaption class="justify-text"><strong>ROC Curve (Test):</strong> Achieves ROC AUC = 0.97 with the operating point marked at threshold = 0.70.</figcaption>
+              </figure>
+              <figure class="fig-card">
+                <div class="fig-frame"><img src="{{ url_for('static', filename='discovery/stab_pr.png') }}?v={{ app_version }}" alt="Stability Classifier Precision-Recall Curve" loading="lazy" data-zoom></div>
+                <figcaption class="justify-text"><strong>Precision&ndash;Recall Curve (Test):</strong> PR AUC = 0.98; threshold = 0.70 locks in 0.97 precision.</figcaption>
+              </figure>
+              <figure class="fig-card">
+                <div class="fig-frame"><img src="{{ url_for('static', filename='discovery/stab_ffs_38.png') }}?v={{ app_version }}" alt="Stability Classifier Forward Feature Selection" loading="lazy" data-zoom></div>
+                <figcaption class="justify-text"><strong>Forward Feature Selection (Selected):</strong> Peak mean CV F1-score attained with 38 features.</figcaption>
+              </figure>
+              <figure class="fig-card">
+                <div class="fig-frame"><img src="{{ url_for('static', filename='discovery/stab_rfe_39.png') }}?v={{ app_version }}" alt="Stability Classifier Recursive Feature Elimination" loading="lazy" data-zoom></div>
+                <figcaption class="justify-text"><strong>Recursive Feature Elimination:</strong> Comparison curve selecting 39 features before choosing FFS.</figcaption>
+              </figure>
+              <figure class="fig-card">
+                <div class="fig-frame"><img src="{{ url_for('static', filename='discovery/stab_feat_imp.png') }}?v={{ app_version }}" alt="Stability Classifier Feature Importance" loading="lazy" data-zoom></div>
+                <figcaption class="justify-text"><strong>Top-15 Feature Importance:</strong> Gain-based ranking led by A/A&#x2032; valence, B-site ionization energy, and atomic volume.</figcaption>
+              </figure>
+              <figure class="fig-card">
+                <div class="fig-frame"><img src="{{ url_for('static', filename='discovery/stab_shap_imp.png') }}?v={{ app_version }}" alt="Stability Classifier SHAP Importance" loading="lazy" data-zoom></div>
+                <figcaption class="justify-text"><strong>SHAP Feature Importance:</strong> Mean |SHAP| values confirming B_IE+, B_Volume+, and B_EA+ as dominant drivers.</figcaption>
+              </figure>
+              <figure class="fig-card">
+                <div class="fig-frame"><img src="{{ url_for('static', filename='discovery/stab_shap_summary.png') }}?v={{ app_version }}" alt="Stability Classifier SHAP Summary Plot" loading="lazy" data-zoom></div>
+                <figcaption class="justify-text"><strong>SHAP Summary Plot:</strong> Directional impact of the top 15 descriptors on predicted stability probability.</figcaption>
+              </figure>
+              <figure class="fig-card">
+                <div class="fig-frame"><img src="{{ url_for('static', filename='discovery/stab_learning.png') }}?v={{ app_version }}" alt="Stability Classifier Learning Curves" loading="lazy" data-zoom></div>
+                <figcaption class="justify-text"><strong>Learning Curves:</strong> Training and validation F1-score progression across increasing training set sizes.</figcaption>
+              </figure>
+              <figure class="fig-card">
+                <div class="fig-frame"><img src="{{ url_for('static', filename='discovery/stab_reliability.png') }}?v={{ app_version }}" alt="Stability Classifier Reliability Analysis" loading="lazy" data-zoom></div>
+                <figcaption class="justify-text"><strong>Reliability Analysis:</strong> Error rate drops sharply above 0.75 confidence and approaches zero in the 0.95&ndash;1.00 bin (n = 312).</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <!-- Model 2: Band-Gap Classifier -->
+          <div class="model-panel" data-model-panel="bg-classifier" role="tabpanel" hidden>
+            <div class="model-meta">
+              <div class="model-meta__text">
+                <h4>Band-Gap Classification Model (XGBoost)</h4>
+                <p class="justify-text">
+                  Separates narrow-gap (<em>E<sub>g</sub></em> &lt; 0.5 eV) from wide-gap (<em>E<sub>g</sub></em> &ge; 0.5 eV) compounds using <strong>48 features selected via RFE</strong> (compared against 27-feature FFS). Consistent with the held-out confusion matrix (306 narrow / 191 wide, 61.6% / 38.4%), <em>D<sub>t</sub></em> splits into <strong>3,025 narrow-gap (61.1%)</strong> and <strong>1,928 wide-gap (38.9%)</strong> oxides. At threshold = 0.70, test accuracy reaches <strong>0.93</strong> with <strong>ROC AUC = 0.98</strong> and <strong>PR AUC = 0.97</strong>.
+                </p>
+              </div>
+              <div class="table-scroll compact-table-wrap">
+                <table class="compact-table">
+                  <thead>
+                    <tr><th class="t-left">Metric</th><th>Train (90%)</th><th>Test (10%)</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="t-left">Accuracy</td><td>0.99</td><td>0.93</td></tr>
+                    <tr><td class="t-left">Precision</td><td>0.99</td><td>0.94</td></tr>
+                    <tr><td class="t-left">F1-Score</td><td>0.98</td><td>0.90</td></tr>
+                    <tr><td class="t-left">Recall</td><td>0.99</td><td>0.86</td></tr>
+                    <tr><td class="t-left">ROC / PR AUC</td><td>&mdash;</td><td>0.98 / 0.97</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="fig-grid" data-lightbox-group="bg-classifier">
+              <figure class="fig-card">
+                <div class="fig-frame"><img src="{{ url_for('static', filename='discovery/bgc_confusion.png') }}?v={{ app_version }}" alt="Band-Gap Classifier Confusion Matrix" loading="lazy" data-zoom></div>
+                <figcaption class="justify-text"><strong>Confusion Matrix (Test, n = 497):</strong> 296 TN, 10 FP, 26 FN, and 165 TP at threshold = 0.70.</figcaption>
+              </figure>
+              <figure class="fig-card">
+                <div class="fig-frame"><img src="{{ url_for('static', filename='discovery/bgc_roc.png') }}?v={{ app_version }}" alt="Band-Gap Classifier ROC Curve" loading="lazy" data-zoom></div>
+                <figcaption class="justify-text"><strong>ROC Curve (Test):</strong> ROC AUC = 0.98 demonstrating strong separation across the 0.5 eV boundary.</figcaption>
+              </figure>
+              <figure class="fig-card">
+                <div class="fig-frame"><img src="{{ url_for('static', filename='discovery/bgc_pr.png') }}?v={{ app_version }}" alt="Band-Gap Classifier Precision-Recall Curve" loading="lazy" data-zoom></div>
+                <figcaption class="justify-text"><strong>Precision&ndash;Recall Curve (Test):</strong> PR AUC = 0.97; threshold = 0.70 achieves 0.94 precision.</figcaption>
+              </figure>
+              <figure class="fig-card">
+                <div class="fig-frame"><img src="{{ url_for('static', filename='discovery/bgc_rfe_48.png') }}?v={{ app_version }}" alt="Band-Gap Classifier RFE" loading="lazy" data-zoom></div>
+                <figcaption class="justify-text"><strong>Recursive Feature Elimination (Selected):</strong> Optimal subset of 48 features by mean CV F1-score.</figcaption>
+              </figure>
+              <figure class="fig-card">
+                <div class="fig-frame"><img src="{{ url_for('static', filename='discovery/bgc_ffs_27.png') }}?v={{ app_version }}" alt="Band-Gap Classifier FFS" loading="lazy" data-zoom></div>
+                <figcaption class="justify-text"><strong>Forward Feature Selection:</strong> Comparison curve selecting 27 features alongside the chosen RFE subset.</figcaption>
+              </figure>
+              <figure class="fig-card">
+                <div class="fig-frame"><img src="{{ url_for('static', filename='discovery/bgc_feat_imp.png') }}?v={{ app_version }}" alt="Band-Gap Classifier Feature Importance" loading="lazy" data-zoom></div>
+                <figcaption class="justify-text"><strong>Top-15 Feature Importance:</strong> Led by A&#x2032;_Valence, B_Volume+, B_HOMO+, and Mendeleev number terms.</figcaption>
+              </figure>
+              <figure class="fig-card">
+                <div class="fig-frame"><img src="{{ url_for('static', filename='discovery/bgc_shap_imp.png') }}?v={{ app_version }}" alt="Band-Gap Classifier SHAP Importance" loading="lazy" data-zoom></div>
+                <figcaption class="justify-text"><strong>SHAP Feature Importance:</strong> Mean |SHAP| ranking highlighting B-site volume and A-site ionic radius.</figcaption>
+              </figure>
+              <figure class="fig-card">
+                <div class="fig-frame"><img src="{{ url_for('static', filename='discovery/bgc_shap_summary.png') }}?v={{ app_version }}" alt="Band-Gap Classifier SHAP Summary Plot" loading="lazy" data-zoom></div>
+                <figcaption class="justify-text"><strong>SHAP Summary Plot:</strong> Shows how each top descriptor shifts classification toward narrow or wide band gaps.</figcaption>
+              </figure>
+              <figure class="fig-card">
+                <div class="fig-frame"><img src="{{ url_for('static', filename='discovery/bgc_learning.png') }}?v={{ app_version }}" alt="Band-Gap Classifier Learning Curves" loading="lazy" data-zoom></div>
+                <figcaption class="justify-text"><strong>Learning Curves:</strong> Validation F1 rises steadily toward ~0.88 with expanding training samples.</figcaption>
+              </figure>
+              <figure class="fig-card">
+                <div class="fig-frame"><img src="{{ url_for('static', filename='discovery/bgc_reliability.png') }}?v={{ app_version }}" alt="Band-Gap Classifier Error Rate vs Confidence" loading="lazy" data-zoom></div>
+                <figcaption class="justify-text"><strong>Error Rate vs. Confidence:</strong> Negligible error in the 0.95&ndash;1.00 confidence bin (n = 271).</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <!-- Model 3: Band-Gap Regressor -->
+          <div class="model-panel" data-model-panel="bg-regressor" role="tabpanel" hidden>
+            <div class="model-meta">
+              <div class="model-meta__text">
+                <h4>Band-Gap Regression Model (XGBoost)</h4>
+                <p class="justify-text">
+                  Predicts quantitative PBE band-gap values (eV) for wide-gap candidates using <strong>29 features selected via FFS</strong> (compared against 42-feature RFE). On the 10% held-out test split, the regressor achieves <strong><em>R</em><sup>2</sup> = 0.88</strong>, <strong>MAE = 0.20 eV</strong>, and <strong>RMSE = 0.30 eV</strong>.
+                </p>
+              </div>
+              <div class="table-scroll compact-table-wrap">
+                <table class="compact-table">
+                  <thead>
+                    <tr><th class="t-left">Metric</th><th>Train (90%)</th><th>Test (10%)</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="t-left"><em>R</em><sup>2</sup></td><td>0.98*</td><td>0.88</td></tr>
+                    <tr><td class="t-left">MAE (eV)</td><td>0.07</td><td>0.20</td></tr>
+                    <tr><td class="t-left">RMSE (eV)</td><td>0.10</td><td>0.30</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="footnote justify-text">*Train parity plot reports <em>R</em><sup>2</sup> = 0.98 (summary table reported 0.99).</p>
+
+            <div class="fig-grid" data-lightbox-group="bg-regressor">
+              <figure class="fig-card">
+                <div class="fig-frame"><img src="{{ url_for('static', filename='discovery/bgr_parity_test.png') }}?v={{ app_version }}" alt="Band-Gap Regressor Test Parity Plot" loading="lazy" data-zoom></div>
+                <figcaption class="justify-text"><strong>Parity Plot (Test Set):</strong> Predicted vs. actual PBE band gap achieving <em>R</em><sup>2</sup> = 0.88 across 0.5&ndash;4.1 eV.</figcaption>
+              </figure>
+              <figure class="fig-card">
+                <div class="fig-frame"><img src="{{ url_for('static', filename='discovery/bgr_parity_train.png') }}?v={{ app_version }}" alt="Band-Gap Regressor Train Parity Plot" loading="lazy" data-zoom></div>
+                <figcaption class="justify-text"><strong>Parity Plot (Train Set):</strong> Tight agreement along the ideal parity line with <em>R</em><sup>2</sup> = 0.98.</figcaption>
+              </figure>
+              <figure class="fig-card">
+                <div class="fig-frame"><img src="{{ url_for('static', filename='discovery/bgr_ffs_29.png') }}?v={{ app_version }}" alt="Band-Gap Regressor FFS" loading="lazy" data-zoom></div>
+                <figcaption class="justify-text"><strong>Forward Feature Selection (Selected):</strong> Optimal mean CV <em>R</em><sup>2</sup> achieved at 29 features.</figcaption>
+              </figure>
+              <figure class="fig-card">
+                <div class="fig-frame"><img src="{{ url_for('static', filename='discovery/bgr_rfe_42.png') }}?v={{ app_version }}" alt="Band-Gap Regressor RFE" loading="lazy" data-zoom></div>
+                <figcaption class="justify-text"><strong>Recursive Feature Elimination:</strong> Comparison curve peaking at 42 features.</figcaption>
+              </figure>
+              <figure class="fig-card">
+                <div class="fig-frame"><img src="{{ url_for('static', filename='discovery/bgr_feat_imp.png') }}?v={{ app_version }}" alt="Band-Gap Regressor Feature Importance" loading="lazy" data-zoom></div>
+                <figcaption class="justify-text"><strong>Top-15 Feature Importance:</strong> Dominated by B&#x2032;_Valence, B-site thermal conductivity, and electronegativity differences.</figcaption>
+              </figure>
+              <figure class="fig-card">
+                <div class="fig-frame"><img src="{{ url_for('static', filename='discovery/bgr_learning.png') }}?v={{ app_version }}" alt="Band-Gap Regressor Learning Curves" loading="lazy" data-zoom></div>
+                <figcaption class="justify-text"><strong>Learning Curves:</strong> Validation <em>R</em><sup>2</sup> climbs smoothly past 0.81 as training samples increase.</figcaption>
+              </figure>
+              <figure class="fig-card">
+                <div class="fig-frame"><img src="{{ url_for('static', filename='discovery/bgr_shap_imp.png') }}?v={{ app_version }}" alt="Band-Gap Regressor SHAP Importance" loading="lazy" data-zoom></div>
+                <figcaption class="justify-text"><strong>SHAP Feature Importance:</strong> B_Volume&minus;, B_Thermal_Conductivity&minus;, and A-site electronegativity lead predictions.</figcaption>
+              </figure>
+              <figure class="fig-card">
+                <div class="fig-frame"><img src="{{ url_for('static', filename='discovery/bgr_shap_summary.png') }}?v={{ app_version }}" alt="Band-Gap Regressor SHAP Summary Plot" loading="lazy" data-zoom></div>
+                <figcaption class="justify-text"><strong>SHAP Summary Plot:</strong> Positive and negative descriptor contributions to predicted band gap (eV).</figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <!-- STAGE 02 -->
+        <article class="disc-stage" id="disc-stage-2">
+          <div class="stage-divider"><span>STAGE 02 &middot; CURATION</span></div>
+          <div class="stage-head">
+            {{ asset('flow_database', 'stage', 'Curated Materials Database') }}
+            <div>
+              <h3>Curated Materials Database</h3>
+              <p class="stage-sub">67 candidate elements, combinatorial filtering, and 52 ML-ready descriptors</p>
+            </div>
+          </div>
+
+          <p class="justify-text">
+            Candidate compositions are constructed from <strong>67 elements</strong> spanning Alkali &amp; Alkaline Earth metals, Transition Metals, Metalloids, and Rare Earths across 135 oxidation-state-resolved ion entries. Starting from <strong>2,321,277</strong> initial <em>A/A&#x2032;</em> and <em>B/B&#x2032;</em> combinations, charge-neutrality and geometric formability filtering yields <strong>819,384</strong> valid double perovskite oxides across three ordering families. Input descriptors were compiled using <strong>Pymatgen and Talapatra (2023)</strong> (819,384 &times; 150), while target properties were collected from the <strong>Materials Project and Talapatra (2023)</strong> (819,384 &times; 152).
+          </p>
+
+          <figure class="fig-card fig-card--wide" data-lightbox-group="curation">
+            <div class="fig-frame"><img src="{{ url_for('static', filename='discovery/periodic_table_67.png') }}?v={{ app_version }}" alt="Periodic table of 67 candidate elements for DPO compositions" loading="lazy" data-zoom></div>
+            <figcaption class="justify-text"><strong>Selected 67 Candidate Elements:</strong> Color-coded periodic table highlighting the Alkali &amp; Alkaline Earth, Transition Metal, Metalloid, and Rare Earth elements included for double perovskite oxide composition generation (click to enlarge).</figcaption>
+          </figure>
+
+          <h4 class="sub-label">Dataset Generation &amp; Split Funnel</h4>
+          <div class="funnel-row">
+            <div class="funnel-step">
+              <span class="funnel-step__num">67</span>
+              <span class="funnel-step__lbl">Candidate Elements</span>
+            </div>
+            <div class="funnel-step">
+              <span class="funnel-step__num">2,321,277</span>
+              <span class="funnel-step__lbl">Initial Combinations</span>
+            </div>
+            <div class="funnel-step funnel-step--accent">
+              <span class="funnel-step__num">819,384</span>
+              <span class="funnel-step__lbl">Valid DPOs (Neutral + Geometric)</span>
+            </div>
+            <div class="funnel-step">
+              <span class="funnel-step__num">4,953</span>
+              <span class="funnel-step__lbl">Labeled <em>D<sub>t</sub></em> (&times; 152)</span>
+            </div>
+            <div class="funnel-step">
+              <span class="funnel-step__num">814,431</span>
+              <span class="funnel-step__lbl">Unlabeled <em>D<sub>p</sub></em> (&times; 150)</span>
+            </div>
+          </div>
+
+          <h4 class="sub-label">Feature Engineering Pipeline</h4>
+          <div class="funnel-row funnel-row--4">
+            <div class="funnel-step">
+              <span class="funnel-step__num">150</span>
+              <span class="funnel-step__lbl">Raw Input Features</span>
+            </div>
+            <div class="funnel-step">
+              <span class="funnel-step__num">66</span>
+              <span class="funnel-step__lbl">After Low-Utility &amp; Missing Drop</span>
+            </div>
+            <div class="funnel-step">
+              <span class="funnel-step__num">55</span>
+              <span class="funnel-step__lbl">Symmetric / Antisymmetric Features</span>
+            </div>
+            <div class="funnel-step funnel-step--accent">
+              <span class="funnel-step__num">52</span>
+              <span class="funnel-step__lbl">Final ML-Ready Features</span>
+            </div>
+          </div>
+
+          <ul class="detail-list justify-text">
+            <li><strong>Three DPO Structural Types (819,384 Total):</strong> Type 1 (AA&#x2032;BB&#x2032;O<sub>6</sub>): <strong>777,509</strong>; Type 2 (A<sub>2</sub>BB&#x2032;O<sub>6</sub>): <strong>27,240</strong>; Type 3 (AA&#x2032;B<sub>2</sub>O<sub>6</sub>): <strong>14,635</strong> — all verified for charge balance and geometric tolerance.</li>
+            <li><strong>Rich Ionic Metadata:</strong> Links each compound&rsquo;s four ions to elemental properties including ionic radius, electronegativity, ionization energy, electron affinity, atomic volume, HOMO/LUMO energies, Zunger radius, group, period, block, melting/boiling points, and thermal conductivity.</li>
+            <li><strong>Live Web Database Sync:</strong> The interactive AtomAI platform serves the curated production snapshot loaded directly from compressed Apache Parquet (<code>dpo_database.parquet</code>) and <code>elements.csv</code> — currently indexing <strong>{{ total_materials }}</strong> DPOs (<strong>{{ '{:,}'.format(total_known) }}</strong> Known and <strong>{{ '{:,}'.format(total_predicted) }}</strong> ML-Predicted) for fast, low-memory querying.</li>
+          </ul>
+        </article>
+
+        <!-- STAGE 03 -->
+        <article class="disc-stage" id="disc-stage-3">
+          <div class="stage-divider"><span>STAGE 03 &middot; EXPLORATION</span></div>
+          <div class="stage-head">
+            {{ asset('flow_search', 'stage', 'Interactive Search Platform') }}
+            <div>
+              <h3>Interactive Search Platform</h3>
+              <p class="stage-sub">Instant indexed lookup and server-side property screening</p>
+            </div>
+          </div>
+
+          <p class="justify-text">
+            Researchers can navigate the entire catalog directly in the browser without writing database scripts, using two dedicated, gated workflows inside the <strong>Find Compositions</strong> gateway above. Both pathways share a unified rendering engine so every retrieved compound presents consistent chemical notation, stability flags, and ionic composition tables.
+          </p>
+
+          <ul class="detail-list justify-text">
+            <li><strong>Search by Formula:</strong> Performs exact <em>O</em>(1) in-memory indexed lookups using <em>A</em>, <em>A&#x2032;</em>, <em>B</em>, and <em>B&#x2032;</em> site elements. Ordering within a pair is ignored (Ag/Bi = Bi/Ag), while <em>A/A&#x2032;</em> and <em>B/B&#x2032;</em> sublattices remain strictly distinct.</li>
+            <li><strong>Search by Properties:</strong> Filters compounds by minimum and maximum band gap (eV), optional target application (<em>Photocatalyst</em> or <em>Solar Cell</em>), and independent <em>Known</em> / <em>Predicted</em> status toggles.</li>
+            <li><strong>Server-Side Sorting &amp; Pagination:</strong> Sorts across the full matching slice by formula, DPO type, band gap, tolerance factor, octahedral factor (&mu;), stability, status, or confidence, streaming 25 rows per page for rapid response times and minimal memory overhead.</li>
+            <li><strong>Detailed Compound Modal:</strong> Clicking any row opens a complete profile containing formatted oxidation-state ions, structural descriptors, confidence score, and the 12-column per-site ionic composition table.</li>
+          </ul>
+
+          <div class="stage-cta">
+            <a href="{{ url_for('compositions_formula') }}" class="btn btn--teal" data-expand-transition="Search by Formula" data-expand-sub="Preparing 4-site lookup workspace…" data-expand-accent="teal">Open Formula Search &rarr;</a>
+            <a href="{{ url_for('compositions_properties') }}" class="btn btn--cobalt" data-expand-transition="Search by Properties" data-expand-sub="Loading band-gap screening filters…" data-expand-accent="cobalt">Open Property Search &rarr;</a>
+          </div>
+        </article>
+
+        <!-- STAGE 04 -->
+        <article class="disc-stage" id="disc-stage-4">
+          <div class="stage-divider"><span>STAGE 04 &middot; VALIDATION</span></div>
+          <div class="stage-head">
+            {{ asset('flow_discovery', 'stage', 'New Materials Discovery') }}
+            <div>
+              <h3>New Materials Discovery</h3>
+              <p class="stage-sub">Down-selecting 814,431 candidates to validated synthesis targets</p>
+            </div>
+          </div>
+
+          <p class="justify-text">
+            Rather than replacing physics or laboratory experimentation, AtomAI narrows hundreds of thousands of hypothetical oxides down to a focused shortlist of high-potential candidates ready for rigorous verification. Running the complete <strong>814,431</strong> unlabeled dataset (<em>D<sub>p</sub></em>) through the finalized cascade produced <strong>15,523</strong> stable, wide-band-gap oxides spanning <strong>[0.40, 3.81] eV</strong>, ultimately converging on <strong>376</strong> photocatalyst candidates and a top shortlist of <strong>14</strong> ultra-high-confidence oxides (&ge; 98%), exemplified by <strong>Sr<sub>2</sub>NiWO<sub>6</sub></strong>.
+          </p>
+
+          <h4 class="sub-label">Candidate Screening Funnel</h4>
+          <div class="funnel-row funnel-row--7">
+            <div class="funnel-step">
+              <span class="funnel-step__num">814,431</span>
+              <span class="funnel-step__lbl"><em>D<sub>p</sub></em> Input</span>
+            </div>
+            <div class="funnel-step">
+              <span class="funnel-step__num">403,008</span>
+              <span class="funnel-step__lbl">Stable</span>
+            </div>
+            <div class="funnel-step">
+              <span class="funnel-step__num">15,523</span>
+              <span class="funnel-step__lbl">Wide Bandgap</span>
+            </div>
+            <div class="funnel-step">
+              <span class="funnel-step__num">516</span>
+              <span class="funnel-step__lbl">Conf. &ge; 95%</span>
+            </div>
+            <div class="funnel-step">
+              <span class="funnel-step__num">376</span>
+              <span class="funnel-step__lbl">Photocatalyst</span>
+            </div>
+            <div class="funnel-step">
+              <span class="funnel-step__num">14</span>
+              <span class="funnel-step__lbl">Conf. &ge; 98%</span>
+            </div>
+            <div class="funnel-step funnel-step--accent">
+              <span class="funnel-step__num">Sr<sub>2</sub>NiWO<sub>6</sub></span>
+              <span class="funnel-step__lbl">Featured Case</span>
+            </div>
+          </div>
+
+          <div class="val-split">
+            <div class="table-scroll compact-table-wrap">
+              <table class="compact-table">
+                <thead>
+                  <tr><th class="t-left">Prediction Stage</th><th>Count / Value</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="t-left">Unlabeled Input (<em>D<sub>p</sub></em>)</td><td>814,431</td></tr>
+                  <tr><td class="t-left">Predicted Stable</td><td>403,008</td></tr>
+                  <tr><td class="t-left">Wide Bandgap (<em>E<sub>g</sub></em> &ge; 0.5 eV)</td><td>15,523</td></tr>
+                  <tr><td class="t-left">Predicted Band-Gap Range</td><td>[0.40, 3.81] eV</td></tr>
+                  <tr><td class="t-left">High Confidence (&ge; 95%)</td><td>516</td></tr>
+                  <tr><td class="t-left">Photocatalyst (CBM/VBM)</td><td>376</td></tr>
+                  <tr><td class="t-left">Top Shortlist (Conf. &ge; 98%)</td><td>14</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <figure class="fig-card" data-lightbox-group="validation">
+              <div class="fig-frame"><img src="{{ url_for('static', filename='discovery/bandgap_distribution.png') }}?v={{ app_version }}" alt="Distribution of Predicted Band Gaps (n=15,523)" loading="lazy" data-zoom></div>
+              <figcaption class="justify-text"><strong>Distribution of Predicted Band Gaps (n = 15,523):</strong> Peaked in the visible-light absorption region (~1.3&ndash;2.2 eV), highlighting prime solar and photocatalytic candidates.</figcaption>
+            </figure>
+          </div>
+
+          <ul class="detail-list justify-text">
+            <li><strong>Application-Driven Shortlisting:</strong> Isolates stable, high-confidence candidates with band gaps and conduction/valence band-edge (CBM/VBM) alignments suited for solar cells, photocatalysis, and photoelectrochemical (PEC) water splitting.</li>
+            <li><strong>First-Principles Validation:</strong> Directs follow-up computational studies (such as DFT structural relaxation, electronic band structure, density of states, and phonon/vibrational stability checks) toward top-ranked candidates first.</li>
+            <li><strong>Experimental Synthesis Guidance:</strong> Prioritizes viable, charge-balanced chemistries with favorable geometric descriptors &mdash; such as Sr<sub>2</sub>NiWO<sub>6</sub> &mdash; to reduce trial-and-error time, reagent cost, and characterization overhead.</li>
+            <li><strong>Continuous Expansion:</strong> As newly validated oxides are confirmed and upcoming material families (Double Perovskite Halides, MXenes, and MOFs) are integrated, AtomAI evolves into a broader multi-family discovery hub.</li>
+          </ul>
+        </article>
+    </div>
+  </section>
+
+  <div class="page-bottom-bar">
+    <a href="{{ url_for('home') }}#discovery" class="btn btn--back" data-back-home data-fallback-section="discovery">&larr; Back to Home</a>
+  </div>
+{% endblock %}

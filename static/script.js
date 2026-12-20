@@ -1,14 +1,463 @@
-/* AtomAI v56 — Editorial UI + Server-Side Paginated & Sorted Search */
+/* AtomAI v61 — Single-Flow Scrollspy, Gliding Tab Indicator, Animated Expand Transitions & Lightbox */
 (function () {
   "use strict";
 
-  /* -------------------------------------------------------------
-     1. Theme switch (light / dark)
-     ------------------------------------------------------------- */
   const root = document.documentElement;
+  const body = document.body;
+  const isHome = body.classList.contains("is-home");
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const EXPAND_DURATION_MS = 1600;
+  const MIN_SEARCH_LOAD_MS = reduceMotion ? 0 : 480;
+
+  function showSearchLoading(container, label, accent) {
+    if (!container) return;
+    container.classList.remove("is-fade-in");
+    const cls = accent === "teal" ? "search-loading search-loading--teal" : "search-loading";
+    container.innerHTML = `<div class="${cls}" role="status"><span class="search-loading__spinner" aria-hidden="true"></span><p class="search-loading__text">${label}</p></div>`;
+  }
+
+  function triggerResultFade(container) {
+    if (!container || reduceMotion) return;
+    container.classList.remove("is-fade-in");
+    void container.offsetWidth;
+    container.classList.add("is-fade-in");
+  }
+
+  function waitMinDelay(startTs) {
+    const elapsed = performance.now() - startTs;
+    const rem = MIN_SEARCH_LOAD_MS - elapsed;
+    return rem > 0 ? new Promise((r) => setTimeout(r, rem)) : Promise.resolve();
+  }
+  const BACK_DURATION_MS = 280;
+  let isNavigating = false;
+
+  const ptOverlay = document.getElementById("pageTransitionOverlay");
+  const ptTitle = document.getElementById("ptTitle");
+  const ptSub = document.getElementById("ptSub");
+  const ptBar = document.getElementById("ptBar");
+
+  /* -------------------------------------------------------------
+     0. Gliding Topbar Indicator + Scrollspy + Tab Navigation
+     ------------------------------------------------------------- */
+  const navToggle = document.getElementById("navToggle");
+  const navLinksEl = document.getElementById("navLinks");
+  const navIndicator = document.getElementById("navIndicator");
+  const navTabs = navLinksEl ? Array.from(navLinksEl.querySelectorAll(".nav-tab[data-nav]")) : [];
+
+  function setNav(open) {
+    if (!navToggle || !navLinksEl) return;
+    navLinksEl.classList.toggle("is-open", open);
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function positionIndicator(tabEl, animate) {
+    if (!navIndicator || !navLinksEl || !tabEl) return;
+    if (window.innerWidth <= 920) return;
+    const x = tabEl.offsetLeft;
+    const w = tabEl.offsetWidth;
+    if (!animate) {
+      navIndicator.classList.remove("is-animated");
+    } else if (!reduceMotion) {
+      navIndicator.classList.add("is-animated");
+    }
+    navIndicator.style.width = w + "px";
+    navIndicator.style.transform = `translate3d(${x}px, calc(-50% - 1px), 0)`;
+    navIndicator.style.opacity = "1";
+    navLinksEl.classList.add("has-indicator");
+    if (!animate && !reduceMotion) {
+      // Force layout commit before enabling smooth gliding
+      void navIndicator.offsetWidth;
+      navIndicator.classList.add("is-animated");
+    }
+  }
+
+  function setActiveTab(key, animate = true) {
+    let matched = null;
+    navTabs.forEach((t) => {
+      const isActive = t.dataset.nav === key;
+      t.classList.toggle("active", isActive);
+      if (isActive) {
+        t.setAttribute("aria-current", "page");
+        matched = t;
+      } else {
+        t.removeAttribute("aria-current");
+      }
+    });
+    if (matched) positionIndicator(matched, animate);
+  }
+
+  if (navToggle && navLinksEl) {
+    navToggle.addEventListener("click", () => setNav(!navLinksEl.classList.contains("is-open")));
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 920) {
+        setNav(false);
+        const current = navLinksEl.querySelector(".nav-tab.active");
+        if (current) positionIndicator(current, false);
+      }
+    });
+  }
+
+  // Scrollspy (only on Home "/")
+  const sections = isHome ? Array.from(document.querySelectorAll("[data-section]")) : [];
+  let scrollLockTimer = null;
+  let scrollLockedKey = null;
+
+  function computeActiveSection() {
+    if (!sections.length) return "top";
+    const scrollY = window.scrollY || window.pageYOffset;
+    if (scrollY < 100) return "top";
+    const docH = document.documentElement.scrollHeight;
+    if (scrollY + window.innerHeight >= docH - 40) {
+      return sections[sections.length - 1].dataset.section;
+    }
+    const topbarH = parseInt(getComputedStyle(root).getPropertyValue("--topbar-h"), 10) || 64;
+    const triggerLine = scrollY + topbarH + window.innerHeight * 0.28;
+    let current = sections[0].dataset.section;
+    for (let i = 0; i < sections.length; i++) {
+      const sec = sections[i];
+      const top = sec.getBoundingClientRect().top + scrollY;
+      if (top <= triggerLine) {
+        current = sec.dataset.section;
+      } else {
+        break;
+      }
+    }
+    return current;
+  }
+
+  function scrollToHomeSection(key, smooth = true) {
+    const target = key === "top" ? document.getElementById("top") : document.getElementById(key);
+    if (!target) return;
+    if (scrollLockTimer) clearTimeout(scrollLockTimer);
+    scrollLockedKey = key;
+    setActiveTab(key, true);
+    if (key === "top") {
+      window.scrollTo({ top: 0, behavior: smooth && !reduceMotion ? "smooth" : "instant" });
+    } else {
+      target.scrollIntoView({ behavior: smooth && !reduceMotion ? "smooth" : "instant", block: "start" });
+    }
+    try { history.replaceState(null, "", key === "top" ? "/" : "/#" + key); } catch (e) {}
+    scrollLockTimer = setTimeout(() => {
+      scrollLockedKey = null;
+    }, smooth ? 880 : 60);
+  }
+
+  if (isHome && sections.length) {
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        if (scrollLockedKey !== null) return;
+        const nextKey = computeActiveSection();
+        const curEl = navLinksEl && navLinksEl.querySelector(".nav-tab.active");
+        if (!curEl || curEl.dataset.nav !== nextKey) {
+          setActiveTab(nextKey, true);
+        }
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    if ("onscrollend" in window) {
+      window.addEventListener("scrollend", () => {
+        if (scrollLockedKey !== null) {
+          clearTimeout(scrollLockTimer);
+          scrollLockedKey = null;
+          setActiveTab(computeActiveSection(), true);
+        }
+      });
+    }
+  }
+
+  /* -------------------------------------------------------------
+     1. Page Transitions (Expand ~1.6s + Back/Nav Curtain) & Restore
+     ------------------------------------------------------------- */
+  function resetTransitionState() {
+    isNavigating = false;
+    root.classList.remove("is-page-leaving", "is-expand-entering", "is-back-entering", "is-expand-revealing");
+    if (ptOverlay) {
+      ptOverlay.classList.remove("is-active", "is-curtain-only", "is-card-fading");
+      ptOverlay.setAttribute("aria-hidden", "true");
+    }
+    if (ptBar) {
+      ptBar.classList.remove("is-running");
+      ptBar.style.transform = "scaleX(0)";
+    }
+    try { sessionStorage.removeItem("atomai-transition-mode"); } catch (e) {}
+  }
+
+  function revealAllHomeSections() {
+    document.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("is-revealed"));
+  }
+
+  // Handle arrival transitions & scroll restoration
+  (function handleArrival() {
+    let shouldRestore = false;
+    let savedY = null;
+    try {
+      if (isHome && sessionStorage.getItem("atomai-restore-scroll-now") === "1") {
+        const raw = sessionStorage.getItem("atomai-return-scroll");
+        if (raw !== null && /^\d+$/.test(raw)) {
+          savedY = parseInt(raw, 10);
+          shouldRestore = true;
+        }
+        sessionStorage.removeItem("atomai-restore-scroll-now");
+      }
+    } catch (e) {}
+
+    if (shouldRestore && savedY !== null) {
+      revealAllHomeSections();
+      window.scrollTo({ top: savedY, left: 0, behavior: "instant" });
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: savedY, left: 0, behavior: "instant" });
+        setActiveTab(computeActiveSection(), false);
+        if ("scrollRestoration" in history) history.scrollRestoration = "auto";
+      });
+    } else if (isHome) {
+      const initialKey = computeActiveSection();
+      setActiveTab(initialKey, false);
+    } else {
+      setActiveTab(body.dataset.activeNav || "top", false);
+    }
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        const cur = navLinksEl && navLinksEl.querySelector(".nav-tab.active");
+        if (cur) positionIndicator(cur, false);
+      });
+    }
+
+    if (root.classList.contains("is-expand-entering")) {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          root.classList.remove("is-expand-entering");
+          root.classList.add("is-expand-revealing");
+          try { sessionStorage.removeItem("atomai-transition-mode"); } catch (e) {}
+          setTimeout(() => root.classList.remove("is-expand-revealing"), 520);
+        });
+      });
+    } else if (root.classList.contains("is-back-entering")) {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          root.classList.remove("is-back-entering");
+          try { sessionStorage.removeItem("atomai-transition-mode"); } catch (e) {}
+        });
+      });
+    } else {
+      try { sessionStorage.removeItem("atomai-transition-mode"); } catch (e) {}
+    }
+  })();
+
+  window.addEventListener("pageshow", () => {
+    resetTransitionState();
+    if ("scrollRestoration" in history) history.scrollRestoration = "auto";
+    if (isHome) {
+      setActiveTab(computeActiveSection(), false);
+    } else {
+      setActiveTab(body.dataset.activeNav || "top", false);
+    }
+  });
+
+  function startExpandTransition(href, title, sub, accent) {
+    if (isNavigating) return;
+    isNavigating = true;
+
+    // Save Home scroll position only when leaving "/"
+    if (isHome) {
+      try {
+        sessionStorage.setItem("atomai-return-scroll", String(Math.max(0, Math.round(window.scrollY || window.pageYOffset))));
+      } catch (e) {}
+    }
+
+    if (reduceMotion || !ptOverlay) {
+      window.location.href = href;
+      return;
+    }
+
+    // Warm the destination HTML in browser cache during the transition
+    try { fetch(href, { credentials: "same-origin" }).catch(() => {}); } catch (e) {}
+
+    const chosenAccent = accent || "cobalt";
+    root.setAttribute("data-pt-accent", chosenAccent);
+    try {
+      sessionStorage.setItem("atomai-transition-mode", "expand");
+      sessionStorage.setItem("atomai-transition-accent", chosenAccent);
+    } catch (e) {}
+
+    if (ptTitle) ptTitle.textContent = title || "Opening…";
+    if (ptSub) {
+      ptSub.classList.remove("is-swapping");
+      ptSub.textContent = sub || "Preparing workspace…";
+    }
+    if (ptBar) {
+      ptBar.classList.remove("is-running");
+      ptBar.style.transform = "";
+      void ptBar.offsetWidth;
+    }
+
+    ptOverlay.classList.remove("is-curtain-only", "is-card-fading");
+    ptOverlay.setAttribute("aria-hidden", "false");
+    root.classList.add("is-page-leaving");
+    ptOverlay.classList.add("is-active");
+
+    requestAnimationFrame(() => {
+      if (ptBar) ptBar.classList.add("is-running");
+    });
+
+    // Subtle mid-way status update
+    setTimeout(() => {
+      if (!ptSub || !isNavigating) return;
+      ptSub.classList.add("is-swapping");
+      setTimeout(() => {
+        if (!ptSub || !isNavigating) return;
+        ptSub.textContent = "Opening page…";
+        ptSub.classList.remove("is-swapping");
+      }, 170);
+    }, 840);
+
+    // Fade the centered card out slightly before swapping so the arrival curtain is seamless
+    setTimeout(() => {
+      if (ptOverlay && isNavigating) ptOverlay.classList.add("is-card-fading");
+    }, EXPAND_DURATION_MS - 260);
+
+    setTimeout(() => {
+      window.location.href = href;
+    }, EXPAND_DURATION_MS);
+  }
+
+  function startCurtainTransition(href, mode = "back") {
+    if (isNavigating) return;
+    isNavigating = true;
+
+    if (reduceMotion || !ptOverlay) {
+      window.location.href = href;
+      return;
+    }
+
+    try {
+      sessionStorage.setItem("atomai-transition-mode", mode);
+    } catch (e) {}
+
+    ptOverlay.classList.remove("is-card-fading");
+    ptOverlay.classList.add("is-curtain-only", "is-active");
+    ptOverlay.setAttribute("aria-hidden", "false");
+    root.classList.add("is-page-leaving");
+
+    setTimeout(() => {
+      window.location.href = href;
+    }, BACK_DURATION_MS);
+  }
+
+  // Intercept topbar tabs & brand clicks
+  document.querySelectorAll("[data-home-section]").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      const key = link.dataset.homeSection;
+      setNav(false);
+      if (isHome) {
+        e.preventDefault();
+        scrollToHomeSection(key, true);
+      } else {
+        e.preventDefault();
+        try {
+          sessionStorage.removeItem("atomai-restore-scroll-now");
+          sessionStorage.removeItem("atomai-return-scroll");
+        } catch (err) {}
+        startCurtainTransition(link.href, "nav");
+      }
+    });
+  });
+
+  // Intercept expandable links -> ~1.6s animated transition
+  document.querySelectorAll("[data-expand-transition]").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      if (link.target && link.target !== "_self") return;
+      e.preventDefault();
+      startExpandTransition(
+        link.href,
+        link.dataset.expandTransition,
+        link.dataset.expandSub,
+        link.dataset.expandAccent
+      );
+    });
+  });
+
+  // Intercept uniform "← Back to Home" buttons (top & bottom)
+  document.querySelectorAll("[data-back-home]").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      let hasSaved = false;
+      try {
+        const raw = sessionStorage.getItem("atomai-return-scroll");
+        if (raw !== null && /^\d+$/.test(raw)) {
+          sessionStorage.setItem("atomai-restore-scroll-now", "1");
+          hasSaved = true;
+        }
+      } catch (err) {}
+      const targetUrl = hasSaved ? "/" : link.href;
+      startCurtainTransition(targetUrl, "back");
+    });
+  });
+
+  /* -------------------------------------------------------------
+     2. Subtle scroll-reveal on Home sections
+     ------------------------------------------------------------- */
+  if (isHome) {
+    const revealEls = Array.from(document.querySelectorAll("[data-reveal]:not(.is-revealed)"));
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      revealEls.forEach((el) => el.classList.add("is-revealed"));
+    } else {
+      const revealIO = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-revealed");
+              revealIO.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.06, rootMargin: "0px 0px -4% 0px" }
+      );
+      revealEls.forEach((el) => {
+        if (el.getBoundingClientRect().top < window.innerHeight * 1.05) {
+          el.classList.add("is-revealed");
+        } else {
+          revealIO.observe(el);
+        }
+      });
+    }
+  }
+
+  /* -------------------------------------------------------------
+     Helper: smooth hardware-accelerated view switcher (for tabs)
+     ------------------------------------------------------------- */
+  function showView(targetEl, groupEls) {
+    groupEls.forEach((el) => {
+      if (!el || el === targetEl) return;
+      el.hidden = true;
+      el.classList.remove("is-active", "is-entering");
+    });
+    if (!targetEl) return;
+    targetEl.hidden = false;
+    targetEl.classList.add("is-entering");
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        targetEl.classList.remove("is-entering");
+        targetEl.classList.add("is-active");
+      });
+    });
+  }
+
+  /* -------------------------------------------------------------
+     3. Theme switch (light / dark)
+     ------------------------------------------------------------- */
   const themeBtn = document.getElementById("themeToggle");
   function applyTheme(theme) {
     root.setAttribute("data-theme", theme);
+    root.style.backgroundColor = theme === "dark" ? "#030303" : "#f4f6f9";
     if (themeBtn) {
       themeBtn.setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
       themeBtn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
@@ -23,53 +472,15 @@
   }
 
   /* -------------------------------------------------------------
-     2. Mobile navigation drawer & scrollspy
-     ------------------------------------------------------------- */
-  const navToggle = document.getElementById("navToggle");
-  const navLinksEl = document.getElementById("navLinks");
-  function setNav(open) {
-    if (!navToggle || !navLinksEl) return;
-    navLinksEl.classList.toggle("is-open", open);
-    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
-  }
-  if (navToggle && navLinksEl) {
-    navToggle.addEventListener("click", () => setNav(!navLinksEl.classList.contains("is-open")));
-    navLinksEl.querySelectorAll("a[data-nav]").forEach((a) => {
-      a.addEventListener("click", () => {
-        const key = a.dataset.nav;
-        navLinksEl.querySelectorAll("a[data-nav]").forEach((l) => l.classList.toggle("active", l.dataset.nav === key));
-        setNav(false);
-      });
-    });
-    window.addEventListener("resize", () => { if (window.innerWidth > 920) setNav(false); });
-  }
-
-  const navLinks = Array.from(document.querySelectorAll(".topbar__nav a[data-nav]"));
-  const sections = Array.from(document.querySelectorAll("[data-section]"));
-  if (navLinks.length && sections.length && "IntersectionObserver" in window) {
-    const spy = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const key = entry.target.dataset.section;
-          if (!navLinks.some((l) => l.dataset.nav === key)) return;
-          navLinks.forEach((l) => l.classList.toggle("active", l.dataset.nav === key));
-        });
-      },
-      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
-    );
-    sections.forEach((sec) => spy.observe(sec));
-  }
-
-  /* -------------------------------------------------------------
-     3. Unified modal controller (Material, Families, Team)
+     4. Modal controller (Material Details & Material Families)
      ------------------------------------------------------------- */
   let activeModal = null;
   let lastTrigger = null;
+  const lightboxOverlay = document.getElementById("lightboxOverlay");
 
   function openModal(overlay, trigger) {
     if (!overlay) return;
-    if (activeModal && activeModal !== overlay) closeModal(activeModal);
+    if (activeModal && activeModal !== overlay) closeModal(activeModal, false);
     activeModal = overlay;
     lastTrigger = trigger || document.activeElement;
     overlay.classList.add("is-open");
@@ -79,14 +490,16 @@
     closeBtn && closeBtn.focus();
   }
 
-  function closeModal(overlay) {
+  function closeModal(overlay, restoreFocus = true) {
     const target = overlay || activeModal;
     if (!target) return;
     target.classList.remove("is-open");
     target.setAttribute("aria-hidden", "true");
     if (target === activeModal) activeModal = null;
-    document.body.style.overflow = "";
-    if (lastTrigger && typeof lastTrigger.focus === "function") {
+    if (!lightboxOverlay || !lightboxOverlay.classList.contains("is-open")) {
+      document.body.style.overflow = "";
+    }
+    if (restoreFocus && lastTrigger && typeof lastTrigger.focus === "function") {
       lastTrigger.focus();
       lastTrigger = null;
     }
@@ -107,20 +520,120 @@
     familiesBtn.addEventListener("click", () => openModal(familiesOverlay, familiesBtn));
   }
 
-  const teamBtn = document.getElementById("teamModalBtn");
-  const teamOverlay = document.getElementById("teamModalOverlay");
-  if (teamBtn && teamOverlay) {
-    teamBtn.addEventListener("click", () => openModal(teamOverlay, teamBtn));
+  /* -------------------------------------------------------------
+     5. Discovery 3-Model Switcher (/discovery)
+     ------------------------------------------------------------- */
+  const modelTabs = Array.from(document.querySelectorAll("[data-model-tab]"));
+  const modelPanels = Array.from(document.querySelectorAll("[data-model-panel]"));
+  if (modelTabs.length && modelPanels.length) {
+    modelTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const key = tab.dataset.modelTab;
+        modelTabs.forEach((t) => {
+          const active = t.dataset.modelTab === key;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        const targetPanel = modelPanels.find((p) => p.dataset.modelPanel === key);
+        showView(targetPanel, modelPanels);
+      });
+    });
   }
 
-  document.querySelectorAll("[data-open-modal]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const target = document.getElementById(btn.dataset.openModal);
-      if (target) openModal(target, btn);
+  /* -------------------------------------------------------------
+     6. Click-to-Zoom Lightbox (Discovery figures & Team photos)
+     ------------------------------------------------------------- */
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+  const lightboxClose = document.getElementById("lightboxClose");
+  const lightboxPrev = document.getElementById("lightboxPrev");
+  const lightboxNext = document.getElementById("lightboxNext");
+  const lbState = { items: [], index: 0, trigger: null };
+
+  function renderLightbox() {
+    if (!lbState.items.length || !lightboxImg) return;
+    const item = lbState.items[lbState.index];
+    lightboxImg.src = item.src;
+    lightboxImg.alt = item.alt || "";
+    if (lightboxCaption) lightboxCaption.textContent = item.caption || "";
+    const multi = lbState.items.length > 1;
+    if (lightboxPrev) lightboxPrev.hidden = !multi;
+    if (lightboxNext) lightboxNext.hidden = !multi;
+  }
+
+  function openLightbox(items, index, trigger) {
+    if (!lightboxOverlay || !items.length) return;
+    lbState.items = items;
+    lbState.index = (index + items.length) % items.length;
+    lbState.trigger = trigger || document.activeElement;
+    renderLightbox();
+    lightboxOverlay.classList.add("is-open");
+    lightboxOverlay.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    lightboxClose && lightboxClose.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightboxOverlay || !lightboxOverlay.classList.contains("is-open")) return;
+    lightboxOverlay.classList.remove("is-open");
+    lightboxOverlay.setAttribute("aria-hidden", "true");
+    if (lightboxImg) lightboxImg.src = "";
+    if (!activeModal) document.body.style.overflow = "";
+    if (lbState.trigger && typeof lbState.trigger.focus === "function") {
+      lbState.trigger.focus();
+      lbState.trigger = null;
+    }
+  }
+
+  function stepLightbox(delta) {
+    if (lbState.items.length <= 1) return;
+    lbState.index = (lbState.index + delta + lbState.items.length) % lbState.items.length;
+    renderLightbox();
+  }
+
+  document.querySelectorAll("[data-zoom]").forEach((img) => {
+    const triggerEl = img.closest(".fig-frame, .gallery-frame") || img;
+    triggerEl.addEventListener("click", () => {
+      const groupEl = img.closest("[data-lightbox-group]");
+      const imgs = groupEl ? Array.from(groupEl.querySelectorAll("[data-zoom]")) : [img];
+      const items = imgs.map((el) => {
+        const fig = el.closest("figure");
+        const cap = fig ? (fig.querySelector("figcaption")?.textContent || "").trim() : "";
+        return { src: el.src, alt: el.alt, caption: cap || el.alt };
+      });
+      openLightbox(items, Math.max(0, imgs.indexOf(img)), triggerEl);
     });
   });
 
+  document.querySelectorAll("[data-zoom-src]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const groupEl = btn.closest("[data-lightbox-group]");
+      const btns = groupEl ? Array.from(groupEl.querySelectorAll("[data-zoom-src]")) : [btn];
+      const items = btns.map((b) => ({
+        src: b.dataset.zoomSrc,
+        alt: b.querySelector("img")?.alt || "",
+        caption: b.dataset.zoomCaption || "",
+      }));
+      openLightbox(items, Math.max(0, btns.indexOf(btn)), btn);
+    });
+  });
+
+  if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+  if (lightboxPrev) lightboxPrev.addEventListener("click", () => stepLightbox(-1));
+  if (lightboxNext) lightboxNext.addEventListener("click", () => stepLightbox(1));
+  if (lightboxOverlay) {
+    lightboxOverlay.addEventListener("click", (e) => {
+      if (e.target === lightboxOverlay) closeLightbox();
+    });
+  }
+
   document.addEventListener("keydown", (e) => {
+    if (lightboxOverlay && lightboxOverlay.classList.contains("is-open")) {
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft") stepLightbox(-1);
+      else if (e.key === "ArrowRight") stepLightbox(1);
+      return;
+    }
     if (e.key === "Escape") {
       if (activeModal) closeModal(activeModal);
       setNav(false);
@@ -128,7 +641,7 @@
   });
 
   /* -------------------------------------------------------------
-     4. Chemical notation & formatting helpers
+     7. Chemical notation & formatting helpers
      ------------------------------------------------------------- */
   function escapeHtml(str) {
     const div = document.createElement("div");
@@ -161,7 +674,7 @@
   }
 
   /* -------------------------------------------------------------
-     5. Shared Material Detail Renderer (Formula cards + Modal)
+     8. Shared Material Detail Renderer (Formula cards + Modal)
      ------------------------------------------------------------- */
   const SITE_LABELS = ["A", "A\u2032", "B", "B\u2032"];
 
@@ -241,16 +754,143 @@
   }
 
   /* -------------------------------------------------------------
-     6. Formula search — JSON POST /api/formula-search
+     9. Formula search — JSON POST /api/formula-search (/compositions/formula)
      ------------------------------------------------------------- */
   const form = document.getElementById("searchForm");
   const resultsWrapper = document.getElementById("resultsWrapper");
   const searchBtn = document.getElementById("searchBtn");
 
   if (form && resultsWrapper) {
-    form.querySelectorAll("input").forEach((i) =>
-      i.addEventListener("input", () => i.classList.remove("is-invalid"))
-    );
+    let allElements = [];
+    try { allElements = JSON.parse(form.dataset.elements || "[]"); } catch (e) {}
+
+    function normalizeElementInput(inputEl) {
+      const raw = inputEl.value;
+      if (!raw) return;
+      const cleaned = raw.replace(/[^A-Za-z]/g, "");
+      const formatted = cleaned ? cleaned.charAt(0).toUpperCase() + cleaned.slice(1).toLowerCase() : "";
+      if (formatted !== raw) {
+        const pos = inputEl.selectionStart != null ? Math.min(inputEl.selectionStart, formatted.length) : formatted.length;
+        inputEl.value = formatted;
+        try { inputEl.setSelectionRange(pos, pos); } catch (e) {}
+      }
+    }
+
+    function getTop5Matches(query) {
+      const q = (query || "").trim().toLowerCase();
+      if (!q) return [];
+      const exact = [];
+      const starts = [];
+      const contains = [];
+      for (let i = 0; i < allElements.length; i++) {
+        const el = allElements[i];
+        const low = el.toLowerCase();
+        if (low === q) exact.push(el);
+        else if (low.startsWith(q)) starts.push(el);
+        else if (low.includes(q)) contains.push(el);
+      }
+      return exact.concat(starts, contains).slice(0, 5);
+    }
+
+    function closeAllSuggests(except) {
+      form.querySelectorAll(".el-suggest").forEach((ul) => {
+        if (ul !== except) ul.hidden = true;
+      });
+    }
+
+    form.querySelectorAll("input[data-el-input]").forEach((inputEl) => {
+      const field = inputEl.closest(".field") || inputEl.parentElement;
+      const listEl = document.createElement("ul");
+      listEl.className = "el-suggest";
+      listEl.setAttribute("role", "listbox");
+      listEl.hidden = true;
+      field.appendChild(listEl);
+
+      let matches = [];
+      let activeIdx = -1;
+
+      function renderList() {
+        matches = getTop5Matches(inputEl.value);
+        activeIdx = -1;
+        if (!matches.length) {
+          listEl.hidden = true;
+          listEl.innerHTML = "";
+          return;
+        }
+        closeAllSuggests(listEl);
+        listEl.innerHTML = matches
+          .map((sym, idx) => `<li class="el-suggest__item" role="option" data-idx="${idx}">${escapeHtml(sym)}</li>`)
+          .join("");
+        listEl.hidden = false;
+      }
+
+      function highlight(idx) {
+        const items = listEl.querySelectorAll(".el-suggest__item");
+        items.forEach((li, i) => li.classList.toggle("is-active", i === idx));
+      }
+
+      function pick(sym) {
+        inputEl.value = sym;
+        inputEl.classList.remove("is-invalid");
+        listEl.hidden = true;
+        inputEl.focus();
+      }
+
+      inputEl.addEventListener("input", () => {
+        inputEl.classList.remove("is-invalid");
+        normalizeElementInput(inputEl);
+        renderList();
+      });
+
+      inputEl.addEventListener("change", () => normalizeElementInput(inputEl));
+      inputEl.addEventListener("focus", () => {
+        if (inputEl.value.trim()) renderList();
+      });
+
+      inputEl.addEventListener("keydown", (e) => {
+        if (listEl.hidden || !matches.length) return;
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          activeIdx = (activeIdx + 1) % matches.length;
+          highlight(activeIdx);
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          activeIdx = (activeIdx - 1 + matches.length) % matches.length;
+          highlight(activeIdx);
+        } else if (e.key === "Enter" && activeIdx >= 0) {
+          e.preventDefault();
+          pick(matches[activeIdx]);
+        } else if (e.key === "Escape") {
+          listEl.hidden = true;
+        }
+      });
+
+      listEl.addEventListener("mousedown", (e) => {
+        const li = e.target.closest(".el-suggest__item");
+        if (!li) return;
+        e.preventDefault();
+        const idx = parseInt(li.dataset.idx, 10);
+        if (matches[idx]) pick(matches[idx]);
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!form.contains(e.target)) closeAllSuggests(null);
+    });
+
+    form.querySelectorAll("[data-fill-formula]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const parts = btn.dataset.fillFormula.split(",");
+        ["A", "Ap", "B", "Bp"].forEach((id, idx) => {
+          const el = form.querySelector("#" + id);
+          if (el && parts[idx] !== undefined) {
+            el.value = parts[idx].trim();
+            el.classList.remove("is-invalid");
+          }
+        });
+        form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event("submit", { cancelable: true }));
+      });
+    });
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -260,7 +900,7 @@
       requiredInputs.forEach((i) => i.classList.toggle("is-invalid", !i.value.trim()));
       if (empty.length) {
         resultsWrapper.innerHTML =
-          '<div class="notice notice--error"><strong>Missing elements</strong><p>Please provide all four site elements (A, A\u2032, B, B\u2032).</p></div>';
+          '<div class="notice notice--error"><strong>Missing elements</strong><p class="justify-text">Please provide all four site elements (A, A\u2032, B, B\u2032).</p></div>';
         empty[0].focus();
         return;
       }
@@ -275,6 +915,8 @@
       const originalLabel = searchBtn.textContent;
       searchBtn.disabled = true;
       searchBtn.textContent = "Searching\u2026";
+      const loadStart = performance.now();
+      showSearchLoading(resultsWrapper, "Searching compounds\u2026", "teal");
 
       try {
         const res = await fetch("/api/formula-search", {
@@ -283,6 +925,7 @@
           body: JSON.stringify(payload),
         });
         const data = await res.json();
+        await waitMinDelay(loadStart);
 
         if (data.submitted) {
           ["A", "Ap", "B", "Bp"].forEach((id) => {
@@ -292,7 +935,7 @@
         }
 
         if (!data.materials || !data.materials.length) {
-          resultsWrapper.innerHTML = `<div class="notice notice--error"><strong>No match found</strong><p>${escapeHtml(data.message || "No Double Perovskite Oxide found.")}</p></div>`;
+          resultsWrapper.innerHTML = `<div class="notice notice--error"><strong>No match found</strong><p class="justify-text">${escapeHtml(data.message || "No Double Perovskite Oxide found.")}</p></div>`;
           return;
         }
 
@@ -304,6 +947,7 @@
           headerNote +
           data.materials.map((m) => `<article class="result">${renderMaterialDetailHTML(m)}</article>`).join("");
         formatIons(resultsWrapper);
+        triggerResultFade(resultsWrapper);
       } catch (err) {
         form.submit();
       } finally {
@@ -314,8 +958,8 @@
   }
 
   /* -------------------------------------------------------------
-     7. Server-side paginated & sorted Property Search
-        POST /api/band-gap-search
+     10. Server-side paginated & sorted Property Search
+         POST /api/band-gap-search (/compositions/properties)
      ------------------------------------------------------------- */
   const TABLE_COLUMNS = [
     { key: "Formula", label: "Formula" },
@@ -328,6 +972,7 @@
     { key: "mean_confidence", label: "Confidence" },
   ];
 
+  const bgCard = document.getElementById("bandGapCard");
   const bgResultsWrapper = document.getElementById("bgResultsWrapper");
   const bgSearchBtn = document.getElementById("bgSearchBtn");
   const bgStatusToggle = document.getElementById("bgStatusToggle");
@@ -355,13 +1000,13 @@
 
     function activeStatuses() {
       if (!bgStatusToggle) return [];
-      return Array.from(bgStatusToggle.querySelectorAll(".segmented__btn.is-active")).map((b) => b.dataset.status);
+      return Array.from(bgStatusToggle.querySelectorAll(".seg-btn.is-active")).map((b) => b.dataset.status);
     }
 
     function renderServerTable() {
       if (!queryState.materials.length) {
         bgResultsWrapper.innerHTML =
-          '<div class="notice notice--empty"><strong>No matches</strong><p>No Double Perovskite materials were found in that range. Try different search criteria.</p></div>';
+          '<div class="notice notice--empty"><strong>No matches</strong><p class="justify-text no-hyphen">Enter a band gap range above, or choose a quick preset to load matching compounds.</p></div>';
         return;
       }
 
@@ -373,9 +1018,11 @@
 
       const appNote = queryState.application ? `<span>Application: <strong>${escapeHtml(queryState.application)}</strong></span>` : "";
 
+      const startIdx = (queryState.page - 1) * queryState.pageSize + 1;
+      const endIdx = Math.min(queryState.page * queryState.pageSize, queryState.totalMatches);
       bgResultsWrapper.innerHTML = `
         <div class="table-toolbar">
-          <span><strong>${queryState.totalMatches.toLocaleString()}</strong> material${queryState.totalMatches === 1 ? "" : "s"} found</span>
+          <span>Showing <strong>${startIdx.toLocaleString()}&ndash;${endIdx.toLocaleString()}</strong> of <strong>${queryState.totalMatches.toLocaleString()}</strong> compound${queryState.totalMatches === 1 ? "" : "s"}</span>
           ${appNote}
         </div>
         <div class="ion-table-wrap">
@@ -431,7 +1078,7 @@
       bgMax.classList.toggle("is-invalid", Number.isNaN(max));
       if (Number.isNaN(min) || Number.isNaN(max)) {
         bgResultsWrapper.innerHTML =
-          '<div class="notice notice--error"><strong>Missing values</strong><p>Please provide both a minimum and maximum band gap.</p></div>';
+          '<div class="notice notice--error"><strong>Missing values</strong><p class="justify-text">Please provide both a minimum and maximum band gap.</p></div>';
         return;
       }
 
@@ -441,6 +1088,8 @@
       const originalLabel = bgSearchBtn.textContent;
       bgSearchBtn.disabled = true;
       bgSearchBtn.textContent = "Searching\u2026";
+      const loadStart = performance.now();
+      showSearchLoading(bgResultsWrapper, "Filtering compounds\u2026", "cobalt");
 
       try {
         const res = await fetch("/api/band-gap-search", {
@@ -459,8 +1108,9 @@
           }),
         });
         const data = await res.json();
+        await waitMinDelay(loadStart);
         if (data.error) {
-          bgResultsWrapper.innerHTML = `<div class="notice notice--error"><strong>Search failed</strong><p>${escapeHtml(data.error)}</p></div>`;
+          bgResultsWrapper.innerHTML = `<div class="notice notice--error"><strong>Search failed</strong><p class="justify-text">${escapeHtml(data.error)}</p></div>`;
           return;
         }
         queryState.materials = data.materials || [];
@@ -472,14 +1122,31 @@
         queryState.sortKey = data.sortKey || queryState.sortKey;
         queryState.sortDir = data.sortDir || queryState.sortDir;
         renderServerTable();
+        triggerResultFade(bgResultsWrapper);
       } catch (err) {
         if (err && err.name === "AbortError") return;
         bgResultsWrapper.innerHTML =
-          '<div class="notice notice--error"><strong>Network error</strong><p>Please try again.</p></div>';
+          '<div class="notice notice--error"><strong>Network error</strong><p class="justify-text">Please try again.</p></div>';
       } finally {
         bgSearchBtn.disabled = false;
         bgSearchBtn.textContent = originalLabel;
       }
+    }
+
+    if (bgCard) {
+      bgCard.querySelectorAll("[data-fill-bg]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const [minVal, maxVal, appVal] = btn.dataset.fillBg.split(",");
+          bgMin.value = minVal;
+          bgMax.value = maxVal;
+          bgMin.classList.remove("is-invalid");
+          bgMax.classList.remove("is-invalid");
+          document.querySelectorAll('#applicationChoice input[name="application"]').forEach((r) => {
+            r.checked = r.value === appVal;
+          });
+          runBandGapSearch(1);
+        });
+      });
     }
 
     [bgMin, bgMax].forEach((el) => {
@@ -488,7 +1155,7 @@
     });
 
     if (bgStatusToggle) {
-      bgStatusToggle.querySelectorAll(".segmented__btn").forEach((btn) => {
+      bgStatusToggle.querySelectorAll(".seg-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           const on = btn.classList.toggle("is-active");
           btn.setAttribute("aria-pressed", on ? "true" : "false");
@@ -498,5 +1165,9 @@
     }
 
     bgSearchBtn.addEventListener("click", () => runBandGapSearch(1));
+
+    if (bgCard && bgCard.dataset.autorun === "1") {
+      runBandGapSearch(1);
+    }
   }
 })();

@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="page-top-bar">
+    <a href="{{ url_for('home') }}#applications" class="btn btn--back" data-back-home data-fallback-section="applications">&larr; Back to Home</a>
+  </div>
+
+  <section class="section-block">
+    <div class="section-outer-head">
+      <span class="segment-tag segment-tag--indigo">Energy &amp; Environment</span>
+      <h1 class="section-outer-title">Towards a Sustainable Future</h1>
+      <p class="section-outer-lede justify-text">
+        Double perovskite oxides (AA&#x2032;BB&#x2032;O<sub>6</sub>) offer extraordinary compositional tunability, allowing researchers to engineer band gaps, optical absorption, charge transport, and band-edge alignment without relying on toxic or scarce elements. Below are the three primary clean-energy and environmental domains targeted by AtomAI.
+      </p>
+    </div>
+
+    <div class="card card--segment card--indigo">
+      <div class="app-detail-list">
+
+        <article class="app-detail" id="app-photo">
+          <div class="app-detail__visual">
+            <div class="model-viewer model-viewer--detail" role="img" aria-label="3D model: photocatalysts"
+                 data-glb="{{ url_for('static', filename='models/AtomAI_Photocatalysis.glb') }}" data-tilt="0.1" data-spin="0.3" data-fit="box">
+              {{ asset('app_photo', 'app', 'Photocatalysts') }}
+            </div>
+          </div>
+          <div class="app-detail__body">
+            <span class="segment-tag segment-tag--teal">Environmental Remediation</span>
+            <h2>Photocatalysts</h2>
+            <p class="justify-text">
+              Solar-driven photocatalysis degrades persistent organic dyes, pharmaceuticals, and industrial pollutants in wastewater using only light and an active semiconductor surface. AtomAI screens thousands of stable DPOs to uncover visible-light-active photocatalysts that outperform UV-limited benchmarks such as TiO<sub>2</sub>.
+            </p>
+            <ul class="detail-list justify-text">
+              <li><strong>Target PBE Window:</strong> Typically 1.8&ndash;2.8 eV for efficient visible-light harvesting with strong redox driving force.</li>
+              <li><strong>Band-Edge Alignment:</strong> Conduction and valence band edges (CBM/VBM) must straddle reactive-oxygen-species generation potentials.</li>
+              <li><strong>Pipeline Outcome:</strong> AtomAI&rsquo;s screening funnel isolated 376 promising photocatalyst candidates, including Sr<sub>2</sub>NiWO<sub>6</sub>.</li>
+            </ul>
+            <a href="{{ url_for('compositions_properties', app='Photocatalyst', min='1.8', max='2.8') }}" class="btn btn--teal" data-expand-transition="Search by Properties" data-expand-sub="Applying Photocatalyst band-gap preset…" data-expand-accent="teal">Screen Photocatalysts &rarr;</a>
+          </div>
+        </article>
+
+        <div class="stage-divider"><span>APPLICATION 02</span></div>
+
+        <article class="app-detail app-detail--reverse" id="app-pec">
+          <div class="app-detail__visual">
+            <div class="model-viewer model-viewer--detail" role="img" aria-label="3D model: PEC water splitting materials"
+                 data-glb="{{ url_for('static', filename='models/AtomAI_PEC_Water_Splitting.glb') }}" data-tilt="0.1" data-spin="0.3" data-fit="box">
+              {{ asset('app_pec', 'app', 'PEC water splitting materials') }}
+            </div>
+          </div>
+          <div class="app-detail__body">
+            <span class="segment-tag segment-tag--indigo">Clean Hydrogen</span>
+            <h2>PEC Water Splitting Materials</h2>
+            <p class="justify-text">
+              Photoelectrochemical (PEC) water splitting converts sunlight directly into green hydrogen fuel without carbon emissions. Viable photoelectrodes must combine aqueous chemical stability, suitable band gaps above the 1.23 eV thermodynamic water-splitting threshold (plus overpotentials), and properly positioned band edges for hydrogen and oxygen evolution reactions.
+            </p>
+            <ul class="detail-list justify-text">
+              <li><strong>Target PBE Window:</strong> Typically 1.23&ndash;2.5 eV to overcome overpotentials while preserving substantial solar-spectrum utilization.</li>
+              <li><strong>Structural Robustness:</strong> Refractory transition-metal and rare-earth DPOs provide resistance to photocorrosion in aqueous electrolytes.</li>
+              <li><strong>Downstream Path:</strong> Shortlisted oxides advance directly to DFT electronic-structure checks and laboratory photoelectrode synthesis.</li>
+            </ul>
+            <a href="{{ url_for('compositions_properties', app='PEC Water Splitting', min='1.23', max='2.5') }}" class="btn btn--cobalt" data-expand-transition="Search by Properties" data-expand-sub="Applying PEC water-splitting preset…" data-expand-accent="cobalt">Screen PEC Candidates &rarr;</a>
+          </div>
+        </article>
+
+        <div class="stage-divider"><span>APPLICATION 03</span></div>
+
+        <article class="app-detail" id="app-solar">
+          <div class="app-detail__visual">
+            <div class="model-viewer model-viewer--detail" role="img" aria-label="3D model: solar cell materials"
+                 data-glb="{{ url_for('static', filename='models/AtomAI_Solar_Cell.glb') }}" data-tilt="0.1" data-spin="0.3" data-fit="box">
+              {{ asset('app_solar', 'app', 'Solar cell materials') }}
+            </div>
+          </div>
+          <div class="app-detail__body">
+            <span class="segment-tag segment-tag--cobalt">Photovoltaics</span>
+            <h2>Solar Cell Materials</h2>
+            <p class="justify-text">
+              Next-generation photovoltaic absorbers require high visible-light absorption, long-term thermal and moisture stability, and earth-abundant, lead-free chemistry. Double perovskite oxides provide a robust oxide lattice whose electronic band gap can be tuned near the Shockley&ndash;Queisser optimum (~1.0&ndash;1.6 eV) through systematic A- and B-site cation substitution.
+            </p>
+            <ul class="detail-list justify-text">
+              <li><strong>Target PBE Window:</strong> Typically 1.0&ndash;1.6 eV (accounting for standard PBE underestimation relative to experimental optical gaps).</li>
+              <li><strong>Key Screening Criteria:</strong> Thermodynamic stability, balanced octahedral distortion (&mu;), and high ML prediction confidence.</li>
+              <li><strong>Research Advantage:</strong> Oxide frameworks resist rapid moisture degradation compared with conventional halide perovskites.</li>
+            </ul>
+            <a href="{{ url_for('compositions_properties', app='Solar Cell', min='1.0', max='1.6') }}" class="btn btn--cobalt" data-expand-transition="Search by Properties" data-expand-sub="Applying Solar Cell band-gap preset…" data-expand-accent="cobalt">Screen Solar Candidates &rarr;</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="page-bottom-bar">
+    <a href="{{ url_for('home') }}#applications" class="btn btn--back" data-back-home data-fallback-section="applications">&larr; Back to Home</a>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/crystal-viewer.js') }}?v=4" defer></script>
+{% endblock %}

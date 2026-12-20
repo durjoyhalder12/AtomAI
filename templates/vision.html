@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="page-top-bar">
+    <a href="{{ url_for('home') }}#vision" class="btn btn--back" data-back-home data-fallback-section="vision">&larr; Back to Home</a>
+  </div>
+
+  <section class="section-block">
+    <div class="section-outer-head">
+      <span class="segment-tag segment-tag--plum">Roadmap</span>
+      <h1 class="section-outer-title">Our Vision Is Big</h1>
+      <p class="section-outer-lede justify-text">
+        Our ten-year roadmap charts the evolution of AtomAI from a focused double perovskite oxide screening engine into a multi-family, globally connected AI materials discovery platform. Each phase builds directly on experimental validation, open scientific collaboration, and sustainable engineering impact.
+      </p>
+    </div>
+
+    <div class="card card--segment card--plum-frame">
+      <div class="vision-detail-grid" role="list">
+
+        <article class="milestone milestone--detail milestone--done" id="milestone-2026" role="listitem">
+          <div class="milestone__top">
+            <span class="milestone__year">2026</span>
+            <span class="badge badge--stable">Completed</span>
+          </div>
+          <h2>AI-Discovered Catalyst</h2>
+          <p class="justify-text no-hyphen">
+            Deploy the three-stage XGBoost pipeline to screen hundreds of thousands of hypothetical double perovskite oxides, isolate high-confidence photocatalysts, and experimentally validate lead candidates such as Sr<sub>2</sub>NiWO<sub>6</sub> through synthesis, spectroscopy, and DFT verification.
+          </p>
+          <ul class="detail-list justify-text">
+            <li><strong>Database Launch:</strong> Public, interactive web access to {{ total_materials }} known and predicted DPOs.</li>
+            <li><strong>Experimental Verification:</strong> Solid-state synthesis, XRD, Raman, XPS, and photocatalytic testing of top candidates.</li>
+            <li><strong>Methodology Publication:</strong> Peer-reviewed benchmarks covering dataset curation, SHAP interpretability, and screening reliability.</li>
+          </ul>
+        </article>
+
+        <article class="milestone milestone--detail" id="milestone-2029" role="listitem">
+          <div class="milestone__top">
+            <span class="milestone__year">2029</span>
+            <span class="badge badge--muted">Phase 02</span>
+          </div>
+          <h2>Materials Discovery Platform</h2>
+          <p class="justify-text no-hyphen">
+            Expand AtomAI into a scalable, multi-family discovery platform incorporating Double Perovskite Halides, MXenes, and Metal-Organic Frameworks (MOFs) alongside richer electronic, optical, and thermal property predictors.
+          </p>
+          <ul class="detail-list justify-text">
+            <li><strong>Multi-Family Support:</strong> Unified search and comparison across oxides, halides, 2D carbides/nitrides, and porous frameworks.</li>
+            <li><strong>Advanced Predictors:</strong> Higher-fidelity hybrid-functional band gaps, effective masses, and defect-tolerance estimators.</li>
+            <li><strong>Automated Feedback Loops:</strong> Continuously ingest newly published DFT and experimental records to retrain models.</li>
+          </ul>
+        </article>
+
+        <article class="milestone milestone--detail" id="milestone-2032" role="listitem">
+          <div class="milestone__top">
+            <span class="milestone__year">2032</span>
+            <span class="badge badge--muted">Phase 03</span>
+          </div>
+          <h2>Regional Innovation Network</h2>
+          <p class="justify-text no-hyphen">
+            Establish an active collaborative network linking academic laboratories, clean-tech startups, and regional manufacturers to shorten the path from AI-predicted crystal structure to working laboratory prototype.
+          </p>
+          <ul class="detail-list justify-text">
+            <li><strong>Shared Validation Hubs:</strong> Coordinate synthesis and characterization partners across South Asian universities and institutes.</li>
+            <li><strong>Industrial Co-Design:</strong> Tailor screening constraints toward cost-effective, locally viable water-treatment and solar prototypes.</li>
+            <li><strong>Training &amp; Open Access:</strong> Equip emerging physicists, chemists, and engineers with accessible AI-for-materials tooling.</li>
+          </ul>
+        </article>
+
+        <article class="milestone milestone--detail" id="milestone-2036" role="listitem">
+          <div class="milestone__top">
+            <span class="milestone__year">2036</span>
+            <span class="badge badge--muted">Phase 04</span>
+          </div>
+          <h2>Global Materials Leader</h2>
+          <p class="justify-text no-hyphen">
+            Drive sustained global innovation in clean, earth-abundant functional materials &mdash; powering scalable breakthroughs across solar energy conversion, green hydrogen generation, water purification, and climate-resilient technologies.
+          </p>
+          <ul class="detail-list justify-text">
+            <li><strong>Climate-Scale Impact:</strong> Accelerate deployment of non-toxic, durable materials for renewable energy and remediation.</li>
+            <li><strong>Closed-Loop Discovery:</strong> Integrate generative inverse design with high-throughput simulation and autonomous experimentation.</li>
+            <li><strong>Global Research Standard:</strong> Serve as an open, trusted reference hub for AI-assisted inorganic materials science.</li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="page-bottom-bar">
+    <a href="{{ url_for('home') }}#vision" class="btn btn--back" data-back-home data-fallback-section="vision">&larr; Back to Home</a>
+  </div>
+{% endblock %}

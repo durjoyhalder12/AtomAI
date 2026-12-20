@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="page-top-bar">
+    <a href="{{ url_for('home') }}#team" class="btn btn--back" data-back-home data-fallback-section="team">&larr; Back to Home</a>
+  </div>
+
+  <section class="section-block">
+    <div class="section-outer-head">
+      <span class="segment-tag segment-tag--indigo">About AtomAI</span>
+      <h1 class="section-outer-title">Research Team &amp; Laboratory</h1>
+      <p class="section-outer-lede justify-text">
+        AtomAI is developed at the <strong>Materials Science Research Laboratory (MSRL)</strong>, Department of Electrical and Electronic Engineering, University of Dhaka. Our group combines machine learning, first-principles computational modeling, and experimental materials characterization to accelerate the discovery of functional oxides for sustainable energy and environmental applications.
+      </p>
+    </div>
+
+    <div class="card card--segment card--indigo">
+      <p class="group-label">Supervisor</p>
+      <article class="person person--lead">
+        {{ asset('supervisor_photo', 'photo', supervisor.name) }}
+        <div class="person__body">
+          <h2>{{ supervisor.name }}</h2>
+          <p class="person__role">{{ supervisor.role }}</p>
+          <p class="person__lab">{{ supervisor.lab }}</p>
+          <p class="person__aff">{{ supervisor.affiliation }}</p>
+          <p class="person__contact">Email: <a href="mailto:{{ supervisor.email }}">{{ supervisor.email }}</a></p>
+          <p class="person__contact">Phone: {{ supervisor.phone }}</p>
+        </div>
+      </article>
+
+      <p class="group-label">Researchers</p>
+      <div class="people-grid">
+        {% for r in researchers %}
+        <article class="person">
+          <img class="asset asset--photo asset--photo-img" src="{{ url_for('static', filename=r.photo) }}?v={{ app_version }}" alt="{{ r.name }}">
+          <div class="person__body">
+            <h3>{{ r.name }}</h3>
+            <p class="person__role">{{ r.role }}</p>
+            <p class="person__lab">{{ r.lab }}</p>
+            {% if r.affiliation %}<p class="person__aff">{{ r.affiliation }}</p>{% endif %}
+            <p class="person__contact">Email: <a href="mailto:{{ r.email }}">{{ r.email }}</a></p>
+            {% if r.phone %}<p class="person__contact">Phone: {{ r.phone }}</p>{% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY BLOCK -->
+  <section class="section-block">
+    <div class="section-outer-head">
+      <span class="segment-tag segment-tag--cobalt">Highlights</span>
+      <h2 class="section-outer-title">Team &amp; Exhibition Gallery</h2>
+    </div>
+
+    <div class="card card--segment card--cobalt">
+      <div class="gallery-rows" data-lightbox-group="team-page-gallery" aria-label="Team and exhibition highlights">
+        <div class="gallery-group">
+          <p class="gallery-group__label">AtomAI at BEAR Summit</p>
+          <div class="team-gallery-grid team-gallery-grid--captioned team-gallery-grid--4">
+          <figure class="gallery-card">
+            <div class="gallery-frame">
+              <img src="{{ url_for('static', filename='team/gallery_1.jpg') }}?v={{ app_version }}" alt="Team and faculty at the poster booth" loading="lazy" data-zoom>
+            </div>
+            <figcaption class="justify-text no-hyphen">Team and faculty members at the poster booth during the BEAR Summit.</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <div class="gallery-frame">
+              <img src="{{ url_for('static', filename='team/gallery_2.jpg') }}?v={{ app_version }}" alt="Durjoy Halder and Usama Bin Sehab outside the summit venue" loading="lazy" data-zoom>
+            </div>
+            <figcaption class="justify-text no-hyphen">Durjoy Halder and Usama Bin Sehab outside the BEAR Summit exhibition venue.</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <div class="gallery-frame">
+              <img src="{{ url_for('static', filename='team/gallery_3.jpg') }}?v={{ app_version }}" alt="Presenting AtomAI at the exhibition booth" loading="lazy" data-zoom>
+            </div>
+            <figcaption class="justify-text no-hyphen">Presenting the AtomAI platform and poster to a visitor at the exhibition booth.</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <div class="gallery-frame">
+              <img src="{{ url_for('static', filename='team/gallery_4.jpg') }}?v={{ app_version }}" alt="On stage at National Semiconductor Symposium & BEAR Summit 2026" loading="lazy" data-zoom>
+            </div>
+            <figcaption class="justify-text no-hyphen">Durjoy Halder and Usama Bin Sehab on stage at the National Semiconductor Symposium & BEAR Summit 2026.</figcaption>
+          </figure>
+          </div>
+        </div>
+        <div class="gallery-split-row">
+          <div class="gallery-group">
+            <p class="gallery-group__label">Dhaka University</p>
+            <div class="team-gallery-grid team-gallery-grid--captioned team-gallery-grid--2">
+          <figure class="gallery-card">
+            <div class="gallery-frame">
+              <img src="{{ url_for('static', filename='team/gallery_5.jpg') }}?v={{ app_version }}" alt="University of Dhaka booth group photo" loading="lazy" data-zoom>
+            </div>
+            <figcaption class="justify-text no-hyphen">University of Dhaka booth group photo at the National Semiconductor Symposium & BEAR Summit 2026.</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <div class="gallery-frame">
+              <img src="{{ url_for('static', filename='team/gallery_6.jpg') }}?v={{ app_version }}" alt="University of Dhaka delegation at the summit banner" loading="lazy" data-zoom>
+            </div>
+            <figcaption class="justify-text no-hyphen">University of Dhaka delegation group photo at the summit banner.</figcaption>
+          </figure>
+            </div>
+          </div>
+          <div class="gallery-group">
+            <p class="gallery-group__label">MSRL Lab</p>
+            <div class="team-gallery-grid team-gallery-grid--captioned team-gallery-grid--2">
+          <figure class="gallery-card">
+            <div class="gallery-frame">
+              <img src="{{ url_for('static', filename='team/gallery_7.jpg') }}?v={{ app_version }}" alt="Full MSRL research group gathering" loading="lazy" data-zoom>
+            </div>
+            <figcaption class="justify-text no-hyphen">Full MSRL research group gathering with Dr. Imtiaz Ahmed and lab members.</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <div class="gallery-frame">
+              <img src="{{ url_for('static', filename='team/gallery_8.jpg') }}?v={{ app_version }}" alt="MSRL team members with Dr. Imtiaz Ahmed" loading="lazy" data-zoom>
+            </div>
+            <figcaption class="justify-text no-hyphen">MSRL team members with Dr. Imtiaz Ahmed at the Department of EEE, University of Dhaka.</figcaption>
+          </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTITUTION BLOCK -->
+  <section class="card card--team-strip">
+    <div class="team-strip">
+      <div class="team-strip__info">
+        <div class="team-strip__logos">
+          <img class="lab-logo lab-logo--light" src="{{ url_for('static', filename='msrl-logo-light.png') }}?v={{ app_version }}" alt="MSRL — Materials Science Research Laboratory">
+          <img class="lab-logo lab-logo--dark" src="{{ url_for('static', filename='msrl-logo-dark.png') }}?v={{ app_version }}" alt="MSRL — Materials Science Research Laboratory">
+          {{ asset('du_logo', 'du', 'University of Dhaka') }}
+        </div>
+        <div>
+          <p class="eyebrow">Host Institution</p>
+          <h3>Materials Science Research Laboratory (MSRL)</h3>
+          <p class="team-strip__sub justify-text">Department of Electrical and Electronic Engineering, University of Dhaka, Dhaka-1000, Bangladesh.</p>
+        </div>
+      </div>
+      <div class="team-strip__actions">
+        <a href="{{ lab_url }}" target="_blank" rel="noopener" class="btn btn--cobalt">Visit Our Lab &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-bottom-bar">
+    <a href="{{ url_for('home') }}#team" class="btn btn--back" data-back-home data-fallback-section="team">&larr; Back to Home</a>
+  </div>
+{% endblock %}

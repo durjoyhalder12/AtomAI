@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="page-top-bar">
+    <a href="{{ url_for('home') }}#compositions" class="btn btn--back" data-back-home data-fallback-section="compositions">&larr; Back to Home</a>
+  </div>
+
+  <section class="section-block">
+    <div class="section-outer-head">
+      <span class="segment-tag segment-tag--cobalt">Property Screening</span>
+      <h1 class="section-outer-title">Search by Properties</h1>
+      <p class="section-outer-lede justify-text no-hyphen">
+        Filter <strong>{{ total_materials }}</strong> double perovskite oxides by predicted or literature PBE band gap (eV), target application, and material status. Select any result to open its full composition card.
+      </p>
+    </div>
+
+    <div class="card card--segment card--cobalt">
+      <div class="workspace-bar">
+        <div class="workspace-bar__left">
+          <div>
+            <span class="segment-tag segment-tag--cobalt">Screening Filters</span>
+            <h2>Band Gap &amp; Status</h2>
+          </div>
+        </div>
+        <span class="meta-pill">{{ total_materials }} compounds</span>
+      </div>
+
+      <div class="search-box" id="bandGapCard" data-autorun="{{ '1' if (preset_min != '' and preset_max != '') else '0' }}">
+        <div class="option-row">
+          <span class="option-row__label" id="applicationLabel">Target Application</span>
+          <div class="seg-track seg-track--radio" id="applicationChoice" role="radiogroup" aria-labelledby="applicationLabel">
+            <label class="seg-item">
+              <input type="radio" name="application" value="Photocatalyst" {% if preset_app != 'PEC Water Splitting' %}checked{% endif %}>
+              <span>Photocatalyst</span>
+            </label>
+            <label class="seg-item">
+              <input type="radio" name="application" value="PEC Water Splitting" {% if preset_app == 'PEC Water Splitting' %}checked{% endif %}>
+              <span>PEC Water Splitting</span>
+            </label>
+            <label class="seg-item seg-item--disabled" aria-disabled="true" data-tooltip="Still in progress" title="Still in progress">
+              <input type="radio" name="application" value="Solar Cell" disabled>
+              <span>Solar Cell</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="filters">
+          <div class="field">
+            <label for="bgMin">Minimum Band Gap (eV)</label>
+            <input type="number" step="0.0001" id="bgMin" placeholder="e.g. 0.5" value="{{ preset_min }}" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="bgMax">Maximum Band Gap (eV)</label>
+            <input type="number" step="0.0001" id="bgMax" placeholder="e.g. 2.5" value="{{ preset_max }}" inputmode="decimal">
+          </div>
+          <div class="field">
+            <span class="group-label" id="statusLabel">Material Status</span>
+            <div class="seg-track seg-track--multi" id="bgStatusToggle" role="group" aria-labelledby="statusLabel">
+              <button type="button" class="seg-btn is-active" data-status="Known" aria-pressed="true">Known</button>
+              <button type="button" class="seg-btn is-active" data-status="Predicted" aria-pressed="true">Predicted</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="example-row" aria-label="Quick band-gap presets">
+          <span class="example-row__label">Quick presets:</span>
+          <button type="button" class="jump-pill" data-fill-bg="1.8,2.8,Photocatalyst">Visible Photocatalyst (1.8&ndash;2.8 eV)</button>
+          <button type="button" class="jump-pill" data-fill-bg="1.23,2.5,PEC Water Splitting">PEC Water Splitting (1.23&ndash;2.5 eV)</button>
+          <button type="button" class="jump-pill jump-pill--disabled" disabled aria-disabled="true" data-tooltip="Still in progress" title="Still in progress">Solar Cell (1.0&ndash;1.6 eV)</button>
+        </div>
+
+        <div class="box-foot box-foot--end">
+          <p class="box-hint justify-text no-hyphen">Note: Values are PBE-level DFT band gaps, which typically underestimate experimental optical gaps.</p>
+          <button type="button" class="btn btn--cobalt" id="bgSearchBtn">Search Compounds</button>
+        </div>
+      </div>
+
+      <div class="results-area" id="bgResultsWrapper" aria-live="polite">
+        <div class="notice notice--empty">
+          <strong>No results yet</strong>
+          <p class="justify-text no-hyphen">Enter a band gap range above, or choose a quick preset to load matching compounds.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-bottom-bar">
+    <a href="{{ url_for('home') }}#compositions" class="btn btn--back" data-back-home data-fallback-section="compositions">&larr; Back to Home</a>
+  </div>
+{% endblock %}

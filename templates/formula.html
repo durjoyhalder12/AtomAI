@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="page-top-bar">
+    <a href="{{ url_for('home') }}#compositions" class="btn btn--back" data-back-home data-fallback-section="compositions">&larr; Back to Home</a>
+  </div>
+
+  <section class="section-block">
+    <div class="section-outer-head">
+      <span class="segment-tag segment-tag--teal">Formula Lookup</span>
+      <h1 class="section-outer-title">Search by Formula</h1>
+      <p class="section-outer-lede justify-text no-hyphen">
+        Enter element symbols for the four cation sites of a double perovskite oxide (AA&#x2032;BB&#x2032;O<sub>6</sub>). Order within each pair does not matter (Ag/Bi matches Bi/Ag), while A-site and B-site sublattices stay distinct. For Type 2 (A<sub>2</sub>BB&#x2032;O<sub>6</sub>) or Type 3 (AA&#x2032;B<sub>2</sub>O<sub>6</sub>) formulas, enter the repeated element twice in that pair.
+      </p>
+    </div>
+
+    <div class="card card--segment card--teal" id="compFormulaView">
+      <div class="workspace-bar">
+        <div class="workspace-bar__left">
+          <div>
+            <span class="segment-tag segment-tag--teal">Cation Site Input</span>
+            <h2>Composition Query</h2>
+          </div>
+        </div>
+        <span class="formula-chip" aria-label="General formula A A prime B B prime O6">AA&#x2032;BB&#x2032;O<sub>6</sub></span>
+      </div>
+
+      <form method="POST" action="{{ url_for('compositions_formula') }}" class="search-box" id="searchForm" data-elements='{{ elements | tojson }}' autocomplete="off" novalidate>
+        <div class="site-groups">
+          <div class="site-group site-group--inbox" role="group" aria-labelledby="aSitePairLabel">
+            <p class="site-group__title" id="aSitePairLabel">A-Site Pair</p>
+            <div class="field">
+              <label for="A">A Site</label>
+              <input id="A" data-el-input autocomplete="off" name="A" placeholder="e.g. Sr" value="{{ submitted.A or '' }}" required spellcheck="false">
+            </div>
+            <div class="field">
+              <label for="Ap">A&#x2032; Site</label>
+              <input id="Ap" data-el-input autocomplete="off" name="Ap" placeholder="e.g. Sr" value="{{ submitted.Ap or '' }}" required spellcheck="false">
+            </div>
+          </div>
+
+          <div class="site-group site-group--inbox" role="group" aria-labelledby="bSitePairLabel">
+            <p class="site-group__title" id="bSitePairLabel">B-Site Pair</p>
+            <div class="field">
+              <label for="B">B Site</label>
+              <input id="B" data-el-input autocomplete="off" name="B" placeholder="e.g. Ni" value="{{ submitted.B or '' }}" required spellcheck="false">
+            </div>
+            <div class="field">
+              <label for="Bp">B&#x2032; Site</label>
+              <input id="Bp" data-el-input autocomplete="off" name="Bp" placeholder="e.g. W" value="{{ submitted.Bp or '' }}" required spellcheck="false">
+            </div>
+          </div>
+        </div>
+
+        <div class="example-row" aria-label="Quick examples">
+          <span class="example-row__label">Quick examples:</span>
+          <button type="button" class="jump-pill" data-fill-formula="Sr,Sr,Ni,W">Sr<sub>2</sub>NiWO<sub>6</sub></button>
+          <button type="button" class="jump-pill" data-fill-formula="Ba,Ba,Fe,Mo">Ba<sub>2</sub>FeMoO<sub>6</sub></button>
+          <button type="button" class="jump-pill" data-fill-formula="Ag,Bi,Nb,Ta">AgBiNbTaO<sub>6</sub></button>
+          <button type="button" class="jump-pill" data-fill-formula="La,Sr,Mn,Ni">LaSrMnNiO<sub>6</sub></button>
+        </div>
+
+        <div class="box-foot">
+          <p class="box-hint justify-text">Supports {{ total_elements }} candidate elements. Case is normalized automatically (e.g., <code>sr</code> &rarr; <code>Sr</code>).</p>
+          <button type="submit" class="btn btn--teal" id="searchBtn">Find Formula</button>
+        </div>
+
+
+      </form>
+
+      <div id="resultsWrapper" class="results-area" aria-live="polite">
+        {% if message %}
+        <div class="notice notice--error">
+          <strong>No match found</strong>
+          <p class="justify-text">{{ message }}</p>
+        </div>
+        {% endif %}
+
+        {% if materials %}
+          {% if materials|length > 1 %}
+          <p class="match-count">{{ materials|length }} matching compounds found for this site combination.</p>
+          {% endif %}
+
+          {% for material in materials %}
+          <article class="result">
+            <div class="result__header">
+              <div>
+                <p class="result__type">
+                  {{ material.DPO_Type.split(':')[0].strip().replace(' ', '-') }} DPO
+                  {% if ':' in material.DPO_Type %}<span class="result__pattern">{{ material.DPO_Type.split(':')[1] | dpo_pattern }}</span>{% endif %}
+                </p>
+                <h3 class="formula">{{ material.Formula | chem }}</h3>
+              </div>
+              <div class="badges">
+                <span class="badge {{ 'badge--stable' if material.stable else 'badge--unstable' }}">{{ 'Stable' if material.stable else 'Unstable' }}</span>
+                <span class="badge {{ 'badge--known' if material.Material_Status == 'Known' else 'badge--predicted' }}">{{ 'Known' if material.Material_Status == 'Known' else 'Predicted by ML' }}</span>
+              </div>
+            </div>
+
+            <dl class="metrics">
+              <div class="metric metric--wide">
+                <dt>Formula with oxidation state</dt>
+                <dd class="ion-row">{% for atom in material.atoms %}<span class="ion" data-ion="{{ atom.Atom_Key }}">{{ atom.Atom_Key }}</span>{% endfor %}</dd>
+              </div>
+              <div class="metric">
+                <dt>Tolerance factor</dt>
+                <dd>{{ '%.4f'|format(material.tolerance_factor) if material.tolerance_factor is not none else '&mdash;'|safe }}</dd>
+              </div>
+              <div class="metric">
+                <dt>Octahedral factor (&mu;)</dt>
+                <dd>{{ '%.4f'|format(material.mu) if material.mu is not none else '&mdash;'|safe }}</dd>
+              </div>
+              <div class="metric">
+                <dt>Band gap</dt>
+                <dd>{{ '%.4f'|format(material.Band_Gap) if material.Band_Gap is not none else '&mdash;'|safe }}<small>eV</small></dd>
+              </div>
+              {% if material.mean_confidence is not none %}
+              <div class="metric">
+                <dt>Confidence</dt>
+                <dd>{{ '%.1f'|format(material.mean_confidence * 100) }}<small>%</small></dd>
+              </div>
+              {% endif %}
+            </dl>
+
+            <h4 class="atoms-title">Ionic composition</h4>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th class="t-left">Site</th>
+                    <th class="t-left">Ion</th>
+                    <th>Radius (&Aring;)</th>
+                    <th>Electronegativity</th>
+                    <th>Ionization energy (kJ/mol)</th>
+                    <th>Electron affinity (kJ/mol)</th>
+                    <th>Atomic volume (cm&sup3;/mol)</th>
+                    <th>HOMO (eV)</th>
+                    <th>LUMO (eV)</th>
+                    <th>Group</th>
+                    <th>Period</th>
+                    <th>Thermal cond. (W/m&middot;K)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% set site_labels = ['A', "A\u2032", 'B', "B\u2032"] %}
+                  {% for atom in material.atoms %}
+                  <tr>
+                    <td class="t-left t-site">{{ site_labels[loop.index0] if loop.index0 < 4 else '' }}</td>
+                    <td class="t-left"><span class="ion" data-ion="{{ atom.Atom_Key }}">{{ atom.Atom_Key }}</span></td>
+                    <td>{{ atom.radii | sci }}</td>
+                    <td>{{ atom.Electronegativity | sci }}</td>
+                    <td>{{ atom.Ionization_Energy | sci }}</td>
+                    <td>{{ atom.Electron_Affinity | sci }}</td>
+                    <td>{{ atom.Atomic_Volume | sci }}</td>
+                    <td>{{ atom.HOMO | sci }}</td>
+                    <td>{{ atom.LUMO | sci }}</td>
+                    <td>{{ atom.Group }}</td>
+                    <td>{{ atom.Period }}</td>
+                    <td>{{ atom.Thermal_Conductivity | sci }}</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </article>
+          {% endfor %}
+        {% else %}
+        <div class="notice notice--empty">
+          <strong>Ready to search</strong>
+          <p class="justify-text">Enter four cation elements above or click a quick example to inspect structural stability, band gap, and oxidation-state ionic properties.</p>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+  <div class="page-bottom-bar">
+    <a href="{{ url_for('home') }}#compositions" class="btn btn--back" data-back-home data-fallback-section="compositions">&larr; Back to Home</a>
+  </div>
+{% endblock %}

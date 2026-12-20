@@ -1,5 +1,5 @@
 """
-AtomAI — DPO Explorer (v56 — PythonAnywhere Editorial Edition)
+AtomAI — DPO Explorer (v61 — PythonAnywhere Editorial Edition)
 ==============================================================
 Flask web application for the AtomAI double-perovskite-oxide search engine,
 combining the v51/v52 Cloudflare server-side pagination/sorting API and
@@ -21,10 +21,10 @@ from functools import lru_cache
 from pathlib import Path
 
 import pandas as pd
-from flask import Flask, jsonify, render_template, request, url_for
+from flask import Flask, jsonify, redirect, render_template, request, url_for
 from markupsafe import Markup, escape
 
-APP_VERSION = "v56"
+APP_VERSION = "v61"
 
 # Ensure 3D .glb models always get the proper glTF binary MIME type
 mimetypes.add_type("model/gltf-binary", ".glb")
@@ -470,8 +470,23 @@ def filter_by_band_gap_paginated(
 
 
 # ----------------------------------------------------------------------
-# Routes
+# Shared template context & Routes (v58 multi-page architecture)
 # ----------------------------------------------------------------------
+
+
+@app.context_processor
+def inject_globals():
+    return {
+        "total_materials": f"{len(dpo_df):,}",
+        "total_elements": f"{total_unique_elements:,}",
+        "total_elements_raw": total_unique_elements,
+        "total_known": known_count,
+        "total_predicted": predicted_count,
+        "supervisor": SUPERVISOR,
+        "researchers": RESEARCHERS,
+        "lab_url": LAB_URL,
+        "app_version": APP_VERSION,
+    }
 
 
 @app.route("/api/health", methods=["GET"])
@@ -523,6 +538,37 @@ def formula_search_api():
 
 @app.route("/", methods=["GET", "POST"])
 def home():
+    if request.method == "POST":
+        materials, message, submitted = query_formula(
+            request.form.get("A", ""),
+            request.form.get("Ap", ""),
+            request.form.get("B", ""),
+            request.form.get("Bp", ""),
+        )
+        return render_template(
+            "formula.html",
+            active_nav="compositions",
+            page_title="Search by Formula — AtomAI",
+            elements=element_symbols,
+            materials=materials,
+            message=message,
+            submitted=submitted,
+        )
+    return render_template(
+        "index.html",
+        active_nav="top",
+        is_home=True,
+        page_title="AtomAI — AI-Driven Materials Discovery Platform",
+    )
+
+
+@app.route("/compositions", methods=["GET"])
+def compositions_gateway():
+    return redirect(url_for("home") + "#compositions")
+
+
+@app.route("/compositions/formula", methods=["GET", "POST"])
+def compositions_formula():
     materials = None
     message = None
     submitted = {}
@@ -534,22 +580,75 @@ def home():
             request.form.get("B", ""),
             request.form.get("Bp", ""),
         )
+    elif any(request.args.get(k) for k in ("A", "Ap", "B", "Bp")):
+        materials, message, submitted = query_formula(
+            request.args.get("A", ""),
+            request.args.get("Ap", ""),
+            request.args.get("B", ""),
+            request.args.get("Bp", ""),
+        )
 
     return render_template(
-        "index.html",
+        "formula.html",
+        active_nav="compositions",
+        page_title="Search by Formula — AtomAI",
         elements=element_symbols,
         materials=materials,
         message=message,
         submitted=submitted,
-        total_materials=f"{len(dpo_df):,}",
-        total_elements=f"{total_unique_elements:,}",
-        total_elements_raw=total_unique_elements,
-        total_known=known_count,
-        total_predicted=predicted_count,
-        supervisor=SUPERVISOR,
-        researchers=RESEARCHERS,
-        lab_url=LAB_URL,
-        app_version=APP_VERSION,
+    )
+
+
+@app.route("/compositions/properties", methods=["GET"])
+def compositions_properties():
+    preset_app = request.args.get("app", "")
+    if preset_app not in ("Photocatalyst", "PEC Water Splitting"):
+        preset_app = "Photocatalyst"
+    preset_min = request.args.get("min", "").strip()
+    preset_max = request.args.get("max", "").strip()
+    return render_template(
+        "properties.html",
+        active_nav="compositions",
+        page_title="Search by Properties — AtomAI",
+        preset_app=preset_app,
+        preset_min=preset_min,
+        preset_max=preset_max,
+    )
+
+
+@app.route("/discovery", methods=["GET"])
+def discovery_page():
+    return render_template(
+        "discovery.html",
+        active_nav="discovery",
+        page_title="Discovery Workflow — AtomAI",
+    )
+
+
+@app.route("/applications", methods=["GET"])
+def applications_page():
+    return render_template(
+        "applications.html",
+        active_nav="applications",
+        page_title="Applications — AtomAI",
+    )
+
+
+@app.route("/vision", methods=["GET"])
+def vision_page():
+    return render_template(
+        "vision.html",
+        active_nav="vision",
+        page_title="Vision & Roadmap — AtomAI",
+    )
+
+
+@app.route("/team", methods=["GET"])
+def team_page():
+    return render_template(
+        "team.html",
+        active_nav="team",
+        page_title="Research Team & Laboratory — AtomAI",
     )
 
 
@@ -566,7 +665,7 @@ def band_gap_search():
     statuses = [s for s in statuses if s in valid_statuses]
 
     application = data.get("application")
-    if application not in ("Photocatalyst", "Solar Cell"):
+    if application not in ("Photocatalyst", "PEC Water Splitting"):
         application = None
 
     try:

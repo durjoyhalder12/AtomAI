@@ -1,90 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AtomAI — AI-Driven Materials Discovery Platform</title>
-<meta name="description" content="AtomAI is an AI-driven materials discovery platform from the Materials Science Research Laboratory, University of Dhaka. Search more than 530,000 double perovskite oxides.">
-<link rel="icon" type="image/png" href="{{ url_for('static', filename='logo.png') }}?v={{ app_version }}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>
-document.documentElement.classList.add("js");
-(function () {
-  var theme = "light";
-  try {
-    var saved = localStorage.getItem("atomai-theme");
-    if (saved === "dark" || saved === "light") theme = saved;
-  } catch (e) {}
-  document.documentElement.setAttribute("data-theme", theme);
-})();
-</script>
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v={{ app_version }}">
-</head>
-<body>
+{% extends "base.html" %}
 
-<!-- ============ FIXED SINGLE-LINE TOPBAR ============ -->
-<header class="topbar" id="topbar">
-  <div class="topbar__inner">
-    <a href="#top" class="brand" data-nav="top" aria-label="AtomAI home">
-      <img class="brand__logo" src="{{ url_for('static', filename='logo.png') }}?v={{ app_version }}" alt="">
-      <span class="brand__name">Atom<em>AI</em></span>
-    </a>
-
-    <nav class="topbar__nav" id="navLinks" aria-label="Primary">
-      <a href="#top" class="nav-tab active" data-nav="top">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
-        <span>Home</span>
-      </a>
-      <a href="#explorer" class="nav-tab" data-nav="explorer">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <span>Formula</span>
-      </a>
-      <a href="#properties" class="nav-tab" data-nav="properties">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
-        <span>Properties</span>
-      </a>
-      <a href="#discovery" class="nav-tab" data-nav="discovery">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
-        <span>Discovery</span>
-      </a>
-      <a href="#applications" class="nav-tab" data-nav="applications">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="M12 12 20 7.5M12 12v9M12 12 4 7.5"/></svg>
-        <span>Applications</span>
-      </a>
-      <a href="#vision" class="nav-tab" data-nav="vision">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        <span>Vision</span>
-      </a>
-    </nav>
-
-    <div class="topbar__actions">
-      <button type="button" class="family-pill" id="familiesModalBtn" aria-haspopup="dialog" aria-controls="familiesModalOverlay" title="Switch material family">
-        <span class="family-pill__dot" aria-hidden="true"></span>
-        <span>DPOs</span>
-      </button>
-
-      <button type="button" class="action-pill" id="teamModalBtn" aria-haspopup="dialog" aria-controls="teamModalOverlay" title="Research team &amp; institution">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        <span>Team</span>
-      </button>
-
-      <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Switch theme">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-      </button>
-
-      <button class="nav__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </div>
-</header>
-
-<!-- ============ 1040PX CARD-ON-CANVAS FLOW ============ -->
-<main class="page" id="top">
-
+{% block content %}
   <!-- HERO CARD -->
   <section class="card card--hero" data-section="top">
     <div class="hero__grid">
@@ -97,14 +13,13 @@ document.documentElement.classList.add("js");
       <div class="hero__content">
         <p class="eyebrow">AI-Driven Materials Discovery Platform</p>
         <h1>Discovering Tomorrow&rsquo;s Materials Today.</h1>
-        <p class="hero__lede">
+        <p class="hero__lede justify-text">
           AtomAI uses machine learning to predict material properties before
           synthesis, helping researchers accelerate materials discovery while
           reducing time, cost, and experimental effort.
         </p>
         <div class="hero__cta">
-          <a href="#explorer" class="btn btn--teal">Start Exploring</a>
-          <a href="#properties" class="btn btn--outline">Band-Gap Screen</a>
+          <a href="#compositions" class="btn btn--teal" data-home-section="compositions">Find Compositions &rarr;</a>
         </div>
       </div>
     </div>
@@ -133,458 +48,251 @@ document.documentElement.classList.add("js");
     </div>
   </section>
 
-  <!-- FORMULA SEARCH SEGMENT (SAGE-TEAL) -->
-  <section id="explorer" class="card card--segment card--teal" data-section="explorer">
-    <header class="card__head">
-      <div>
-        <span class="segment-tag segment-tag--teal">Formula Lookup</span>
-        <h2>Find a Compound by Formula</h2>
-      </div>
-      <span class="formula-chip" aria-label="General formula A A prime B B prime O6">AA&#x2032;BB&#x2032;O<sub>6</sub></span>
-    </header>
+  <!-- FIND COMPOSITIONS GATEWAY PREVIEW -->
+  <section id="compositions" class="section-block" data-section="compositions" data-reveal>
+    <div class="section-outer-head">
+      <h2 class="section-outer-title">Find Compositions</h2>
+    </div>
 
-    <form method="POST" action="{{ url_for('home') }}" class="search-box" id="searchForm" autocomplete="off" novalidate>
-      <div class="site-groups">
-        <fieldset class="site-group" aria-label="A-site elements">
-          <legend class="site-group__legend">A-Site Pair</legend>
-          <div class="field">
-            <label for="A">A Site</label>
-            <input list="elements" id="A" name="A" placeholder="e.g. Sr" value="{{ submitted.A or '' }}" required spellcheck="false">
-          </div>
-          <div class="field">
-            <label for="Ap">A&#x2032; Site</label>
-            <input list="elements" id="Ap" name="Ap" placeholder="e.g. Sr" value="{{ submitted.Ap or '' }}" required spellcheck="false">
-          </div>
-        </fieldset>
-
-        <fieldset class="site-group" aria-label="B-site elements">
-          <legend class="site-group__legend">B-Site Pair</legend>
-          <div class="field">
-            <label for="B">B Site</label>
-            <input list="elements" id="B" name="B" placeholder="e.g. Ni" value="{{ submitted.B or '' }}" required spellcheck="false">
-          </div>
-          <div class="field">
-            <label for="Bp">B&#x2032; Site</label>
-            <input list="elements" id="Bp" name="Bp" placeholder="e.g. W" value="{{ submitted.Bp or '' }}" required spellcheck="false">
-          </div>
-        </fieldset>
+    <div class="card card--gateway card--cobalt-frame">
+      <div class="gateway-header">
+        <div class="gateway-icon-tile" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8 11h6M11 8v6"/></svg>
+        </div>
+        <div>
+          <p class="gateway-kicker">Double Perovskite Oxides &middot; AA&#x2032;BB&#x2032;O<sub>6</sub></p>
+          <h3 class="gateway-prompt">Choose a search mode</h3>
+        </div>
       </div>
 
-      <div class="box-foot">
-        <p class="box-hint">Order within a site pair does not matter (Ag/Bi = Bi/Ag), while A/A&#x2032; and B/B&#x2032; sites remain distinct.</p>
-        <button type="submit" class="btn btn--teal" id="searchBtn">Find Formula</button>
+      <div class="info-bar" aria-label="Dataset summary">
+        <div class="info-bar__item">
+          <svg class="info-bar__icon info-bar__icon--cobalt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+          <span><strong>{{ total_materials }}</strong> Total DPOs</span>
+        </div>
+        <div class="info-bar__item">
+          <svg class="info-bar__icon info-bar__icon--indigo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>
+          <span><strong>{{ total_elements }}</strong> Elements</span>
+        </div>
+        <div class="info-bar__item">
+          <svg class="info-bar__icon info-bar__icon--ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+          <span><strong>{{ '{:,}'.format(total_known) }}</strong> Known DPOs</span>
+        </div>
+        <div class="info-bar__item">
+          <svg class="info-bar__icon info-bar__icon--warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+          <span><strong>{{ '{:,}'.format(total_predicted) }}</strong> ML-Predicted DPOs</span>
+        </div>
       </div>
 
-      <datalist id="elements">
-        {% for e in elements %}<option value="{{ e }}">{% endfor %}
-      </datalist>
-    </form>
+      <div class="gateway-grid">
+        <a href="{{ url_for('compositions_formula') }}" class="gateway-box" data-expand-transition="Search by Formula" data-expand-sub="Preparing 4-site lookup workspace…" data-expand-accent="teal" data-return-section="compositions">
+          <div class="gateway-box__head">
+            <span class="gateway-badge gateway-badge--blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h6M8 11h8"/></svg>
+            </span>
+            <h4>Search by Formula</h4>
+          </div>
+          <p class="gateway-box__desc justify-text">
+            Look up double perovskite oxide compounds directly using their A, A&#x2032;, B, and B&#x2032; site elements.
+          </p>
+          <div class="gateway-box__foot">
+            <span class="btn btn--cobalt gateway-btn">Start Search &rarr;</span>
+          </div>
+        </a>
 
-    <div id="resultsWrapper" class="results-area" aria-live="polite">
-      {% if message %}
-      <div class="notice notice--error">
-        <strong>No match found</strong>
-        <p>{{ message }}</p>
+        <a href="{{ url_for('compositions_properties') }}" class="gateway-box" data-expand-transition="Search by Properties" data-expand-sub="Loading band-gap screening filters…" data-expand-accent="cobalt" data-return-section="compositions">
+          <div class="gateway-box__head">
+            <span class="gateway-badge gateway-badge--green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+            </span>
+            <h4>Search by Properties</h4>
+          </div>
+          <p class="gateway-box__desc justify-text">
+            Screen compounds across the indexed catalog by target application, band-gap range, and material status.
+          </p>
+          <div class="gateway-box__foot">
+            <span class="btn btn--cobalt gateway-btn">Start Search &rarr;</span>
+          </div>
+        </a>
       </div>
-      {% endif %}
+    </div>
+  </section>
 
-      {% if materials %}
-        {% if materials|length > 1 %}
-        <p class="match-count">{{ materials|length }} matching compounds found for this site combination.</p>
-        {% endif %}
+  <!-- DISCOVERY WORKFLOW PREVIEW (MINIMAL 4 TILES -> /discovery) -->
+  <section id="discovery" class="section-block" data-section="discovery" data-reveal>
+    <div class="section-outer-head">
+      <span class="segment-tag segment-tag--indigo">Discovery Workflow</span>
+      <h2 class="section-outer-title">Discover Beyond Existing Materials</h2>
+    </div>
 
-        {% for material in materials %}
-        <article class="result">
-          <div class="result__header">
-            <div>
-              <p class="result__type">
-                {{ material.DPO_Type.split(':')[0].strip().replace(' ', '-') }} DPO
-                {% if ':' in material.DPO_Type %}<span class="result__pattern">{{ material.DPO_Type.split(':')[1] | dpo_pattern }}</span>{% endif %}
-              </p>
-              <h3 class="formula">{{ material.Formula | chem }}</h3>
-            </div>
-            <div class="badges">
-              <span class="badge {{ 'badge--stable' if material.stable else 'badge--unstable' }}">{{ 'Stable' if material.stable else 'Unstable' }}</span>
-              <span class="badge {{ 'badge--known' if material.Material_Status == 'Known' else 'badge--predicted' }}">{{ 'Known' if material.Material_Status == 'Known' else 'Predicted by ML' }}</span>
-            </div>
-          </div>
+    <div class="card card--segment card--indigo-frame">
+      <div class="card-action-bar">
+        <a href="{{ url_for('discovery_page') }}" class="btn btn--indigo btn--inbox-tab" data-expand-transition="Discovery Workflow" data-expand-sub="Loading 4-stage pipeline & 30 figures…" data-expand-accent="indigo" data-return-section="discovery">Open Full Workflow &rarr;</a>
+      </div>
+      <div class="flow-grid flow-grid--minimal">
+        <a href="{{ url_for('discovery_page') }}#disc-stage-1" class="subcard flow-tile" data-expand-transition="AI-Based Property Prediction" data-expand-sub="Loading XGBoost models & validation metrics…" data-expand-accent="indigo" data-return-section="discovery">
+          {{ asset('flow_predict', 'flow', 'AI-Based Property Prediction') }}
+          <h3>AI-Based Property Prediction</h3>
+        </a>
+        <a href="{{ url_for('discovery_page') }}#disc-stage-2" class="subcard flow-tile" data-expand-transition="Curated Materials Database" data-expand-sub="Loading 67-element periodic table & funnels…" data-expand-accent="indigo" data-return-section="discovery">
+          {{ asset('flow_database', 'flow', 'Curated Materials Database') }}
+          <h3>Curated Materials Database</h3>
+        </a>
+        <a href="{{ url_for('discovery_page') }}#disc-stage-3" class="subcard flow-tile" data-expand-transition="Interactive Search Platform" data-expand-sub="Loading indexed search & inspection guide…" data-expand-accent="indigo" data-return-section="discovery">
+          {{ asset('flow_search', 'flow', 'Interactive Search Platform') }}
+          <h3>Interactive Search Platform</h3>
+        </a>
+        <a href="{{ url_for('discovery_page') }}#disc-stage-4" class="subcard flow-tile" data-expand-transition="New Materials Discovery" data-expand-sub="Loading screening funnel & distribution…" data-expand-accent="indigo" data-return-section="discovery">
+          {{ asset('flow_discovery', 'flow', 'New Materials Discovery') }}
+          <h3>New Materials Discovery</h3>
+        </a>
+      </div>
+    </div>
+  </section>
 
-          <dl class="metrics">
-            <div class="metric metric--wide">
-              <dt>Formula with oxidation state</dt>
-              <dd class="ion-row">{% for atom in material.atoms %}<span class="ion" data-ion="{{ atom.Atom_Key }}">{{ atom.Atom_Key }}</span>{% endfor %}</dd>
-            </div>
-            <div class="metric">
-              <dt>Tolerance factor</dt>
-              <dd>{{ '%.4f'|format(material.tolerance_factor) if material.tolerance_factor is not none else '&mdash;'|safe }}</dd>
-            </div>
-            <div class="metric">
-              <dt>Octahedral factor (&mu;)</dt>
-              <dd>{{ '%.4f'|format(material.mu) if material.mu is not none else '&mdash;'|safe }}</dd>
-            </div>
-            <div class="metric">
-              <dt>Band gap</dt>
-              <dd>{{ '%.4f'|format(material.Band_Gap) if material.Band_Gap is not none else '&mdash;'|safe }}<small>eV</small></dd>
-            </div>
-            {% if material.mean_confidence is not none %}
-            <div class="metric">
-              <dt>Confidence</dt>
-              <dd>{{ '%.1f'|format(material.mean_confidence * 100) }}<small>%</small></dd>
-            </div>
-            {% endif %}
-          </dl>
+  <!-- APPLICATIONS PREVIEW (-> /applications) -->
+  <section id="applications" class="section-block" data-section="applications" data-reveal>
+    <div class="section-outer-head">
+      <span class="segment-tag segment-tag--indigo">Energy &amp; Environment</span>
+      <h2 class="section-outer-title">Towards a Sustainable Future</h2>
+    </div>
 
-          <h4 class="atoms-title">Ionic composition</h4>
-          <div class="table-scroll">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th class="t-left">Site</th>
-                  <th class="t-left">Ion</th>
-                  <th>Radius (&Aring;)</th>
-                  <th>Electronegativity</th>
-                  <th>Ionization energy (kJ/mol)</th>
-                  <th>Electron affinity (kJ/mol)</th>
-                  <th>Atomic volume (cm&sup3;/mol)</th>
-                  <th>HOMO (eV)</th>
-                  <th>LUMO (eV)</th>
-                  <th>Group</th>
-                  <th>Period</th>
-                  <th>Thermal cond. (W/m&middot;K)</th>
-                </tr>
-              </thead>
-              <tbody>
-                {% set site_labels = ['A', "A\u2032", 'B', "B\u2032"] %}
-                {% for atom in material.atoms %}
-                <tr>
-                  <td class="t-left t-site">{{ site_labels[loop.index0] if loop.index0 < 4 else '' }}</td>
-                  <td class="t-left"><span class="ion" data-ion="{{ atom.Atom_Key }}">{{ atom.Atom_Key }}</span></td>
-                  <td>{{ atom.radii | sci }}</td>
-                  <td>{{ atom.Electronegativity | sci }}</td>
-                  <td>{{ atom.Ionization_Energy | sci }}</td>
-                  <td>{{ atom.Electron_Affinity | sci }}</td>
-                  <td>{{ atom.Atomic_Volume | sci }}</td>
-                  <td>{{ atom.HOMO | sci }}</td>
-                  <td>{{ atom.LUMO | sci }}</td>
-                  <td>{{ atom.Group }}</td>
-                  <td>{{ atom.Period }}</td>
-                  <td>{{ atom.Thermal_Conductivity | sci }}</td>
-                </tr>
-                {% endfor %}
-              </tbody>
-            </table>
-          </div>
+    <div class="card card--segment card--indigo">
+      <div class="card-action-bar">
+        <a href="{{ url_for('applications_page') }}" class="btn btn--indigo btn--inbox-tab" data-expand-transition="Applications" data-expand-sub="Preparing interactive 3D models…" data-expand-accent="indigo" data-return-section="applications">Explore Applications &rarr;</a>
+      </div>
+      <div class="apps-grid">
+        <article class="subcard app-preview-card app-preview-card--static">
+          {{ asset('app_photo', 'app-sm', 'Photocatalysts') }}
+          <h3>Photocatalysts</h3>
+          <p class="justify-text no-hyphen">Develop efficient photocatalysts for wastewater treatment and pollutant degradation under solar illumination.</p>
         </article>
-        {% endfor %}
-      {% endif %}
+        <article class="subcard app-preview-card app-preview-card--static">
+          {{ asset('app_pec', 'app-sm', 'PEC Water Splitting Materials') }}
+          <h3>PEC Water Splitting Materials</h3>
+          <p class="justify-text no-hyphen">Identify advanced materials for solar hydrogen generation and sustainable clean-energy technologies.</p>
+        </article>
+        <article class="subcard app-preview-card app-preview-card--static">
+          {{ asset('app_solar', 'app-sm', 'Solar Cell Materials') }}
+          <h3>Solar Cell Materials</h3>
+          <p class="justify-text no-hyphen">Develop advanced materials for efficient solar energy conversion and next-generation photovoltaic technologies.</p>
+        </article>
+      </div>
     </div>
   </section>
 
-  <!-- PROPERTY SEARCH SEGMENT (COBALT BLUE) -->
-  <section id="properties" class="card card--segment card--cobalt" data-section="properties">
-    <header class="card__head">
-      <div>
-        <span class="segment-tag segment-tag--cobalt">Property Screening</span>
-        <h2>Search by Material Properties</h2>
-      </div>
-      <span class="meta-pill">{{ total_materials }} indexed DPOs</span>
-    </header>
+  <!-- VISION ROADMAP PREVIEW (-> /vision) -->
+  <section id="vision" class="section-block" data-section="vision" data-reveal>
+    <div class="section-outer-head">
+      <span class="segment-tag segment-tag--plum">Roadmap</span>
+      <h2 class="section-outer-title">Our Vision Is Big</h2>
+    </div>
 
-    <div class="search-box" id="bandGapCard">
-      <div class="option-row">
-        <span class="option-row__label" id="applicationLabel">Target Application</span>
-        <div class="segmented segmented--radio" id="applicationChoice" role="radiogroup" aria-labelledby="applicationLabel">
-          <label>
-            <input type="radio" name="application" value="Photocatalyst">
-            <span>Photocatalyst</span>
-          </label>
-          <label>
-            <input type="radio" name="application" value="Solar Cell">
-            <span>Solar Cell</span>
-          </label>
-        </div>
+    <div class="card card--segment card--plum-frame">
+      <div class="card-action-bar">
+        <a href="{{ url_for('vision_page') }}" class="btn btn--plum btn--inbox-tab" data-expand-transition="Vision & Roadmap" data-expand-sub="Loading 2026–2036 strategic milestones…" data-expand-accent="plum" data-return-section="vision">Read Full Roadmap &rarr;</a>
       </div>
-
-      <div class="filters">
-        <div class="field">
-          <label for="bgMin">Minimum Band Gap (eV)</label>
-          <input type="number" step="0.0001" id="bgMin" placeholder="e.g. 0.5" inputmode="decimal">
-        </div>
-        <div class="field">
-          <label for="bgMax">Maximum Band Gap (eV)</label>
-          <input type="number" step="0.0001" id="bgMax" placeholder="e.g. 2.5" inputmode="decimal">
-        </div>
-        <div class="field">
-          <span class="group-label" id="statusLabel">Material Status</span>
-          <div class="segmented" id="bgStatusToggle" role="group" aria-labelledby="statusLabel">
-            <button type="button" class="segmented__btn is-active" data-status="Known" aria-pressed="true">Known</button>
-            <button type="button" class="segmented__btn is-active" data-status="Predicted" aria-pressed="true">Predicted</button>
+      <div class="roadmap" role="list">
+        <article class="milestone milestone--done" role="listitem">
+          <div class="milestone__head-row">
+            <span class="milestone__year">2026</span>
+            <span class="badge badge--stable">Completed</span>
           </div>
-        </div>
+          <h3>AI-Discovered Catalyst</h3>
+          <p class="justify-text no-hyphen">AI screens material candidates to identify and validate promising high-performance catalysts.</p>
+        </article>
+        <article class="milestone" role="listitem">
+          <span class="milestone__year">2029</span>
+          <h3>Materials Discovery Platform</h3>
+          <p class="justify-text no-hyphen">Developing a scalable AI-driven platform for next-generation materials discovery.</p>
+        </article>
+        <article class="milestone" role="listitem">
+          <span class="milestone__year">2032</span>
+          <h3>Regional Innovation Network</h3>
+          <p class="justify-text no-hyphen">Building collaboration among researchers, industries, and manufacturers to accelerate regional materials innovation.</p>
+        </article>
+        <article class="milestone" role="listitem">
+          <span class="milestone__year">2036</span>
+          <h3>Global Materials Leader</h3>
+          <p class="justify-text no-hyphen">Driving global innovation in sustainable materials for water, energy, and climate-related applications.</p>
+        </article>
       </div>
-
-      <div class="box-foot box-foot--end">
-        <p class="box-hint">Server-side sorted &amp; paginated across all {{ total_materials }} compounds (25 rows per page).</p>
-        <button type="button" class="btn btn--cobalt" id="bgSearchBtn">Search Materials</button>
-      </div>
-    </div>
-
-    <div class="results-area" id="bgResultsWrapper" aria-live="polite">
-      <div class="notice notice--empty">
-        <strong>No results yet</strong>
-        <p>Select an application (optional) and enter a band-gap range to explore matching compositions.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- DISCOVERY WORKFLOW SEGMENT (SLATE-INDIGO) -->
-  <section id="discovery" class="card card--segment card--indigo" data-section="discovery">
-    <header class="card__head">
-      <div>
-        <span class="segment-tag segment-tag--indigo">Discovery Workflow</span>
-        <h2>Discover Beyond Existing Materials</h2>
-      </div>
-    </header>
-
-    <div class="flow-grid">
-      <article class="subcard">
-        {{ asset('flow_predict', 'flow', 'AI-Based Property Prediction') }}
-        <h3>AI-Based Property Prediction</h3>
-        <p>Predict material stability, band gap, and relevant properties using machine learning.</p>
-      </article>
-      <article class="subcard">
-        {{ asset('flow_database', 'flow', 'Curated Materials Database') }}
-        <h3>Curated Materials Database</h3>
-        <p>Organise known and predicted material compositions and their properties in a structured database.</p>
-      </article>
-      <article class="subcard">
-        {{ asset('flow_search', 'flow', 'Interactive Search Platform') }}
-        <h3>Interactive Search Platform</h3>
-        <p>Explore material compositions and predicted properties through an interactive platform.</p>
-      </article>
-      <article class="subcard">
-        {{ asset('flow_discovery', 'flow', 'New Materials Discovery') }}
-        <h3>New Materials Discovery</h3>
-        <p>Identify promising materials for further computational validation and experimental investigation.</p>
-      </article>
     </div>
   </section>
 
-  <!-- APPLICATIONS SEGMENT (SLATE-INDIGO) -->
-  <section id="applications" class="card card--segment card--indigo" data-section="applications">
-    <header class="card__head">
-      <div>
-        <span class="segment-tag segment-tag--indigo">Energy &amp; Environment</span>
-        <h2>Towards a Sustainable Future</h2>
-      </div>
-    </header>
-
-    <div class="apps-grid">
-      <article class="subcard app-card">
-        <div class="model-viewer model-viewer--app" role="img" aria-label="3D model: solar cell materials"
-             data-glb="{{ url_for('static', filename='models/AtomAI_Solar_Cell.glb') }}" data-tilt="0.1" data-spin="0.3" data-fit="box">
-          {{ asset('app_solar', 'app', '') }}
-        </div>
-        <h3>Solar Cell Materials</h3>
-        <p>Develop advanced materials for efficient solar energy conversion and next-generation photovoltaic technologies.</p>
-      </article>
-      <article class="subcard app-card">
-        <div class="model-viewer model-viewer--app" role="img" aria-label="3D model: photocatalysts"
-             data-glb="{{ url_for('static', filename='models/AtomAI_Photocatalysis.glb') }}" data-tilt="0.1" data-spin="0.3" data-fit="box">
-          {{ asset('app_photo', 'app', '') }}
-        </div>
-        <h3>Photocatalysts</h3>
-        <p>Develop efficient photocatalysts for wastewater treatment and pollutant degradation.</p>
-      </article>
-      <article class="subcard app-card">
-        <div class="model-viewer model-viewer--app" role="img" aria-label="3D model: PEC water splitting materials"
-             data-glb="{{ url_for('static', filename='models/AtomAI_PEC_Water_Splitting.glb') }}" data-tilt="0.1" data-spin="0.3" data-fit="box">
-          {{ asset('app_pec', 'app', '') }}
-        </div>
-        <h3>PEC Water Splitting Materials</h3>
-        <p>Identify advanced materials for solar hydrogen generation and sustainable energy technologies.</p>
-      </article>
+  <!-- RESEARCH LAB & TEAM PREVIEW (LAST BLOCK -> /team) -->
+  <section id="team" class="section-block" data-section="team" data-reveal>
+    <div class="section-outer-head">
+      <span class="segment-tag segment-tag--indigo">About AtomAI</span>
+      <h2 class="section-outer-title">Research Team &amp; Laboratory</h2>
     </div>
-  </section>
 
-  <!-- VISION ROADMAP SEGMENT (DUSTY PLUM) -->
-  <section id="vision" class="card card--segment card--plum" data-section="vision">
-    <header class="card__head">
-      <div>
-        <span class="segment-tag segment-tag--plum">Roadmap</span>
-        <h2>Our Vision Is Big</h2>
+    <div class="card card--segment card--indigo card--team-strip">
+      <div class="card-action-bar">
+        <a href="{{ url_for('team_page') }}" class="btn btn--indigo btn--inbox-tab" data-expand-transition="Research Team & Lab" data-expand-sub="Loading profiles & exhibition gallery…" data-expand-accent="indigo" data-return-section="team">See Full Team &rarr;</a>
       </div>
-    </header>
 
-    <div class="roadmap" role="list">
-      <article class="milestone milestone--now" role="listitem">
-        <span class="milestone__year">2026</span>
-        <h3>AI-Discovered Catalyst</h3>
-        <p>AI screens material candidates to identify and validate promising high-performance catalysts.</p>
-      </article>
-      <article class="milestone" role="listitem">
-        <span class="milestone__year">2029</span>
-        <h3>Materials Discovery Platform</h3>
-        <p>Developing a scalable AI-driven platform for next-generation materials discovery.</p>
-      </article>
-      <article class="milestone" role="listitem">
-        <span class="milestone__year">2032</span>
-        <h3>Regional Innovation Network</h3>
-        <p>Building collaboration among researchers, industries, and manufacturers to accelerate regional materials innovation.</p>
-      </article>
-      <article class="milestone" role="listitem">
-        <span class="milestone__year">2036</span>
-        <h3>Global Materials Leader</h3>
-        <p>Driving global innovation in sustainable materials for water, energy, and climate-related applications.</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- RESEARCH LAB & TEAM SUMMARY CARD -->
-  <section id="about" class="card card--team-strip" data-section="about">
-    <div class="team-strip">
-      <div class="team-strip__info">
-        <div class="team-strip__logos">
+      <div class="team-inline-header team-inline-header--organized">
+        <div class="team-inline-header__logos team-inline-header__logos--lg">
           <img class="lab-logo lab-logo--light" src="{{ url_for('static', filename='msrl-logo-light.png') }}?v={{ app_version }}" alt="MSRL — Materials Science Research Laboratory">
           <img class="lab-logo lab-logo--dark" src="{{ url_for('static', filename='msrl-logo-dark.png') }}?v={{ app_version }}" alt="MSRL — Materials Science Research Laboratory">
+          <span class="team-inline-header__divider" aria-hidden="true"></span>
           {{ asset('du_logo', 'du', 'University of Dhaka') }}
         </div>
-        <div>
-          <p class="eyebrow">Materials Science Research Laboratory (MSRL)</p>
-          <h3>Department of Electrical and Electronic Engineering, University of Dhaka</h3>
-          <p class="team-strip__sub">Led by {{ supervisor.name }} with {{ researchers[0].name }} &amp; {{ researchers[1].name }}.</p>
+        <div class="team-inline-header__stack">
+          <h3 class="team-inline-header__lab">Materials Science Research Laboratory (MSRL)</h3>
+          <p class="team-inline-header__dept">Department of Electrical and Electronic Engineering</p>
+          <p class="team-inline-header__univ">University of Dhaka</p>
         </div>
       </div>
-      <div class="team-strip__actions">
-        <button type="button" class="btn btn--outline" data-open-modal="teamModalOverlay">View Research Team</button>
-        <a href="{{ lab_url }}" target="_blank" rel="noopener" class="btn btn--cobalt">Visit Our Lab</a>
+
+      <div class="gallery-rows" data-lightbox-group="team-home-gallery" aria-label="Team and exhibition highlights">
+        <div class="gallery-group">
+          <p class="gallery-group__label">AtomAI at BEAR Summit</p>
+          <div class="team-gallery-grid team-gallery-grid--4">
+          <button type="button" class="team-thumb" data-zoom-src="{{ url_for('static', filename='team/gallery_1.jpg') }}?v={{ app_version }}" data-zoom-caption="Team and faculty members at the poster booth during the BEAR Summit.">
+            <img src="{{ url_for('static', filename='team/gallery_1.jpg') }}?v={{ app_version }}" alt="Team and faculty at the poster booth" loading="lazy">
+          </button>
+          <button type="button" class="team-thumb" data-zoom-src="{{ url_for('static', filename='team/gallery_2.jpg') }}?v={{ app_version }}" data-zoom-caption="Durjoy Halder and Usama Bin Sehab outside the BEAR Summit exhibition venue.">
+            <img src="{{ url_for('static', filename='team/gallery_2.jpg') }}?v={{ app_version }}" alt="Durjoy Halder and Usama Bin Sehab outside the summit venue" loading="lazy">
+          </button>
+          <button type="button" class="team-thumb" data-zoom-src="{{ url_for('static', filename='team/gallery_3.jpg') }}?v={{ app_version }}" data-zoom-caption="Presenting the AtomAI platform and poster to a visitor at the exhibition booth.">
+            <img src="{{ url_for('static', filename='team/gallery_3.jpg') }}?v={{ app_version }}" alt="Presenting AtomAI at the exhibition booth" loading="lazy">
+          </button>
+          <button type="button" class="team-thumb" data-zoom-src="{{ url_for('static', filename='team/gallery_4.jpg') }}?v={{ app_version }}" data-zoom-caption="Durjoy Halder and Usama Bin Sehab on stage at the National Semiconductor Symposium & BEAR Summit 2026.">
+            <img src="{{ url_for('static', filename='team/gallery_4.jpg') }}?v={{ app_version }}" alt="On stage at National Semiconductor Symposium & BEAR Summit 2026" loading="lazy">
+          </button>
+          </div>
+        </div>
+        <div class="gallery-split-row">
+          <div class="gallery-group">
+            <p class="gallery-group__label">Dhaka University</p>
+            <div class="team-gallery-grid team-gallery-grid--2">
+          <button type="button" class="team-thumb" data-zoom-src="{{ url_for('static', filename='team/gallery_5.jpg') }}?v={{ app_version }}" data-zoom-caption="University of Dhaka booth group photo at the National Semiconductor Symposium & BEAR Summit 2026.">
+            <img src="{{ url_for('static', filename='team/gallery_5.jpg') }}?v={{ app_version }}" alt="University of Dhaka booth group photo" loading="lazy">
+          </button>
+          <button type="button" class="team-thumb" data-zoom-src="{{ url_for('static', filename='team/gallery_6.jpg') }}?v={{ app_version }}" data-zoom-caption="University of Dhaka delegation group photo at the summit banner.">
+            <img src="{{ url_for('static', filename='team/gallery_6.jpg') }}?v={{ app_version }}" alt="University of Dhaka delegation at the summit banner" loading="lazy">
+          </button>
+            </div>
+          </div>
+          <div class="gallery-group">
+            <p class="gallery-group__label">MSRL Lab</p>
+            <div class="team-gallery-grid team-gallery-grid--2">
+          <button type="button" class="team-thumb" data-zoom-src="{{ url_for('static', filename='team/gallery_7.jpg') }}?v={{ app_version }}" data-zoom-caption="Full MSRL research group gathering with Dr. Imtiaz Ahmed and lab members.">
+            <img src="{{ url_for('static', filename='team/gallery_7.jpg') }}?v={{ app_version }}" alt="Full MSRL research group gathering" loading="lazy">
+          </button>
+          <button type="button" class="team-thumb" data-zoom-src="{{ url_for('static', filename='team/gallery_8.jpg') }}?v={{ app_version }}" data-zoom-caption="MSRL team members with Dr. Imtiaz Ahmed at the Department of EEE, University of Dhaka.">
+            <img src="{{ url_for('static', filename='team/gallery_8.jpg') }}?v={{ app_version }}" alt="MSRL team members with Dr. Imtiaz Ahmed" loading="lazy">
+          </button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
+{% endblock %}
 
-</main>
-
-<!-- ============ FOOTER ============ -->
-<footer class="footer">
-  <div class="footer__inner">
-    <div class="footer__brand">
-      <img src="{{ url_for('static', filename='logo.png') }}?v={{ app_version }}" alt="">
-      <div>
-        <strong>AtomAI</strong>
-        <span>AI-Driven Materials Discovery Platform</span>
-      </div>
-    </div>
-    <div class="footer__meta">
-      <span>University of Dhaka &middot; Materials Science Research Laboratory</span>
-    </div>
-    <span class="footer__copy">&copy; 2026 AtomAI</span>
-  </div>
-</footer>
-
-<!-- ============ MODAL 1: MATERIAL DETAILS ============ -->
-<div class="modal-overlay" id="materialModalOverlay" aria-hidden="true">
-  <div class="modal modal--wide" id="materialModal" role="dialog" aria-modal="true" aria-label="Material details">
-    <button type="button" class="modal__close" data-close-modal aria-label="Close">&times;</button>
-    <div class="modal__body" id="materialModalBody"></div>
-  </div>
-</div>
-
-<!-- ============ MODAL 2: MATERIAL FAMILIES ============ -->
-<div class="modal-overlay" id="familiesModalOverlay" aria-hidden="true">
-  <div class="modal modal--compact" id="familiesModal" role="dialog" aria-modal="true" aria-labelledby="familiesModalTitle">
-    <button type="button" class="modal__close" data-close-modal aria-label="Close">&times;</button>
-    <div class="modal__head">
-      <span class="segment-tag segment-tag--teal">Material Families</span>
-      <h3 id="familiesModalTitle">Active &amp; Upcoming Databases</h3>
-    </div>
-    <div class="family-list" role="list">
-      <div class="family-item family-item--current" role="listitem">
-        <div>
-          <strong>Double Perovskite Oxides (DPOs)</strong>
-          <span>{{ total_materials }} known &amp; ML-predicted AA&#x2032;BB&#x2032;O<sub>6</sub> compounds</span>
-        </div>
-        <span class="badge badge--stable">Active</span>
-      </div>
-      <div class="family-item" role="listitem" aria-disabled="true">
-        <div>
-          <strong>Double Perovskite Halides</strong>
-          <span>Lead-free halide double perovskites</span>
-        </div>
-        <span class="badge badge--muted">Coming soon</span>
-      </div>
-      <div class="family-item" role="listitem" aria-disabled="true">
-        <div>
-          <strong>MXenes</strong>
-          <span>2D transition metal carbides &amp; nitrides</span>
-        </div>
-        <span class="badge badge--muted">Coming soon</span>
-      </div>
-      <div class="family-item" role="listitem" aria-disabled="true">
-        <div>
-          <strong>MOFs</strong>
-          <span>Metal-organic frameworks for catalysis &amp; storage</span>
-        </div>
-        <span class="badge badge--muted">Coming soon</span>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ============ MODAL 3: RESEARCH TEAM ============ -->
-<div class="modal-overlay" id="teamModalOverlay" aria-hidden="true">
-  <div class="modal modal--wide" id="teamModal" role="dialog" aria-modal="true" aria-labelledby="teamModalTitle">
-    <button type="button" class="modal__close" data-close-modal aria-label="Close">&times;</button>
-    <div class="modal__head">
-      <span class="segment-tag segment-tag--indigo">About AtomAI</span>
-      <h3 id="teamModalTitle">Research Team &amp; Laboratory</h3>
-    </div>
-
-    <p class="group-label">Supervisor</p>
-    <article class="person person--lead">
-      {{ asset('supervisor_photo', 'photo', supervisor.name) }}
-      <div class="person__body">
-        <h4>{{ supervisor.name }}</h4>
-        <p class="person__role">{{ supervisor.role }}</p>
-        <p class="person__lab">{{ supervisor.lab }}</p>
-        <p class="person__aff">{{ supervisor.affiliation }}</p>
-        <p class="person__contact">Email: <a href="mailto:{{ supervisor.email }}">{{ supervisor.email }}</a></p>
-        <p class="person__contact">Phone: {{ supervisor.phone }}</p>
-      </div>
-    </article>
-
-    <p class="group-label">Researchers</p>
-    <div class="people-grid">
-      {% for r in researchers %}
-      <article class="person">
-        <img class="asset asset--photo asset--photo-img" src="{{ url_for('static', filename=r.photo) }}?v={{ app_version }}" alt="{{ r.name }}">
-        <div class="person__body">
-          <h4>{{ r.name }}</h4>
-          <p class="person__role">{{ r.role }}</p>
-          <p class="person__lab">{{ r.lab }}</p>
-          {% if r.affiliation %}<p class="person__aff">{{ r.affiliation }}</p>{% endif %}
-          <p class="person__contact">Email: <a href="mailto:{{ r.email }}">{{ r.email }}</a></p>
-          {% if r.phone %}<p class="person__contact">Phone: {{ r.phone }}</p>{% endif %}
-        </div>
-      </article>
-      {% endfor %}
-    </div>
-
-    <div class="modal-lab-foot">
-      <div class="team-strip__logos">
-        <img class="lab-logo lab-logo--light" src="{{ url_for('static', filename='msrl-logo-light.png') }}?v={{ app_version }}" alt="MSRL">
-        <img class="lab-logo lab-logo--dark" src="{{ url_for('static', filename='msrl-logo-dark.png') }}?v={{ app_version }}" alt="MSRL">
-        {{ asset('du_logo', 'du', 'University of Dhaka') }}
-      </div>
-      <div class="modal-lab-foot__text">
-        <strong>Materials Science Research Laboratory (MSRL)</strong>
-        <span>Department of Electrical and Electronic Engineering, University of Dhaka</span>
-      </div>
-      <a href="{{ lab_url }}" target="_blank" rel="noopener" class="btn btn--outline">Visit Our Lab</a>
-    </div>
-  </div>
-</div>
-
-<script src="{{ url_for('static', filename='script.js') }}?v={{ app_version }}"></script>
+{% block scripts %}
 <script src="{{ url_for('static', filename='vendor/crystal-viewer.js') }}?v=4" defer></script>
-</body>
-</html>
+{% endblock %}

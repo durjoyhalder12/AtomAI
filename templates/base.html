@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="view-transition" content="same-origin">
+<title>{{ page_title or 'AtomAI — AI-Driven Materials Discovery Platform' }}</title>
+<meta name="description" content="AtomAI is an AI-driven materials discovery platform from the Materials Science Research Laboratory, University of Dhaka. Search more than 530,000 double perovskite oxides.">
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='logo.png') }}?v={{ app_version }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+document.documentElement.classList.add("js");
+(function () {
+  var theme = "light";
+  try {
+    var saved = localStorage.getItem("atomai-theme");
+    if (saved === "dark" || saved === "light") theme = saved;
+  } catch (e) {}
+  document.documentElement.setAttribute("data-theme", theme);
+  document.documentElement.style.backgroundColor = theme === "dark" ? "#030303" : "#f4f6f9";
+
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  try {
+    if (sessionStorage.getItem("atomai-restore-scroll-now") === "1" && "scrollRestoration" in history) {
+      history.scrollRestoration = "manual";
+    }
+    if (!reduceMotion) {
+      var mode = sessionStorage.getItem("atomai-transition-mode");
+      var accent = sessionStorage.getItem("atomai-transition-accent");
+      if (accent) {
+        document.documentElement.setAttribute("data-pt-accent", accent);
+      }
+      if (mode === "expand") {
+        document.documentElement.classList.add("is-expand-entering");
+      } else if (mode === "back" || mode === "nav") {
+        document.documentElement.classList.add("is-back-entering");
+      }
+    }
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v={{ app_version }}">
+</head>
+<body class="app-shell {{ 'is-home' if is_home else 'is-detail' }}" data-active-nav="{{ active_nav or 'top' }}">
+
+<!-- ============ FIXED SINGLE-LINE TOPBAR ============ -->
+<header class="topbar" id="topbar">
+  <div class="topbar__inner">
+    <a href="{{ url_for('home') }}#top" class="brand" data-nav="top" data-home-section="top" aria-label="AtomAI home">
+      <img class="brand__logo" src="{{ url_for('static', filename='logo.png') }}?v={{ app_version }}" alt="">
+      <span class="brand__name">Atom<em>AI</em></span>
+    </a>
+
+    <nav class="topbar__nav" id="navLinks" aria-label="Primary">
+      <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+      <a href="{{ url_for('home') }}#top" class="nav-tab {{ 'active' if active_nav == 'top' else '' }}" data-nav="top" data-home-section="top" {% if active_nav == 'top' %}aria-current="page"{% endif %}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+        <span>Home</span>
+      </a>
+      <a href="{{ url_for('home') }}#compositions" class="nav-tab {{ 'active' if active_nav == 'compositions' else '' }}" data-nav="compositions" data-home-section="compositions" {% if active_nav == 'compositions' %}aria-current="page"{% endif %}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>Find Compositions</span>
+      </a>
+      <a href="{{ url_for('home') }}#discovery" class="nav-tab {{ 'active' if active_nav == 'discovery' else '' }}" data-nav="discovery" data-home-section="discovery" {% if active_nav == 'discovery' %}aria-current="page"{% endif %}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+        <span>Discovery</span>
+      </a>
+      <a href="{{ url_for('home') }}#applications" class="nav-tab {{ 'active' if active_nav == 'applications' else '' }}" data-nav="applications" data-home-section="applications" {% if active_nav == 'applications' %}aria-current="page"{% endif %}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="M12 12 20 7.5M12 12v9M12 12 4 7.5"/></svg>
+        <span>Applications</span>
+      </a>
+      <a href="{{ url_for('home') }}#vision" class="nav-tab {{ 'active' if active_nav == 'vision' else '' }}" data-nav="vision" data-home-section="vision" {% if active_nav == 'vision' %}aria-current="page"{% endif %}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span>Vision</span>
+      </a>
+      <a href="{{ url_for('home') }}#team" class="nav-tab {{ 'active' if active_nav == 'team' else '' }}" data-nav="team" data-home-section="team" {% if active_nav == 'team' %}aria-current="page"{% endif %}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Team</span>
+      </a>
+    </nav>
+
+    <div class="topbar__actions">
+      <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Switch theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+
+      <button type="button" class="icon-btn families-menu-btn" id="familiesModalBtn" aria-haspopup="dialog" aria-controls="familiesModalOverlay" aria-label="Material families — current: Double Perovskite Oxides (DPOs)" title="Current: Double Perovskite Oxides (DPOs)">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
+        <span class="active-dot" aria-hidden="true"></span>
+      </button>
+
+      <button class="nav__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MAIN PAGE CANVAS ============ -->
+<main class="page" id="top">
+  {% block content %}{% endblock %}
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <img src="{{ url_for('static', filename='logo.png') }}?v={{ app_version }}" alt="">
+      <div>
+        <strong>AtomAI</strong>
+        <span>AI-Driven Materials Discovery Platform</span>
+      </div>
+    </div>
+    <div class="footer__meta">
+      <span>University of Dhaka &middot; Materials Science Research Laboratory</span>
+    </div>
+    <span class="footer__copy">&copy; 2026 AtomAI</span>
+  </div>
+</footer>
+
+<!-- ============ ANIMATED PAGE TRANSITION OVERLAY ============ -->
+<div class="pt-overlay" id="pageTransitionOverlay" aria-hidden="true" role="status" aria-live="polite">
+  <div class="pt-card">
+    <div class="pt-emblem" aria-hidden="true">
+      <span class="pt-ring pt-ring--outer"></span>
+      <span class="pt-ring pt-ring--inner"></span>
+      <img src="{{ url_for('static', filename='logo.png') }}?v={{ app_version }}" alt="">
+    </div>
+    <p class="pt-kicker" id="ptKicker">AtomAI &middot; Opening Section</p>
+    <h2 class="pt-title" id="ptTitle">Loading&hellip;</h2>
+    <p class="pt-sub" id="ptSub">Preparing workspace&hellip;</p>
+    <div class="pt-track" aria-hidden="true">
+      <span class="pt-bar" id="ptBar"></span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODAL: MATERIAL DETAILS ============ -->
+<div class="modal-overlay" id="materialModalOverlay" aria-hidden="true">
+  <div class="modal modal--wide" id="materialModal" role="dialog" aria-modal="true" aria-label="Material details">
+    <button type="button" class="modal__close" data-close-modal aria-label="Close">&times;</button>
+    <div class="modal__body" id="materialModalBody"></div>
+  </div>
+</div>
+
+<!-- ============ MODAL: MATERIAL FAMILIES ============ -->
+<div class="modal-overlay" id="familiesModalOverlay" aria-hidden="true">
+  <div class="modal modal--compact" id="familiesModal" role="dialog" aria-modal="true" aria-labelledby="familiesModalTitle">
+    <button type="button" class="modal__close" data-close-modal aria-label="Close">&times;</button>
+    <div class="modal__head">
+      <span class="segment-tag segment-tag--teal">Material Families</span>
+      <h3 id="familiesModalTitle">Active &amp; Upcoming Databases</h3>
+    </div>
+    <div class="family-list" role="list">
+      <div class="family-item family-item--current" role="listitem">
+        <div>
+          <strong>Double Perovskite Oxides (DPOs)</strong>
+          <span>{{ total_materials }} known &amp; ML-predicted AA&#x2032;BB&#x2032;O<sub>6</sub> compounds</span>
+        </div>
+        <span class="badge badge--stable">Active</span>
+      </div>
+      <div class="family-item" role="listitem" aria-disabled="true">
+        <div>
+          <strong>Double Perovskite Halides</strong>
+          <span>Lead-free halide double perovskites</span>
+        </div>
+        <span class="badge badge--muted">Coming soon</span>
+      </div>
+      <div class="family-item" role="listitem" aria-disabled="true">
+        <div>
+          <strong>MXenes</strong>
+          <span>2D transition metal carbides &amp; nitrides</span>
+        </div>
+        <span class="badge badge--muted">Coming soon</span>
+      </div>
+      <div class="family-item" role="listitem" aria-disabled="true">
+        <div>
+          <strong>MOFs</strong>
+          <span>Metal-organic frameworks for catalysis &amp; storage</span>
+        </div>
+        <span class="badge badge--muted">Coming soon</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ LIGHTBOX MODAL (FIGURES & PHOTOS) ============ -->
+<div class="lightbox-overlay" id="lightboxOverlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Enlarged image preview">
+  <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Close preview">&times;</button>
+  <button type="button" class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Previous image">&#8249;</button>
+  <figure class="lightbox__stage">
+    <img id="lightboxImg" src="" alt="">
+    <figcaption id="lightboxCaption"></figcaption>
+  </figure>
+  <button type="button" class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Next image">&#8250;</button>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}?v={{ app_version }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

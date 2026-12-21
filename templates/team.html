@@ -7,14 +7,14 @@
 
   <section class="section-block">
     <div class="section-outer-head">
-      <span class="segment-tag segment-tag--indigo">About AtomAI</span>
+      <span class="segment-tag segment-tag--plum">About AtomAI</span>
       <h1 class="section-outer-title">Research Team &amp; Laboratory</h1>
       <p class="section-outer-lede justify-text">
         AtomAI is developed at the <strong>Materials Science Research Laboratory (MSRL)</strong>, Department of Electrical and Electronic Engineering, University of Dhaka. Our group combines machine learning, first-principles computational modeling, and experimental materials characterization to accelerate the discovery of functional oxides for sustainable energy and environmental applications.
       </p>
     </div>
 
-    <div class="card card--segment card--indigo">
+    <div class="card card--segment card--plum-frame">
       <p class="group-label">Supervisor</p>
       <article class="person person--lead">
         {{ asset('supervisor_photo', 'photo', supervisor.name) }}
@@ -50,75 +50,44 @@
   <!-- GALLERY BLOCK -->
   <section class="section-block">
     <div class="section-outer-head">
-      <span class="segment-tag segment-tag--cobalt">Highlights</span>
+      <span class="segment-tag segment-tag--plum">Highlights</span>
       <h2 class="section-outer-title">Team &amp; Exhibition Gallery</h2>
     </div>
 
-    <div class="card card--segment card--cobalt">
-      <div class="gallery-rows" data-lightbox-group="team-page-gallery" aria-label="Team and exhibition highlights">
+    <div class="card card--segment card--plum-frame">
+      <div class="gallery-rows gallery-rows--stacked" data-lightbox-group="team-page-gallery" aria-label="Team and exhibition highlights">
         <div class="gallery-group">
-          <p class="gallery-group__label">AtomAI at BEAR Summit</p>
-          <div class="team-gallery-grid team-gallery-grid--captioned team-gallery-grid--4">
-          <figure class="gallery-card">
-            <div class="gallery-frame">
-              <img src="{{ url_for('static', filename='team/gallery_1.jpg') }}?v={{ app_version }}" alt="Team and faculty at the poster booth" loading="lazy" data-zoom>
-            </div>
-            <figcaption class="justify-text no-hyphen">Team and faculty members at the poster booth during the BEAR Summit.</figcaption>
-          </figure>
-          <figure class="gallery-card">
-            <div class="gallery-frame">
-              <img src="{{ url_for('static', filename='team/gallery_2.jpg') }}?v={{ app_version }}" alt="Durjoy Halder and Usama Bin Sehab outside the summit venue" loading="lazy" data-zoom>
-            </div>
-            <figcaption class="justify-text no-hyphen">Durjoy Halder and Usama Bin Sehab outside the BEAR Summit exhibition venue.</figcaption>
-          </figure>
-          <figure class="gallery-card">
-            <div class="gallery-frame">
-              <img src="{{ url_for('static', filename='team/gallery_3.jpg') }}?v={{ app_version }}" alt="Presenting AtomAI at the exhibition booth" loading="lazy" data-zoom>
-            </div>
-            <figcaption class="justify-text no-hyphen">Presenting the AtomAI platform and poster to a visitor at the exhibition booth.</figcaption>
-          </figure>
-          <figure class="gallery-card">
-            <div class="gallery-frame">
-              <img src="{{ url_for('static', filename='team/gallery_4.jpg') }}?v={{ app_version }}" alt="On stage at National Semiconductor Symposium & BEAR Summit 2026" loading="lazy" data-zoom>
-            </div>
-            <figcaption class="justify-text no-hyphen">Durjoy Halder and Usama Bin Sehab on stage at the National Semiconductor Symposium & BEAR Summit 2026.</figcaption>
-          </figure>
+          <p class="gallery-group__label">AtomAI at BEAR Summit 2026</p>
+          <div class="team-gallery-grid team-gallery-grid--captioned team-gallery-grid--2">
+            <figure class="gallery-card">
+              <div class="gallery-frame">
+                <img src="{{ url_for('static', filename='team/gallery_1.jpg') }}?v={{ app_version }}" alt="Presented our project in front of the Honorable PM" loading="lazy" data-zoom>
+              </div>
+              <figcaption class="justify-text no-hyphen">Presented our project in front of the Honorable PM.</figcaption>
+            </figure>
+            <figure class="gallery-card">
+              <div class="gallery-frame">
+                <img src="{{ url_for('static', filename='team/gallery_2.jpg') }}?v={{ app_version }}" alt="Durjoy Halder and Usama Bin Sehab at the BEAR Summit 2026" loading="lazy" data-zoom>
+              </div>
+              <figcaption class="justify-text no-hyphen">Durjoy Halder and Usama Bin Sehab at the BEAR Summit 2026.</figcaption>
+            </figure>
           </div>
         </div>
-        <div class="gallery-split-row">
-          <div class="gallery-group">
-            <p class="gallery-group__label">Dhaka University</p>
-            <div class="team-gallery-grid team-gallery-grid--captioned team-gallery-grid--2">
-          <figure class="gallery-card">
-            <div class="gallery-frame">
-              <img src="{{ url_for('static', filename='team/gallery_5.jpg') }}?v={{ app_version }}" alt="University of Dhaka booth group photo" loading="lazy" data-zoom>
-            </div>
-            <figcaption class="justify-text no-hyphen">University of Dhaka booth group photo at the National Semiconductor Symposium & BEAR Summit 2026.</figcaption>
-          </figure>
-          <figure class="gallery-card">
-            <div class="gallery-frame">
-              <img src="{{ url_for('static', filename='team/gallery_6.jpg') }}?v={{ app_version }}" alt="University of Dhaka delegation at the summit banner" loading="lazy" data-zoom>
-            </div>
-            <figcaption class="justify-text no-hyphen">University of Dhaka delegation group photo at the summit banner.</figcaption>
-          </figure>
-            </div>
-          </div>
-          <div class="gallery-group">
-            <p class="gallery-group__label">MSRL Lab</p>
-            <div class="team-gallery-grid team-gallery-grid--captioned team-gallery-grid--2">
-          <figure class="gallery-card">
-            <div class="gallery-frame">
-              <img src="{{ url_for('static', filename='team/gallery_7.jpg') }}?v={{ app_version }}" alt="Full MSRL research group gathering" loading="lazy" data-zoom>
-            </div>
-            <figcaption class="justify-text no-hyphen">Full MSRL research group gathering with Dr. Imtiaz Ahmed and lab members.</figcaption>
-          </figure>
-          <figure class="gallery-card">
-            <div class="gallery-frame">
-              <img src="{{ url_for('static', filename='team/gallery_8.jpg') }}?v={{ app_version }}" alt="MSRL team members with Dr. Imtiaz Ahmed" loading="lazy" data-zoom>
-            </div>
-            <figcaption class="justify-text no-hyphen">MSRL team members with Dr. Imtiaz Ahmed at the Department of EEE, University of Dhaka.</figcaption>
-          </figure>
-            </div>
+        <div class="gallery-group gallery-group--wide">
+          <p class="gallery-group__label">Our MSRL Lab</p>
+          <div class="team-gallery-grid team-gallery-grid--captioned team-gallery-grid--2">
+            <figure class="gallery-card">
+              <div class="gallery-frame">
+                <img src="{{ url_for('static', filename='team/gallery_7.jpg') }}?v={{ app_version }}" alt="Full MSRL research group gathering with Dr. Imtiaz Ahmed" loading="lazy" data-zoom>
+              </div>
+              <figcaption class="justify-text no-hyphen">Full MSRL research group gathering with Dr. Imtiaz Ahmed.</figcaption>
+            </figure>
+            <figure class="gallery-card">
+              <div class="gallery-frame">
+                <img class="gallery-img--crop-low" src="{{ url_for('static', filename='team/gallery_8.jpg') }}?v={{ app_version }}" alt="Part of MSRL team with Dr. Imtiaz Ahmed" loading="lazy" data-zoom>
+              </div>
+              <figcaption class="justify-text no-hyphen">Part of MSRL team with Dr. Imtiaz Ahmed.</figcaption>
+            </figure>
           </div>
         </div>
       </div>
@@ -135,9 +104,9 @@
           {{ asset('du_logo', 'du', 'University of Dhaka') }}
         </div>
         <div>
-          <p class="eyebrow">Host Institution</p>
+          <p class="eyebrow">Institution</p>
           <h3>Materials Science Research Laboratory (MSRL)</h3>
-          <p class="team-strip__sub justify-text">Department of Electrical and Electronic Engineering, University of Dhaka, Dhaka-1000, Bangladesh.</p>
+          <p class="team-strip__sub">Department of Electrical and Electronic Engineering,<br>University of Dhaka, Dhaka-1000, Bangladesh.</p>
         </div>
       </div>
       <div class="team-strip__actions">

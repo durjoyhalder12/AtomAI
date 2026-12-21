@@ -1,11 +1,18 @@
-# AtomAI — v61 (PythonAnywhere Editorial Edition)
+# AtomAI — v66 (PythonAnywhere Editorial Edition)
 
-## Changes Included (v60 -> v61)
-- **Loading State Before Results (`/compositions/formula`, `/compositions/properties`):** Added a centered animated spinner card (*"Searching compounds…"* / *"Filtering compounds…"*) before revealing search results, with a smooth ~500 ms minimum display duration to prevent flicker on fast queries, subtle result fade-in, disabled submit button while loading, and `prefers-reduced-motion` support.
-- **In-Box `A-SITE PAIR` & `B-SITE PAIR` Labels (`/compositions/formula`):** Replaced `<fieldset>`/`<legend>` border notches with centered in-box titles so each site-pair box keeps a continuous, unbroken top border.
-- **Restored `wsgi.py`:** Restored the complete WSGI configuration file (fixing the 0-byte file in `v60`).
-- **Reordered Applications (`/`, `/applications`):** Ordered consistently as **Photocatalysts** → **PEC Water Splitting Materials** → **Solar Cell Materials** on both the Home preview and `/applications` detail page (with alternating visual layout and updated dividers).
-- **Research Team & Laboratory Alignment (`/team`):** Removed the `82ch` width cap on `.section-outer-lede` so justified intro copy sits flush with the card edges; disabled automatic hyphenation (`hyphens: none;`); vertically centered circular portraits inside `.person` and `.person--lead`.
-- **Distinct Boxed Gallery Sections (`/` & `/team`):** Wrapped **AtomAI at BEAR Summit**, **Dhaka University**, and **MSRL Lab** in individual bordered, tinted sub-boxes with header dividers and equal-height side-by-side alignment.
-- **Organized Lab Header & Larger Logos (`/`):** Removed the `Visit Our Lab` button from the Home Team preview card, enlarged both the **MSRL** and **DU** logos, and organized the **Lab**, **Department**, and **University** into a clean, hierarchical stack.
-- **Version & Cleanup:** Bumped `APP_VERSION` to `"v61"`; excluded `__pycache__/`.
+## Changes Included (v65 -> v66)
+- **Distinct Color Identity for Every Section (`/` & Detail Pages):** Replaced repeated indigo accents with five clearly separated hue families (Light / Dark mode), applied consistently to each section card's top stripe, subtle tinted border frame, solid 50x50 icon tile, uppercase kicker, filled expand button, page-transition accent, and corresponding detail page:
+  1. **Find Compositions** — **Cobalt Blue** (`#2b5cd4` / `#6c96f0`)
+  2. **Discovery** — **Royal Violet** (`#7438c9` / `#ab82f7`)
+  3. **Applications** — **Emerald Teal** (`#0f7b6c` / `#46c6b1`)
+  4. **Vision** — **Warm Amber** (`#b8530d` / `#f09a4e`) *(2026 Completed milestone retains soft green `--ok`)*
+  5. **Team** — **Crimson Plum** (`#a8325f` / `#e478a2`)
+- **Compact Title-Only Vision Cards (`/`):** Removed the explaining `<p>` paragraphs from the four milestone cards (`2026`, `2029`, `2032`, `2036`) on the Home page, keeping only the year (plus the green `COMPLETED` badge on `2026`) and the box title in a balanced static layout. Full milestone descriptions remain on `/vision`.
+- **Widescreen (`16:9`) *Our MSRL Lab* Gallery Box (`/team` only):** Added `.gallery-group--wide` to switch both frames in the **Our MSRL Lab** box on `/team` to `aspect-ratio: 16 / 9`:
+  - `gallery_7.jpg` (native `1600x900`) displays full-width with zero cropping.
+  - `gallery_8.jpg` (`1400x1050`) crops vertically to match using `object-position: center 80%`, trimming excess upper brick wall rather than cutting into the standing team members.
+  - **AtomAI at BEAR Summit 2026** (`/team`) and the Home overview (`/`) 4-in-a-row gallery remain at `4 / 3`.
+- **Updated *Our MSRL Lab* Captions (`/team` & `/` Lightbox):**
+  - `gallery_7.jpg`: `Full MSRL research group gathering with Dr. Imtiaz Ahmed.`
+  - `gallery_8.jpg`: `Part of MSRL team with Dr. Imtiaz Ahmed.`
+- **Version & Cleanup:** Bumped `APP_VERSION` to `"v66"`; kept `wsgi.py` intact; excluded `__pycache__/`.

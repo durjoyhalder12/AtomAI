@@ -19,7 +19,7 @@
           reducing time, cost, and experimental effort.
         </p>
         <div class="hero__cta">
-          <a href="#compositions" class="btn btn--teal" data-home-section="compositions">Find Compositions &rarr;</a>
+          <a href="#compositions" class="btn btn--cobalt" data-home-section="compositions">Find Compositions &rarr;</a>
         </div>
       </div>
     </div>
@@ -55,9 +55,9 @@
     </div>
 
     <div class="card card--gateway card--cobalt-frame">
-      <div class="gateway-header">
+      <div class="gateway-header gateway-header--divided">
         <div class="gateway-icon-tile" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8 11h6M11 8v6"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.75" stroke="currentColor" stroke-width="2.25"/><path d="M10.5 6.95 13.5 10.5 10.5 14.05 7.5 10.5Z" fill="currentColor"/><path d="m15.55 15.55 4.7 4.7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
         </div>
         <div>
           <p class="gateway-kicker">Double Perovskite Oxides &middot; AA&#x2032;BB&#x2032;O<sub>6</sub></p>
@@ -67,19 +67,19 @@
 
       <div class="info-bar" aria-label="Dataset summary">
         <div class="info-bar__item">
-          <svg class="info-bar__icon info-bar__icon--cobalt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+          <svg class="info-bar__icon info-bar__icon--cobalt" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="5.75" rx="8.25" ry="2.75"/><path d="M3.75 8.2v3.3c0 1.52 3.69 2.75 8.25 2.75s8.25-1.23 8.25-2.75V8.2c-1.82 1.08-4.83 1.7-8.25 1.7S5.57 9.28 3.75 8.2Z" opacity="0.84"/><path d="M3.75 13.95v3.3c0 1.52 3.69 2.75 8.25 2.75s8.25-1.23 8.25-2.75v-3.3c-1.82 1.08-4.83 1.7-8.25 1.7s-6.43-.62-8.25-1.7Z" opacity="0.68"/></svg>
           <span><strong>{{ total_materials }}</strong> Total DPOs</span>
         </div>
         <div class="info-bar__item">
-          <svg class="info-bar__icon info-bar__icon--indigo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>
+          <svg class="info-bar__icon info-bar__icon--indigo" viewBox="0 0 24 24" fill="none" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(35 12 12)" stroke="currentColor" stroke-width="1.95"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(-35 12 12)" stroke="currentColor" stroke-width="1.95" opacity="0.82"/><circle cx="12" cy="12" r="2.45" fill="currentColor"/></svg>
           <span><strong>{{ total_elements }}</strong> Elements</span>
         </div>
         <div class="info-bar__item">
-          <svg class="info-bar__icon info-bar__icon--ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+          <svg class="info-bar__icon info-bar__icon--ok" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm4.28 7.53a.75.75 0 0 0-1.06-1.06l-4.47 4.47-1.97-1.97a.75.75 0 0 0-1.06 1.06l2.5 2.5a.75.75 0 0 0 1.06 0l5-5Z"/></svg>
           <span><strong>{{ '{:,}'.format(total_known) }}</strong> Known DPOs</span>
         </div>
         <div class="info-bar__item">
-          <svg class="info-bar__icon info-bar__icon--warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+          <svg class="info-bar__icon info-bar__icon--warn" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 2.5a.9.9 0 0 1 .9.9V5h3.2V3.4a.9.9 0 1 1 1.8 0V5h.35A3.25 3.25 0 0 1 19 8.25v.35h1.6a.9.9 0 1 1 0 1.8H19v3.2h1.6a.9.9 0 1 1 0 1.8H19v.35A3.25 3.25 0 0 1 15.75 19h-.35v1.6a.9.9 0 1 1-1.8 0V19h-3.2v1.6a.9.9 0 1 1-1.8 0V19h-.35A3.25 3.25 0 0 1 5 15.75v-.35H3.4a.9.9 0 1 1 0-1.8H5v-3.2H3.4a.9.9 0 1 1 0-1.8H5v-.35A3.25 3.25 0 0 1 8.25 5h.35V3.4a.9.9 0 0 1 .9-.9Zm.25 6.25a1 1 0 0 0-1 1v4.5a1 1 0 0 0 1 1h4.5a1 1 0 0 0 1-1v-4.5a1 1 0 0 0-1-1h-4.5Z" fill-rule="evenodd" clip-rule="evenodd"/><rect x="10.35" y="10.35" width="3.3" height="3.3" rx="0.55" opacity="0.88"/></svg>
           <span><strong>{{ '{:,}'.format(total_predicted) }}</strong> ML-Predicted DPOs</span>
         </div>
       </div>
@@ -88,7 +88,7 @@
         <a href="{{ url_for('compositions_formula') }}" class="gateway-box" data-expand-transition="Search by Formula" data-expand-sub="Preparing 4-site lookup workspace…" data-expand-accent="teal" data-return-section="compositions">
           <div class="gateway-box__head">
             <span class="gateway-badge gateway-badge--blue" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h6M8 11h8"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4.3 18.65 8.15v7.7L12 19.7 5.35 15.85v-7.7L12 4.3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" opacity="0.88"/><circle cx="12" cy="4.3" r="2.15" fill="currentColor"/><circle cx="18.65" cy="15.85" r="2.15" fill="currentColor"/><circle cx="5.35" cy="15.85" r="2.15" fill="currentColor"/><circle cx="12" cy="12" r="2.35" fill="currentColor"/></svg>
             </span>
             <h4>Search by Formula</h4>
           </div>
@@ -103,7 +103,7 @@
         <a href="{{ url_for('compositions_properties') }}" class="gateway-box" data-expand-transition="Search by Properties" data-expand-sub="Loading band-gap screening filters…" data-expand-accent="cobalt" data-return-section="compositions">
           <div class="gateway-box__head">
             <span class="gateway-badge gateway-badge--green" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity="0.72"/><circle cx="8.8" cy="6.5" r="2.55" fill="currentColor"/><circle cx="15.6" cy="12" r="2.55" fill="currentColor"/><circle cx="10.6" cy="17.5" r="2.55" fill="currentColor"/></svg>
             </span>
             <h4>Search by Properties</h4>
           </div>
@@ -121,13 +121,21 @@
   <!-- DISCOVERY WORKFLOW PREVIEW (MINIMAL 4 TILES -> /discovery) -->
   <section id="discovery" class="section-block" data-section="discovery" data-reveal>
     <div class="section-outer-head">
-      <span class="segment-tag segment-tag--indigo">Discovery Workflow</span>
-      <h2 class="section-outer-title">Discover Beyond Existing Materials</h2>
+      <h2 class="section-outer-title">Discovery</h2>
     </div>
 
     <div class="card card--segment card--indigo-frame">
-      <div class="card-action-bar">
-        <a href="{{ url_for('discovery_page') }}" class="btn btn--indigo btn--inbox-tab" data-expand-transition="Discovery Workflow" data-expand-sub="Loading 4-stage pipeline & 30 figures…" data-expand-accent="indigo" data-return-section="discovery">Open Full Workflow &rarr;</a>
+      <div class="box-head">
+        <div class="box-head__left">
+          <div class="box-head__icon box-head__icon--indigo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09Z"/><path d="M18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456Z" opacity="0.9"/><path d="M16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z" opacity="0.76"/></svg>
+          </div>
+          <div class="box-head__meta">
+            <p class="box-head__kicker box-head__kicker--indigo">Discovery Workflow</p>
+            <h3 class="box-head__title">Discover Beyond Existing Materials</h3>
+          </div>
+        </div>
+        <a href="{{ url_for('discovery_page') }}" class="btn btn--indigo btn--inbox-tab box-head__btn" data-expand-transition="Discovery Workflow" data-expand-sub="Loading 4-stage pipeline & 30 figures…" data-expand-accent="indigo" data-return-section="discovery">Open Full Workflow &rarr;</a>
       </div>
       <div class="flow-grid flow-grid--minimal">
         <a href="{{ url_for('discovery_page') }}#disc-stage-1" class="subcard flow-tile" data-expand-transition="AI-Based Property Prediction" data-expand-sub="Loading XGBoost models & validation metrics…" data-expand-accent="indigo" data-return-section="discovery">
@@ -153,29 +161,43 @@
   <!-- APPLICATIONS PREVIEW (-> /applications) -->
   <section id="applications" class="section-block" data-section="applications" data-reveal>
     <div class="section-outer-head">
-      <span class="segment-tag segment-tag--indigo">Energy &amp; Environment</span>
-      <h2 class="section-outer-title">Towards a Sustainable Future</h2>
+      <h2 class="section-outer-title">Applications</h2>
     </div>
 
-    <div class="card card--segment card--indigo">
-      <div class="card-action-bar">
-        <a href="{{ url_for('applications_page') }}" class="btn btn--indigo btn--inbox-tab" data-expand-transition="Applications" data-expand-sub="Preparing interactive 3D models…" data-expand-accent="indigo" data-return-section="applications">Explore Applications &rarr;</a>
+    <div class="card card--segment card--teal-frame">
+      <div class="box-head">
+        <div class="box-head__left">
+          <div class="box-head__icon box-head__icon--teal" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.55 20.2 7.25 12 11.95 3.8 7.25Z"/><path d="M3.35 8.2 11.45 12.85v8.6l-8.1-4.65Z" opacity="0.78"/><path d="M20.65 8.2v8.6l-8.1 4.65v-8.6Z" opacity="0.56"/></svg>
+          </div>
+          <div class="box-head__meta">
+            <p class="box-head__kicker box-head__kicker--teal">Energy &amp; Environment</p>
+            <h3 class="box-head__title">Towards a Sustainable Future</h3>
+          </div>
+        </div>
+        <a href="{{ url_for('applications_page') }}" class="btn btn--teal btn--inbox-tab box-head__btn" data-expand-transition="Applications" data-expand-sub="Preparing interactive 3D models…" data-expand-accent="teal" data-return-section="applications">Explore Applications &rarr;</a>
       </div>
-      <div class="apps-grid">
-        <article class="subcard app-preview-card app-preview-card--static">
-          {{ asset('app_photo', 'app-sm', 'Photocatalysts') }}
-          <h3>Photocatalysts</h3>
-          <p class="justify-text no-hyphen">Develop efficient photocatalysts for wastewater treatment and pollutant degradation under solar illumination.</p>
+      <div class="apps-grid apps-grid--sim-row">
+        <article class="subcard app-preview-card app-preview-card--static app-preview-card--compact">
+          <div class="model-viewer model-viewer--compact" role="img" aria-label="3D simulation: Photocatalyst Materials"
+               data-glb="{{ url_for('static', filename='models/AtomAI_Photocatalysis.glb') }}" data-tilt="0.1" data-spin="0.3" data-fit="box">
+            {{ asset('app_photo', 'app', 'Photocatalyst Materials') }}
+          </div>
+          <h3>Photocatalyst Materials</h3>
         </article>
-        <article class="subcard app-preview-card app-preview-card--static">
-          {{ asset('app_pec', 'app-sm', 'PEC Water Splitting Materials') }}
+        <article class="subcard app-preview-card app-preview-card--static app-preview-card--compact">
+          <div class="model-viewer model-viewer--compact" role="img" aria-label="3D simulation: PEC Water Splitting Materials"
+               data-glb="{{ url_for('static', filename='models/AtomAI_PEC_Water_Splitting.glb') }}" data-tilt="0.1" data-spin="0.3" data-fit="box">
+            {{ asset('app_pec', 'app', 'PEC Water Splitting Materials') }}
+          </div>
           <h3>PEC Water Splitting Materials</h3>
-          <p class="justify-text no-hyphen">Identify advanced materials for solar hydrogen generation and sustainable clean-energy technologies.</p>
         </article>
-        <article class="subcard app-preview-card app-preview-card--static">
-          {{ asset('app_solar', 'app-sm', 'Solar Cell Materials') }}
+        <article class="subcard app-preview-card app-preview-card--static app-preview-card--compact">
+          <div class="model-viewer model-viewer--compact" role="img" aria-label="3D simulation: Solar Cell Materials"
+               data-glb="{{ url_for('static', filename='models/AtomAI_Solar_Cell.glb') }}" data-tilt="0.1" data-spin="0.3" data-fit="box">
+            {{ asset('app_solar', 'app', 'Solar Cell Materials') }}
+          </div>
           <h3>Solar Cell Materials</h3>
-          <p class="justify-text no-hyphen">Develop advanced materials for efficient solar energy conversion and next-generation photovoltaic technologies.</p>
         </article>
       </div>
     </div>
@@ -184,37 +206,41 @@
   <!-- VISION ROADMAP PREVIEW (-> /vision) -->
   <section id="vision" class="section-block" data-section="vision" data-reveal>
     <div class="section-outer-head">
-      <span class="segment-tag segment-tag--plum">Roadmap</span>
-      <h2 class="section-outer-title">Our Vision Is Big</h2>
+      <h2 class="section-outer-title">Vision</h2>
     </div>
 
-    <div class="card card--segment card--plum-frame">
-      <div class="card-action-bar">
-        <a href="{{ url_for('vision_page') }}" class="btn btn--plum btn--inbox-tab" data-expand-transition="Vision & Roadmap" data-expand-sub="Loading 2026–2036 strategic milestones…" data-expand-accent="plum" data-return-section="vision">Read Full Roadmap &rarr;</a>
+    <div class="card card--segment card--amber-frame">
+      <div class="box-head">
+        <div class="box-head__left">
+          <div class="box-head__icon box-head__icon--amber" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm4.5 5.25-6.5 2.5-2.5 6.5 6.5-2.5 2.5-6.5ZM12 10.65a1.35 1.35 0 1 0 0 2.7 1.35 1.35 0 0 0 0-2.7Z"/></svg>
+          </div>
+          <div class="box-head__meta">
+            <p class="box-head__kicker box-head__kicker--amber">Roadmap &middot; 2026&ndash;2036</p>
+            <h3 class="box-head__title">Our Vision Is Big</h3>
+          </div>
+        </div>
+        <a href="{{ url_for('vision_page') }}" class="btn btn--amber btn--inbox-tab box-head__btn" data-expand-transition="Vision & Roadmap" data-expand-sub="Loading 2026–2036 strategic milestones…" data-expand-accent="amber" data-return-section="vision">Read Full Roadmap &rarr;</a>
       </div>
-      <div class="roadmap" role="list">
-        <article class="milestone milestone--done" role="listitem">
+      <div class="roadmap roadmap--compact" role="list">
+        <article class="milestone milestone--compact milestone--done" role="listitem">
           <div class="milestone__head-row">
             <span class="milestone__year">2026</span>
             <span class="badge badge--stable">Completed</span>
           </div>
           <h3>AI-Discovered Catalyst</h3>
-          <p class="justify-text no-hyphen">AI screens material candidates to identify and validate promising high-performance catalysts.</p>
         </article>
-        <article class="milestone" role="listitem">
+        <article class="milestone milestone--compact" role="listitem">
           <span class="milestone__year">2029</span>
           <h3>Materials Discovery Platform</h3>
-          <p class="justify-text no-hyphen">Developing a scalable AI-driven platform for next-generation materials discovery.</p>
         </article>
-        <article class="milestone" role="listitem">
+        <article class="milestone milestone--compact" role="listitem">
           <span class="milestone__year">2032</span>
           <h3>Regional Innovation Network</h3>
-          <p class="justify-text no-hyphen">Building collaboration among researchers, industries, and manufacturers to accelerate regional materials innovation.</p>
         </article>
-        <article class="milestone" role="listitem">
+        <article class="milestone milestone--compact" role="listitem">
           <span class="milestone__year">2036</span>
           <h3>Global Materials Leader</h3>
-          <p class="justify-text no-hyphen">Driving global innovation in sustainable materials for water, energy, and climate-related applications.</p>
         </article>
       </div>
     </div>
@@ -223,13 +249,21 @@
   <!-- RESEARCH LAB & TEAM PREVIEW (LAST BLOCK -> /team) -->
   <section id="team" class="section-block" data-section="team" data-reveal>
     <div class="section-outer-head">
-      <span class="segment-tag segment-tag--indigo">About AtomAI</span>
-      <h2 class="section-outer-title">Research Team &amp; Laboratory</h2>
+      <h2 class="section-outer-title">Team</h2>
     </div>
 
-    <div class="card card--segment card--indigo card--team-strip">
-      <div class="card-action-bar">
-        <a href="{{ url_for('team_page') }}" class="btn btn--indigo btn--inbox-tab" data-expand-transition="Research Team & Lab" data-expand-sub="Loading profiles & exhibition gallery…" data-expand-accent="indigo" data-return-section="team">See Full Team &rarr;</a>
+    <div class="card card--segment card--plum-frame card--team-strip">
+      <div class="box-head">
+        <div class="box-head__left">
+          <div class="box-head__icon box-head__icon--plum" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7.5" r="3.15"/><path d="M6.35 18.85c0-2.68 2.53-4.85 5.65-4.85s5.65 2.17 5.65 4.85v.4a.75.75 0 0 1-.75.75H7.1a.75.75 0 0 1-.75-.75v-.4Z"/><circle cx="5.45" cy="9.45" r="2.2" opacity="0.78"/><path d="M2 18.35c0-1.92 1.48-3.5 3.4-3.75-.38.8-.6 1.7-.6 2.65v1.65a.6.6 0 0 1-.6.6H2.75a.75.75 0 0 1-.75-.75v-.4Z" opacity="0.78"/><circle cx="18.55" cy="9.45" r="2.2" opacity="0.78"/><path d="M22 18.35c0-1.92-1.48-3.5-3.4-3.75.38.8.6 1.7.6 2.65v1.65a.6.6 0 0 0 .6.6h1.45a.75.75 0 0 0 .75-.75v-.4Z" opacity="0.78"/></svg>
+          </div>
+          <div class="box-head__meta">
+            <p class="box-head__kicker box-head__kicker--plum">About AtomAI</p>
+            <h3 class="box-head__title">Research Team &amp; Laboratory</h3>
+          </div>
+        </div>
+        <a href="{{ url_for('team_page') }}" class="btn btn--plum btn--inbox-tab box-head__btn" data-expand-transition="Research Team & Lab" data-expand-sub="Loading profiles & exhibition gallery…" data-expand-accent="plum" data-return-section="team">See Full Team &rarr;</a>
       </div>
 
       <div class="team-inline-header team-inline-header--organized">
@@ -242,49 +276,32 @@
         <div class="team-inline-header__stack">
           <h3 class="team-inline-header__lab">Materials Science Research Laboratory (MSRL)</h3>
           <p class="team-inline-header__dept">Department of Electrical and Electronic Engineering</p>
-          <p class="team-inline-header__univ">University of Dhaka</p>
+          <p class="team-inline-header__univ">University of Dhaka, Dhaka-1000, Bangladesh.</p>
         </div>
       </div>
 
       <div class="gallery-rows" data-lightbox-group="team-home-gallery" aria-label="Team and exhibition highlights">
-        <div class="gallery-group">
-          <p class="gallery-group__label">AtomAI at BEAR Summit</p>
-          <div class="team-gallery-grid team-gallery-grid--4">
-          <button type="button" class="team-thumb" data-zoom-src="{{ url_for('static', filename='team/gallery_1.jpg') }}?v={{ app_version }}" data-zoom-caption="Team and faculty members at the poster booth during the BEAR Summit.">
-            <img src="{{ url_for('static', filename='team/gallery_1.jpg') }}?v={{ app_version }}" alt="Team and faculty at the poster booth" loading="lazy">
-          </button>
-          <button type="button" class="team-thumb" data-zoom-src="{{ url_for('static', filename='team/gallery_2.jpg') }}?v={{ app_version }}" data-zoom-caption="Durjoy Halder and Usama Bin Sehab outside the BEAR Summit exhibition venue.">
-            <img src="{{ url_for('static', filename='team/gallery_2.jpg') }}?v={{ app_version }}" alt="Durjoy Halder and Usama Bin Sehab outside the summit venue" loading="lazy">
-          </button>
-          <button type="button" class="team-thumb" data-zoom-src="{{ url_for('static', filename='team/gallery_3.jpg') }}?v={{ app_version }}" data-zoom-caption="Presenting the AtomAI platform and poster to a visitor at the exhibition booth.">
-            <img src="{{ url_for('static', filename='team/gallery_3.jpg') }}?v={{ app_version }}" alt="Presenting AtomAI at the exhibition booth" loading="lazy">
-          </button>
-          <button type="button" class="team-thumb" data-zoom-src="{{ url_for('static', filename='team/gallery_4.jpg') }}?v={{ app_version }}" data-zoom-caption="Durjoy Halder and Usama Bin Sehab on stage at the National Semiconductor Symposium & BEAR Summit 2026.">
-            <img src="{{ url_for('static', filename='team/gallery_4.jpg') }}?v={{ app_version }}" alt="On stage at National Semiconductor Symposium & BEAR Summit 2026" loading="lazy">
-          </button>
-          </div>
-        </div>
         <div class="gallery-split-row">
           <div class="gallery-group">
-            <p class="gallery-group__label">Dhaka University</p>
+            <p class="gallery-group__label">AtomAI at BEAR Summit 2026</p>
             <div class="team-gallery-grid team-gallery-grid--2">
-          <button type="button" class="team-thumb" data-zoom-src="{{ url_for('static', filename='team/gallery_5.jpg') }}?v={{ app_version }}" data-zoom-caption="University of Dhaka booth group photo at the National Semiconductor Symposium & BEAR Summit 2026.">
-            <img src="{{ url_for('static', filename='team/gallery_5.jpg') }}?v={{ app_version }}" alt="University of Dhaka booth group photo" loading="lazy">
-          </button>
-          <button type="button" class="team-thumb" data-zoom-src="{{ url_for('static', filename='team/gallery_6.jpg') }}?v={{ app_version }}" data-zoom-caption="University of Dhaka delegation group photo at the summit banner.">
-            <img src="{{ url_for('static', filename='team/gallery_6.jpg') }}?v={{ app_version }}" alt="University of Dhaka delegation at the summit banner" loading="lazy">
-          </button>
+              <button type="button" class="team-thumb" data-zoom-src="{{ url_for('static', filename='team/gallery_1.jpg') }}?v={{ app_version }}" data-zoom-caption="Presented our project in front of the Honorable PM.">
+                <img src="{{ url_for('static', filename='team/gallery_1.jpg') }}?v={{ app_version }}" alt="Presented our project in front of the Honorable PM" loading="lazy">
+              </button>
+              <button type="button" class="team-thumb" data-zoom-src="{{ url_for('static', filename='team/gallery_2.jpg') }}?v={{ app_version }}" data-zoom-caption="Durjoy Halder and Usama Bin Sehab at the BEAR Summit 2026.">
+                <img src="{{ url_for('static', filename='team/gallery_2.jpg') }}?v={{ app_version }}" alt="Durjoy Halder and Usama Bin Sehab at the BEAR Summit 2026" loading="lazy">
+              </button>
             </div>
           </div>
           <div class="gallery-group">
-            <p class="gallery-group__label">MSRL Lab</p>
+            <p class="gallery-group__label">Our MSRL Lab</p>
             <div class="team-gallery-grid team-gallery-grid--2">
-          <button type="button" class="team-thumb" data-zoom-src="{{ url_for('static', filename='team/gallery_7.jpg') }}?v={{ app_version }}" data-zoom-caption="Full MSRL research group gathering with Dr. Imtiaz Ahmed and lab members.">
-            <img src="{{ url_for('static', filename='team/gallery_7.jpg') }}?v={{ app_version }}" alt="Full MSRL research group gathering" loading="lazy">
-          </button>
-          <button type="button" class="team-thumb" data-zoom-src="{{ url_for('static', filename='team/gallery_8.jpg') }}?v={{ app_version }}" data-zoom-caption="MSRL team members with Dr. Imtiaz Ahmed at the Department of EEE, University of Dhaka.">
-            <img src="{{ url_for('static', filename='team/gallery_8.jpg') }}?v={{ app_version }}" alt="MSRL team members with Dr. Imtiaz Ahmed" loading="lazy">
-          </button>
+              <button type="button" class="team-thumb" data-zoom-src="{{ url_for('static', filename='team/gallery_7.jpg') }}?v={{ app_version }}" data-zoom-caption="Full MSRL research group gathering with Dr. Imtiaz Ahmed.">
+                <img src="{{ url_for('static', filename='team/gallery_7.jpg') }}?v={{ app_version }}" alt="Full MSRL research group gathering" loading="lazy">
+              </button>
+              <button type="button" class="team-thumb" data-zoom-src="{{ url_for('static', filename='team/gallery_8.jpg') }}?v={{ app_version }}" data-zoom-caption="Part of MSRL team with Dr. Imtiaz Ahmed.">
+                <img src="{{ url_for('static', filename='team/gallery_8.jpg') }}?v={{ app_version }}" alt="MSRL team members with Dr. Imtiaz Ahmed" loading="lazy">
+              </button>
             </div>
           </div>
         </div>

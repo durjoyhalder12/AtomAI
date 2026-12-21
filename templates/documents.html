@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="page-top-bar">
+    <a href="{{ url_for('home') }}#documents" class="btn btn--back" data-back-home data-fallback-section="documents">&larr; Back to Home</a>
+  </div>
+
+  <section class="section-block">
+    <div class="section-outer-head">
+      <span class="segment-tag segment-tag--sky">Resources &amp; Files</span>
+      <h1 class="section-outer-title">All Necessary Documents</h1>
+      <p class="section-outer-lede justify-text">
+        Central repository for <span class="brand-case">AtomAI</span> publications, platform guides, dataset documentation, and presentation materials. Place downloadable PDFs inside <code>static/docs/</code> when ready to publish.
+      </p>
+    </div>
+
+    <div class="card card--segment card--sky-frame">
+      <div class="docs-detail-grid" role="list">
+
+        <article class="doc-card doc-card--detail" role="listitem">
+          <div class="doc-card__top">
+            <span class="doc-card__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.625 1.5c-1.036 0-1.875.84-1.875 1.875v17.25c0 1.035.84 1.875 1.875 1.875h12.75c1.035 0 1.875-.84 1.875-1.875V12.75A3.75 3.75 0 0 0 16.5 9h-1.875a1.875 1.875 0 0 1-1.875-1.875V5.25A3.75 3.75 0 0 0 9 1.5H5.625Z"/><path d="M12.971 1.816A5.23 5.23 0 0 1 14.25 5.25v1.875c0 .207.168.375.375.375H16.5a5.23 5.23 0 0 1 3.434 1.279 9.768 9.768 0 0 0-6.963-6.963Z" opacity="0.72"/></svg>
+            </span>
+            <span class="badge badge--muted">Coming Soon</span>
+          </div>
+          <h2>Research Manuscript</h2>
+          <p class="justify-text no-hyphen">Peer-reviewed paper and supplementary information detailing the three-stage ML screening pipeline, DFT validation, and experimental results.</p>
+        </article>
+
+        <article class="doc-card doc-card--detail" role="listitem">
+          <div class="doc-card__top">
+            <span class="doc-card__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.25 4.533A9.707 9.707 0 0 0 6 3a9.735 9.735 0 0 0-3.25.555.75.75 0 0 0-.5.707v14.25a.75.75 0 0 0 1 .707A8.237 8.237 0 0 1 6 18.75c1.995 0 3.823.707 5.25 1.886V4.533ZM12.75 20.636A8.214 8.214 0 0 1 18 18.75c.966 0 1.89.166 2.75.47a.75.75 0 0 0 1-.708V4.262a.75.75 0 0 0-.5-.707A9.735 9.735 0 0 0 18 3a9.707 9.707 0 0 0-5.25 1.533v16.103Z"/></svg>
+            </span>
+            <span class="badge badge--muted">Coming Soon</span>
+          </div>
+          <h2>Platform User Guide</h2>
+          <p class="justify-text no-hyphen">Step-by-step walkthrough covering 4-site formula lookup, band-gap property screening, application presets, and interpreting stability confidence scores.</p>
+        </article>
+
+        <article class="doc-card doc-card--detail" role="listitem">
+          <div class="doc-card__top">
+            <span class="doc-card__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.25c-4.97 0-9 1.343-9 3v2.25c0 1.657 4.03 3 9 3s9-1.343 9-3V5.25c0-1.657-4.03-3-9-3Z"/><path d="M3 10.125v3.375c0 1.657 4.03 3 9 3s9-1.343 9-3v-3.375c-2.05 1.15-5.31 1.875-9 1.875s-6.95-.725-9-1.875Z" opacity="0.82"/><path d="M3 16.125v2.625c0 1.657 4.03 3 9 3s9-1.343 9-3v-2.625c-2.05 1.15-5.31 1.875-9 1.875s-6.95-.725-9-1.875Z" opacity="0.64"/></svg>
+            </span>
+            <span class="badge badge--muted">Coming Soon</span>
+          </div>
+          <h2>Dataset &amp; Model Notes</h2>
+          <p class="justify-text no-hyphen">Schema description for the {{ total_materials }} indexed double perovskite oxides, descriptor definitions, model evaluation metrics, and citation guidelines.</p>
+        </article>
+
+        <article class="doc-card doc-card--detail" role="listitem">
+          <div class="doc-card__top">
+            <span class="doc-card__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M2.25 4.5A.75.75 0 0 1 3 3.75h18a.75.75 0 0 1 0 1.5H3a.75.75 0 0 1-.75-.75Zm1.5 2.25h16.5v8.25A2.25 2.25 0 0 1 18 17.25h-4.72l1.97 2.463a.75.75 0 1 1-1.17.937L12 18.05l-2.08 2.6a.75.75 0 1 1-1.17-.937l1.97-2.463H6a2.25 2.25 0 0 1-2.25-2.25V6.75Zm4.5 2.625a.75.75 0 0 0 0 1.5h7.5a.75.75 0 0 0 0-1.5h-7.5Zm0 3a.75.75 0 0 0 0 1.5h4.5a.75.75 0 0 0 0-1.5h-4.5Z"/></svg>
+            </span>
+            <span class="badge badge--muted">Coming Soon</span>
+          </div>
+          <h2>Poster &amp; Presentation</h2>
+          <p class="justify-text no-hyphen">Official exhibition poster and slide deck showcased at the National Semiconductor Symposium &amp; BEAR Summit 2026.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="page-bottom-bar">
+    <a href="{{ url_for('home') }}#documents" class="btn btn--back" data-back-home data-fallback-section="documents">&larr; Back to Home</a>
+  </div>
+{% endblock %}

@@ -2,24 +2,74 @@
 
 {% block content %}
   <!-- HERO CARD -->
-  <section class="card card--hero" data-section="top">
+  <section class="card card--hero card--segment card--cobalt-frame" data-section="top">
     <div class="hero__grid">
       <div class="hero__visual">
-        <div id="crystalViewer" class="crystal-viewer" role="img"
-             aria-label="Rotating 3D model of a double perovskite oxide crystal structure"
-             data-glb="{{ url_for('static', filename='models/3D_structure_of_DPO.glb') }}" data-tilt="0.38" data-spin="0.2"></div>
+        <div class="video-module__header">
+          <span class="video-module__badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>
+          </span>
+          <h2 class="video-module__title"><span class="brand-case">AtomAI</span> in just a minute!</h2>
+        </div>
+
+        <div class="video-module" id="heroVideoModule">
+          <div class="video-module__stage" id="heroVideoStage">
+            <video id="heroVideo" class="video-module__video" playsinline preload="metadata" poster="{{ url_for('static', filename='AtomAI_thumbnail.jpg') }}?v={{ app_version }}" aria-label="AtomAI introduction video">
+              <source src="{{ url_for('static', filename='AtomAI.mp4') }}?v={{ app_version }}" type="video/mp4">
+            </video>
+            <button type="button" class="video-module__overlay" id="heroVideoOverlay" aria-label="Play AtomAI video">
+              <span class="video-module__overlay-btn" aria-hidden="true">
+                <svg class="vm-ico-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>
+                <svg class="vm-ico-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2"/></svg>
+              </span>
+            </button>
+            <div class="video-module__fallback" id="heroVideoFallback" hidden>
+              <span class="video-module__fallback-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 5.25A2.25 2.25 0 0 1 6.75 3h7.5a2.25 2.25 0 0 1 2.25 2.25v2.06l3.36-1.92A1.125 1.125 0 0 1 21.5 6.37v11.26a1.125 1.125 0 0 1-1.64.98l-3.36-1.92v2.06A2.25 2.25 0 0 1 14.25 21h-7.5a2.25 2.25 0 0 1-2.25-2.25V5.25Z"/></svg>
+              </span>
+              <strong><span class="brand-case">AtomAI</span> Intro Video</strong>
+              <span>Place <code>AtomAI.mp4</code> in <code>static/AtomAI.mp4</code></span>
+            </div>
+          </div>
+
+          <div class="video-module__dock">
+            <button type="button" class="vm-btn vm-btn--play" id="heroVideoPlayBtn" aria-label="Play video" title="Play / Pause">
+              <svg class="vm-ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>
+              <svg class="vm-ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2"/></svg>
+            </button>
+            <div class="video-module__scrub" id="heroVideoScrub">
+              <div class="video-module__tooltip" id="heroVideoTooltip" aria-hidden="true">00:00</div>
+              <input type="range" id="heroVideoSeek" class="video-module__range" min="0" max="1000" value="0" step="1" aria-label="Seek video">
+            </div>
+            <span class="video-module__time" id="heroVideoTime">00:00 / 00:00</span>
+            <button type="button" class="vm-btn vm-btn--icon" id="heroVideoMute" aria-label="Mute video" title="Mute / Unmute">
+              <svg class="vm-ico-vol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              <svg class="vm-ico-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+            </button>
+            <select id="heroVideoSpeed" class="vm-select" aria-label="Playback speed" title="Playback speed">
+              <option value="0.75">0.75&times;</option>
+              <option value="1" selected>1&times;</option>
+              <option value="1.25">1.25&times;</option>
+              <option value="1.5">1.5&times;</option>
+            </select>
+            <button type="button" class="vm-btn vm-btn--icon" id="heroVideoFs" aria-label="Fullscreen" title="Fullscreen">
+              <svg class="vm-ico-fs-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+              <svg class="vm-ico-fs-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg>
+            </button>
+          </div>
+        </div>
       </div>
 
       <div class="hero__content">
         <p class="eyebrow">AI-Driven Materials Discovery Platform</p>
-        <h1>Discovering Tomorrow&rsquo;s Materials Today.</h1>
+        <h1>Discovering Tomorrow&rsquo;s<br class="hero-br"> Materials Today.</h1>
         <p class="hero__lede justify-text">
           AtomAI uses machine learning to predict material properties before
           synthesis, helping researchers accelerate materials discovery while
           reducing time, cost, and experimental effort.
         </p>
         <div class="hero__cta">
-          <a href="#compositions" class="btn btn--cobalt" data-home-section="compositions">Find Compositions &rarr;</a>
+          <a href="#compositions" class="btn btn--cobalt" data-home-section="compositions">Search Compositions &rarr;</a>
         </div>
       </div>
     </div>
@@ -51,10 +101,10 @@
   <!-- FIND COMPOSITIONS GATEWAY PREVIEW -->
   <section id="compositions" class="section-block" data-section="compositions" data-reveal>
     <div class="section-outer-head">
-      <h2 class="section-outer-title">Find Compositions</h2>
+      <h2 class="section-outer-title">Find the Composition You Need</h2>
     </div>
 
-    <div class="card card--gateway card--cobalt-frame">
+    <div class="card card--gateway card--teal-frame">
       <div class="gateway-header gateway-header--divided">
         <div class="gateway-icon-tile" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.75" stroke="currentColor" stroke-width="2.25"/><path d="M10.5 6.95 13.5 10.5 10.5 14.05 7.5 10.5Z" fill="currentColor"/><path d="m15.55 15.55 4.7 4.7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
@@ -67,19 +117,19 @@
 
       <div class="info-bar" aria-label="Dataset summary">
         <div class="info-bar__item">
-          <svg class="info-bar__icon info-bar__icon--cobalt" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="5.75" rx="8.25" ry="2.75"/><path d="M3.75 8.2v3.3c0 1.52 3.69 2.75 8.25 2.75s8.25-1.23 8.25-2.75V8.2c-1.82 1.08-4.83 1.7-8.25 1.7S5.57 9.28 3.75 8.2Z" opacity="0.84"/><path d="M3.75 13.95v3.3c0 1.52 3.69 2.75 8.25 2.75s8.25-1.23 8.25-2.75v-3.3c-1.82 1.08-4.83 1.7-8.25 1.7s-6.43-.62-8.25-1.7Z" opacity="0.68"/></svg>
+          <svg class="info-bar__icon info-bar__icon--teal" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="5.75" rx="8.25" ry="2.75"/><path d="M3.75 8.2v3.3c0 1.52 3.69 2.75 8.25 2.75s8.25-1.23 8.25-2.75V8.2c-1.82 1.08-4.83 1.7-8.25 1.7S5.57 9.28 3.75 8.2Z" opacity="0.84"/><path d="M3.75 13.95v3.3c0 1.52 3.69 2.75 8.25 2.75s8.25-1.23 8.25-2.75v-3.3c-1.82 1.08-4.83 1.7-8.25 1.7s-6.43-.62-8.25-1.7Z" opacity="0.68"/></svg>
           <span><strong>{{ total_materials }}</strong> Total DPOs</span>
         </div>
         <div class="info-bar__item">
-          <svg class="info-bar__icon info-bar__icon--indigo" viewBox="0 0 24 24" fill="none" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(35 12 12)" stroke="currentColor" stroke-width="1.95"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(-35 12 12)" stroke="currentColor" stroke-width="1.95" opacity="0.82"/><circle cx="12" cy="12" r="2.45" fill="currentColor"/></svg>
+          <svg class="info-bar__icon info-bar__icon--teal" viewBox="0 0 24 24" fill="none" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(35 12 12)" stroke="currentColor" stroke-width="1.95"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(-35 12 12)" stroke="currentColor" stroke-width="1.95" opacity="0.82"/><circle cx="12" cy="12" r="2.45" fill="currentColor"/></svg>
           <span><strong>{{ total_elements }}</strong> Elements</span>
         </div>
         <div class="info-bar__item">
-          <svg class="info-bar__icon info-bar__icon--ok" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm4.28 7.53a.75.75 0 0 0-1.06-1.06l-4.47 4.47-1.97-1.97a.75.75 0 0 0-1.06 1.06l2.5 2.5a.75.75 0 0 0 1.06 0l5-5Z"/></svg>
+          <svg class="info-bar__icon info-bar__icon--teal" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm4.28 7.53a.75.75 0 0 0-1.06-1.06l-4.47 4.47-1.97-1.97a.75.75 0 0 0-1.06 1.06l2.5 2.5a.75.75 0 0 0 1.06 0l5-5Z"/></svg>
           <span><strong>{{ '{:,}'.format(total_known) }}</strong> Known DPOs</span>
         </div>
         <div class="info-bar__item">
-          <svg class="info-bar__icon info-bar__icon--warn" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 2.5a.9.9 0 0 1 .9.9V5h3.2V3.4a.9.9 0 1 1 1.8 0V5h.35A3.25 3.25 0 0 1 19 8.25v.35h1.6a.9.9 0 1 1 0 1.8H19v3.2h1.6a.9.9 0 1 1 0 1.8H19v.35A3.25 3.25 0 0 1 15.75 19h-.35v1.6a.9.9 0 1 1-1.8 0V19h-3.2v1.6a.9.9 0 1 1-1.8 0V19h-.35A3.25 3.25 0 0 1 5 15.75v-.35H3.4a.9.9 0 1 1 0-1.8H5v-3.2H3.4a.9.9 0 1 1 0-1.8H5v-.35A3.25 3.25 0 0 1 8.25 5h.35V3.4a.9.9 0 0 1 .9-.9Zm.25 6.25a1 1 0 0 0-1 1v4.5a1 1 0 0 0 1 1h4.5a1 1 0 0 0 1-1v-4.5a1 1 0 0 0-1-1h-4.5Z" fill-rule="evenodd" clip-rule="evenodd"/><rect x="10.35" y="10.35" width="3.3" height="3.3" rx="0.55" opacity="0.88"/></svg>
+          <svg class="info-bar__icon info-bar__icon--teal" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 2.5a.9.9 0 0 1 .9.9V5h3.2V3.4a.9.9 0 1 1 1.8 0V5h.35A3.25 3.25 0 0 1 19 8.25v.35h1.6a.9.9 0 1 1 0 1.8H19v3.2h1.6a.9.9 0 1 1 0 1.8H19v.35A3.25 3.25 0 0 1 15.75 19h-.35v1.6a.9.9 0 1 1-1.8 0V19h-3.2v1.6a.9.9 0 1 1-1.8 0V19h-.35A3.25 3.25 0 0 1 5 15.75v-.35H3.4a.9.9 0 1 1 0-1.8H5v-3.2H3.4a.9.9 0 1 1 0-1.8H5v-.35A3.25 3.25 0 0 1 8.25 5h.35V3.4a.9.9 0 0 1 .9-.9Zm.25 6.25a1 1 0 0 0-1 1v4.5a1 1 0 0 0 1 1h4.5a1 1 0 0 0 1-1v-4.5a1 1 0 0 0-1-1h-4.5Z" fill-rule="evenodd" clip-rule="evenodd"/><rect x="10.35" y="10.35" width="3.3" height="3.3" rx="0.55" opacity="0.88"/></svg>
           <span><strong>{{ '{:,}'.format(total_predicted) }}</strong> ML-Predicted DPOs</span>
         </div>
       </div>
@@ -87,7 +137,7 @@
       <div class="gateway-grid">
         <a href="{{ url_for('compositions_formula') }}" class="gateway-box" data-expand-transition="Search by Formula" data-expand-sub="Preparing 4-site lookup workspace…" data-expand-accent="teal" data-return-section="compositions">
           <div class="gateway-box__head">
-            <span class="gateway-badge gateway-badge--blue" aria-hidden="true">
+            <span class="gateway-badge gateway-badge--teal" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4.3 18.65 8.15v7.7L12 19.7 5.35 15.85v-7.7L12 4.3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" opacity="0.88"/><circle cx="12" cy="4.3" r="2.15" fill="currentColor"/><circle cx="18.65" cy="15.85" r="2.15" fill="currentColor"/><circle cx="5.35" cy="15.85" r="2.15" fill="currentColor"/><circle cx="12" cy="12" r="2.35" fill="currentColor"/></svg>
             </span>
             <h4>Search by Formula</h4>
@@ -96,13 +146,13 @@
             Look up double perovskite oxide compounds directly using their A, A&#x2032;, B, and B&#x2032; site elements.
           </p>
           <div class="gateway-box__foot">
-            <span class="btn btn--cobalt gateway-btn">Start Search &rarr;</span>
+            <span class="btn btn--teal gateway-btn">Start Search &rarr;</span>
           </div>
         </a>
 
-        <a href="{{ url_for('compositions_properties') }}" class="gateway-box" data-expand-transition="Search by Properties" data-expand-sub="Loading band-gap screening filters…" data-expand-accent="cobalt" data-return-section="compositions">
+        <a href="{{ url_for('compositions_properties') }}" class="gateway-box" data-expand-transition="Search by Properties" data-expand-sub="Loading band-gap screening filters…" data-expand-accent="teal" data-return-section="compositions">
           <div class="gateway-box__head">
-            <span class="gateway-badge gateway-badge--green" aria-hidden="true">
+            <span class="gateway-badge gateway-badge--teal" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity="0.72"/><circle cx="8.8" cy="6.5" r="2.55" fill="currentColor"/><circle cx="15.6" cy="12" r="2.55" fill="currentColor"/><circle cx="10.6" cy="17.5" r="2.55" fill="currentColor"/></svg>
             </span>
             <h4>Search by Properties</h4>
@@ -111,7 +161,7 @@
             Screen compounds across the indexed catalog by target application, band-gap range, and material status.
           </p>
           <div class="gateway-box__foot">
-            <span class="btn btn--cobalt gateway-btn">Start Search &rarr;</span>
+            <span class="btn btn--teal gateway-btn">Start Search &rarr;</span>
           </div>
         </a>
       </div>
@@ -121,7 +171,7 @@
   <!-- DISCOVERY WORKFLOW PREVIEW (MINIMAL 4 TILES -> /discovery) -->
   <section id="discovery" class="section-block" data-section="discovery" data-reveal>
     <div class="section-outer-head">
-      <h2 class="section-outer-title">Discovery</h2>
+      <h2 class="section-outer-title">Workflow of <span class="brand-case">AtomAI</span></h2>
     </div>
 
     <div class="card card--segment card--indigo-frame">
@@ -161,21 +211,21 @@
   <!-- APPLICATIONS PREVIEW (-> /applications) -->
   <section id="applications" class="section-block" data-section="applications" data-reveal>
     <div class="section-outer-head">
-      <h2 class="section-outer-title">Applications</h2>
+      <h2 class="section-outer-title">Applications of <span class="brand-case">AtomAI</span>-Screened Materials</h2>
     </div>
 
-    <div class="card card--segment card--teal-frame">
+    <div class="card card--segment card--emerald-frame">
       <div class="box-head">
         <div class="box-head__left">
-          <div class="box-head__icon box-head__icon--teal" aria-hidden="true">
+          <div class="box-head__icon box-head__icon--emerald" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.55 20.2 7.25 12 11.95 3.8 7.25Z"/><path d="M3.35 8.2 11.45 12.85v8.6l-8.1-4.65Z" opacity="0.78"/><path d="M20.65 8.2v8.6l-8.1 4.65v-8.6Z" opacity="0.56"/></svg>
           </div>
           <div class="box-head__meta">
-            <p class="box-head__kicker box-head__kicker--teal">Energy &amp; Environment</p>
+            <p class="box-head__kicker box-head__kicker--emerald">Energy &amp; Environment</p>
             <h3 class="box-head__title">Towards a Sustainable Future</h3>
           </div>
         </div>
-        <a href="{{ url_for('applications_page') }}" class="btn btn--teal btn--inbox-tab box-head__btn" data-expand-transition="Applications" data-expand-sub="Preparing interactive 3D models…" data-expand-accent="teal" data-return-section="applications">Explore Applications &rarr;</a>
+        <a href="{{ url_for('applications_page') }}" class="btn btn--emerald btn--inbox-tab box-head__btn" data-expand-transition="Applications" data-expand-sub="Preparing interactive 3D models…" data-expand-accent="emerald" data-return-section="applications">Explore Applications &rarr;</a>
       </div>
       <div class="apps-grid apps-grid--sim-row">
         <article class="subcard app-preview-card app-preview-card--static app-preview-card--compact">
@@ -206,7 +256,7 @@
   <!-- VISION ROADMAP PREVIEW (-> /vision) -->
   <section id="vision" class="section-block" data-section="vision" data-reveal>
     <div class="section-outer-head">
-      <h2 class="section-outer-title">Vision</h2>
+      <h2 class="section-outer-title">Vision of <span class="brand-case">AtomAI</span></h2>
     </div>
 
     <div class="card card--segment card--amber-frame">
@@ -246,10 +296,71 @@
     </div>
   </section>
 
+  <!-- ALL NECESSARY DOCUMENTS PREVIEW (-> /documents) -->
+  <section id="documents" class="section-block" data-section="documents" data-reveal>
+    <div class="section-outer-head">
+      <h2 class="section-outer-title">All Necessary Documents</h2>
+    </div>
+
+    <div class="card card--segment card--sky-frame">
+      <div class="box-head">
+        <div class="box-head__left">
+          <div class="box-head__icon box-head__icon--sky" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.625 1.5c-1.036 0-1.875.84-1.875 1.875v17.25c0 1.035.84 1.875 1.875 1.875h12.75c1.035 0 1.875-.84 1.875-1.875V12.75A3.75 3.75 0 0 0 16.5 9h-1.875a1.875 1.875 0 0 1-1.875-1.875V5.25A3.75 3.75 0 0 0 9 1.5H5.625Z"/><path d="M12.971 1.816A5.23 5.23 0 0 1 14.25 5.25v1.875c0 .207.168.375.375.375H16.5a5.23 5.23 0 0 1 3.434 1.279 9.768 9.768 0 0 0-6.963-6.963Z" opacity="0.72"/></svg>
+          </div>
+          <div class="box-head__meta">
+            <p class="box-head__kicker box-head__kicker--sky">Resources &amp; Files</p>
+            <h3 class="box-head__title">Papers, Guides &amp; Supporting Files</h3>
+          </div>
+        </div>
+        <a href="{{ url_for('documents_page') }}" class="btn btn--sky btn--inbox-tab box-head__btn" data-expand-transition="All Necessary Documents" data-expand-sub="Loading AtomAI documents &amp; resources…" data-expand-accent="sky" data-return-section="documents">Open Documents &rarr;</a>
+      </div>
+
+      <div class="docs-grid" role="list">
+        <article class="doc-card" role="listitem">
+          <div class="doc-card__top">
+            <span class="doc-card__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.625 1.5c-1.036 0-1.875.84-1.875 1.875v17.25c0 1.035.84 1.875 1.875 1.875h12.75c1.035 0 1.875-.84 1.875-1.875V12.75A3.75 3.75 0 0 0 16.5 9h-1.875a1.875 1.875 0 0 1-1.875-1.875V5.25A3.75 3.75 0 0 0 9 1.5H5.625Z"/><path d="M12.971 1.816A5.23 5.23 0 0 1 14.25 5.25v1.875c0 .207.168.375.375.375H16.5a5.23 5.23 0 0 1 3.434 1.279 9.768 9.768 0 0 0-6.963-6.963Z" opacity="0.72"/></svg>
+            </span>
+            <span class="badge badge--muted">Coming Soon</span>
+          </div>
+          <h3>Research Manuscript</h3>
+        </article>
+        <article class="doc-card" role="listitem">
+          <div class="doc-card__top">
+            <span class="doc-card__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.25 4.533A9.707 9.707 0 0 0 6 3a9.735 9.735 0 0 0-3.25.555.75.75 0 0 0-.5.707v14.25a.75.75 0 0 0 1 .707A8.237 8.237 0 0 1 6 18.75c1.995 0 3.823.707 5.25 1.886V4.533ZM12.75 20.636A8.214 8.214 0 0 1 18 18.75c.966 0 1.89.166 2.75.47a.75.75 0 0 0 1-.708V4.262a.75.75 0 0 0-.5-.707A9.735 9.735 0 0 0 18 3a9.707 9.707 0 0 0-5.25 1.533v16.103Z"/></svg>
+            </span>
+            <span class="badge badge--muted">Coming Soon</span>
+          </div>
+          <h3>Platform User Guide</h3>
+        </article>
+        <article class="doc-card" role="listitem">
+          <div class="doc-card__top">
+            <span class="doc-card__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.25c-4.97 0-9 1.343-9 3v2.25c0 1.657 4.03 3 9 3s9-1.343 9-3V5.25c0-1.657-4.03-3-9-3Z"/><path d="M3 10.125v3.375c0 1.657 4.03 3 9 3s9-1.343 9-3v-3.375c-2.05 1.15-5.31 1.875-9 1.875s-6.95-.725-9-1.875Z" opacity="0.82"/><path d="M3 16.125v2.625c0 1.657 4.03 3 9 3s9-1.343 9-3v-2.625c-2.05 1.15-5.31 1.875-9 1.875s-6.95-.725-9-1.875Z" opacity="0.64"/></svg>
+            </span>
+            <span class="badge badge--muted">Coming Soon</span>
+          </div>
+          <h3>Dataset &amp; Model Notes</h3>
+        </article>
+        <article class="doc-card" role="listitem">
+          <div class="doc-card__top">
+            <span class="doc-card__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M2.25 4.5A.75.75 0 0 1 3 3.75h18a.75.75 0 0 1 0 1.5H3a.75.75 0 0 1-.75-.75Zm1.5 2.25h16.5v8.25A2.25 2.25 0 0 1 18 17.25h-4.72l1.97 2.463a.75.75 0 1 1-1.17.937L12 18.05l-2.08 2.6a.75.75 0 1 1-1.17-.937l1.97-2.463H6a2.25 2.25 0 0 1-2.25-2.25V6.75Zm4.5 2.625a.75.75 0 0 0 0 1.5h7.5a.75.75 0 0 0 0-1.5h-7.5Zm0 3a.75.75 0 0 0 0 1.5h4.5a.75.75 0 0 0 0-1.5h-4.5Z"/></svg>
+            </span>
+            <span class="badge badge--muted">Coming Soon</span>
+          </div>
+          <h3>Poster &amp; Presentation</h3>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- RESEARCH LAB & TEAM PREVIEW (LAST BLOCK -> /team) -->
   <section id="team" class="section-block" data-section="team" data-reveal>
     <div class="section-outer-head">
-      <h2 class="section-outer-title">Team</h2>
+      <h2 class="section-outer-title">Team and Activities of <span class="brand-case">AtomAI</span></h2>
     </div>
 
     <div class="card card--segment card--plum-frame card--team-strip">
@@ -259,7 +370,7 @@
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7.5" r="3.15"/><path d="M6.35 18.85c0-2.68 2.53-4.85 5.65-4.85s5.65 2.17 5.65 4.85v.4a.75.75 0 0 1-.75.75H7.1a.75.75 0 0 1-.75-.75v-.4Z"/><circle cx="5.45" cy="9.45" r="2.2" opacity="0.78"/><path d="M2 18.35c0-1.92 1.48-3.5 3.4-3.75-.38.8-.6 1.7-.6 2.65v1.65a.6.6 0 0 1-.6.6H2.75a.75.75 0 0 1-.75-.75v-.4Z" opacity="0.78"/><circle cx="18.55" cy="9.45" r="2.2" opacity="0.78"/><path d="M22 18.35c0-1.92-1.48-3.5-3.4-3.75.38.8.6 1.7.6 2.65v1.65a.6.6 0 0 0 .6.6h1.45a.75.75 0 0 0 .75-.75v-.4Z" opacity="0.78"/></svg>
           </div>
           <div class="box-head__meta">
-            <p class="box-head__kicker box-head__kicker--plum">About AtomAI</p>
+            <p class="box-head__kicker box-head__kicker--plum">About <span class="brand-case">AtomAI</span></p>
             <h3 class="box-head__title">Research Team &amp; Laboratory</h3>
           </div>
         </div>
@@ -283,7 +394,7 @@
       <div class="gallery-rows" data-lightbox-group="team-home-gallery" aria-label="Team and exhibition highlights">
         <div class="gallery-split-row">
           <div class="gallery-group">
-            <p class="gallery-group__label">AtomAI at BEAR Summit 2026</p>
+            <p class="gallery-group__label"><span class="brand-case">AtomAI</span> at BEAR Summit 2026</p>
             <div class="team-gallery-grid team-gallery-grid--2">
               <button type="button" class="team-thumb" data-zoom-src="{{ url_for('static', filename='team/gallery_1.jpg') }}?v={{ app_version }}" data-zoom-caption="Presented our project in front of the Honorable PM.">
                 <img src="{{ url_for('static', filename='team/gallery_1.jpg') }}?v={{ app_version }}" alt="Presented our project in front of the Honorable PM" loading="lazy">

@@ -46,49 +46,31 @@ document.documentElement.classList.add("js");
 <body class="app-shell {{ 'is-home' if is_home else 'is-detail' }}" data-active-nav="{{ active_nav or 'top' }}">
 
 <!-- ============ FIXED SINGLE-LINE TOPBAR ============ -->
-<header class="topbar" id="topbar">
+<header class="topbar" id="topbar" data-active-nav="{{ active_nav or 'top' }}">
   <div class="topbar__inner">
     <a href="{{ url_for('home') }}#top" class="brand {{ 'is-active' if active_nav == 'top' else '' }}" data-nav="top" data-home-section="top" aria-label="AtomAI home" title="AtomAI — Home" {% if active_nav == 'top' %}aria-current="page"{% endif %}>
       <img class="brand__logo" src="{{ url_for('static', filename='logo.png') }}?v={{ app_version }}" alt="">
       <span class="brand__name">Atom<em>AI</em></span>
     </a>
 
-    <nav class="topbar__nav" id="navLinks" aria-label="Primary">
+    <nav class="topbar__nav" id="navLinks" aria-label="Primary" data-active-nav="{{ active_nav or 'top' }}">
       <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
       <a href="{{ url_for('home') }}#compositions" class="nav-tab {{ 'active' if active_nav == 'compositions' else '' }}" data-nav="compositions" data-home-section="compositions" {% if active_nav == 'compositions' %}aria-current="page"{% endif %}>
-        <span class="nav-tab__ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.75" fill="var(--nav-accent-2, currentColor)" fill-opacity="0.16" stroke="currentColor" stroke-width="2.2"/><path d="M10.5 6.85 13.55 10.5 10.5 14.15 7.45 10.5Z" fill="var(--nav-accent-2, currentColor)"/><path d="m15.55 15.55 4.7 4.7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
-        </span>
         <span>Search Compositions</span>
       </a>
       <a href="{{ url_for('home') }}#discovery" class="nav-tab {{ 'active' if active_nav == 'discovery' else '' }}" data-nav="discovery" data-home-section="discovery" {% if active_nav == 'discovery' %}aria-current="page"{% endif %}>
-        <span class="nav-tab__ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09Z"/><path d="M18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456Z" fill="var(--nav-accent-2, currentColor)"/><path d="M16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z" fill="var(--nav-accent-2, currentColor)" opacity="0.88"/></svg>
-        </span>
         <span>Workflow</span>
       </a>
       <a href="{{ url_for('home') }}#applications" class="nav-tab {{ 'active' if active_nav == 'applications' else '' }}" data-nav="applications" data-home-section="applications" {% if active_nav == 'applications' %}aria-current="page"{% endif %}>
-        <span class="nav-tab__ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.55 20.2 7.25 12 11.95 3.8 7.25Z" fill="var(--nav-accent-2, currentColor)"/><path d="M3.35 8.2 11.45 12.85v8.6l-8.1-4.65Z" opacity="0.92"/><path d="M20.65 8.2v8.6l-8.1 4.65v-8.6Z" opacity="0.62"/></svg>
-        </span>
         <span>Applications</span>
       </a>
       <a href="{{ url_for('home') }}#vision" class="nav-tab {{ 'active' if active_nav == 'vision' else '' }}" data-nav="vision" data-home-section="vision" {% if active_nav == 'vision' %}aria-current="page"{% endif %}>
-        <span class="nav-tab__ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.25" fill="var(--nav-accent-2, currentColor)" fill-opacity="0.20" stroke="currentColor" stroke-width="2.1"/><path d="M16.35 7.65 13.7 13.7 7.65 16.35 10.3 10.3Z" fill="currentColor"/><path d="M16.35 7.65 13.7 13.7 10.3 10.3Z" fill="var(--nav-accent-2, currentColor)"/><circle cx="12" cy="12" r="1.25" fill="#ffffff" class="vm-compass-pin"/></svg>
-        </span>
         <span>Vision</span>
       </a>
       <a href="{{ url_for('home') }}#documents" class="nav-tab {{ 'active' if active_nav == 'documents' else '' }}" data-nav="documents" data-home-section="documents" {% if active_nav == 'documents' %}aria-current="page"{% endif %}>
-        <span class="nav-tab__ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.625 1.5c-1.036 0-1.875.84-1.875 1.875v17.25c0 1.035.84 1.875 1.875 1.875h12.75c1.035 0 1.875-.84 1.875-1.875V12.75A3.75 3.75 0 0 0 16.5 9h-1.875a1.875 1.875 0 0 1-1.875-1.875V5.25A3.75 3.75 0 0 0 9 1.5H5.625Z"/><path d="M12.971 1.816A5.23 5.23 0 0 1 14.25 5.25v1.875c0 .207.168.375.375.375H16.5a5.23 5.23 0 0 1 3.434 1.279 9.768 9.768 0 0 0-6.963-6.963Z" fill="var(--nav-accent-2, currentColor)"/></svg>
-        </span>
         <span>Documents</span>
       </a>
       <a href="{{ url_for('home') }}#team" class="nav-tab {{ 'active' if active_nav == 'team' else '' }}" data-nav="team" data-home-section="team" {% if active_nav == 'team' %}aria-current="page"{% endif %}>
-        <span class="nav-tab__ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="3.15"/><path d="M6.35 18.85c0-2.68 2.53-4.85 5.65-4.85s5.65 2.17 5.65 4.85v.4a.75.75 0 0 1-.75.75H7.1a.75.75 0 0 1-.75-.75v-.4Z"/><circle cx="5.45" cy="9.45" r="2.2" fill="var(--nav-accent-2, currentColor)"/><path d="M2 18.35c0-1.92 1.48-3.5 3.4-3.75-.38.8-.6 1.7-.6 2.65v1.65a.6.6 0 0 1-.6.6H2.75a.75.75 0 0 1-.75-.75v-.4Z" fill="var(--nav-accent-2, currentColor)" opacity="0.88"/><circle cx="18.55" cy="9.45" r="2.2" fill="var(--nav-accent-2, currentColor)"/><path d="M22 18.35c0-1.92-1.48-3.5-3.4-3.75.38.8.6 1.7.6 2.65v1.65a.6.6 0 0 0 .6.6h1.45a.75.75 0 0 0 .75-.75v-.4Z" fill="var(--nav-accent-2, currentColor)" opacity="0.88"/></svg>
-        </span>
         <span>Team</span>
       </a>
     </nav>

@@ -9,7 +9,7 @@
 }
 
 /* ================================================================
-   AtomAI v72 — Editorial Design System (VocabPulse v67 Parity)
+   AtomAI v74 — Editorial Design System (VocabPulse v67 Parity)
    Typography: Newsreader (editorial headings/brand/formulas)
              + Plus Jakarta Sans (UI/tables/tabular KPIs)
    Layout:     1040px single-column card-on-canvas with 2.5px
@@ -5711,119 +5711,587 @@ body.is-home .card--team-strip {
   object-fit: cover;
 }
 
-/* 3. Smooth, unmistakable editorial entry transitions for Home sections */
-@keyframes atomaiSectionCardIn {
-  from {
+/* (Section entry transitions upgraded to v74 transition engine below) */
+
+/* ================================================================
+   AtomAI v73 Additions — Text-Only Larger Topbar Tabs with Subtle
+   Shade & Hairline Separators, Navy Blue Night-Theme Moon Toggle,
+   & Larger, Box-Filling Icons Inside All Filled Icon Boxes
+   ================================================================ */
+
+/* 1. Text-only topbar navigation: larger bold text, soft track shade, & thin separators */
+@media (min-width: 921px) {
+  .topbar__nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 4px;
+    border-radius: 12px;
+    background: rgba(15, 36, 71, 0.045);
+    border: 1px solid rgba(15, 36, 71, 0.09);
+    box-shadow: inset 0 1px 2px rgba(15, 36, 71, 0.03);
+  }
+  :root[data-theme="dark"] .topbar__nav {
+    background: rgba(207, 224, 255, 0.055);
+    border-color: rgba(207, 224, 255, 0.12);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.28);
+  }
+
+  .nav-tab {
+    position: relative;
+    height: 36px;
+    padding: 0 15px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--tab-ink);
+    background: transparent;
+  }
+
+  /* Subtle vertical hairline separator between adjacent tabs */
+  .nav-tab:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: -2px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 16px;
+    background: rgba(15, 36, 71, 0.18);
+    pointer-events: none;
+    transition: opacity 0.18s var(--ease);
+  }
+  :root[data-theme="dark"] .nav-tab:not(:last-child)::after {
+    background: rgba(207, 224, 255, 0.22);
+  }
+
+  /* Hide adjacent hairline cleanly when hovering or selecting a tab */
+  .nav-tab:hover::after,
+  .nav-tab.active::after,
+  .nav-tab:has(+ .nav-tab:hover)::after,
+  .nav-tab:has(+ .nav-tab.active)::after {
     opacity: 0;
-    transform: translateY(38px) scale(0.984);
   }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
+
+  /* Soft accent-tinted shade on hover */
+  .nav-tab:hover {
+    background: rgba(var(--nav-accent-rgb, 15, 36, 71), 0.10);
+    color: var(--tab-ink-active);
+    box-shadow: 0 2px 0 rgba(var(--nav-accent-rgb, 15, 36, 71), 0.36);
+    transform: translateY(-1px);
+  }
+
+  /* Match gliding active pill accent lip to the active section */
+  .topbar__nav[data-active-nav="compositions"] { --nav-ind-accent: var(--teal);    --nav-ind-rgb: var(--teal-rgb); }
+  .topbar__nav[data-active-nav="discovery"]    { --nav-ind-accent: var(--indigo);  --nav-ind-rgb: var(--indigo-rgb); }
+  .topbar__nav[data-active-nav="applications"] { --nav-ind-accent: var(--emerald); --nav-ind-rgb: var(--emerald-rgb); }
+  .topbar__nav[data-active-nav="vision"]       { --nav-ind-accent: var(--amber);   --nav-ind-rgb: var(--amber-rgb); }
+  .topbar__nav[data-active-nav="documents"]    { --nav-ind-accent: var(--sky);     --nav-ind-rgb: var(--sky-rgb); }
+  .topbar__nav[data-active-nav="team"]         { --nav-ind-accent: var(--plum);    --nav-ind-rgb: var(--plum-rgb); }
+
+  .nav-indicator {
+    height: 36px;
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow:
+      0 1px 3px rgba(15, 36, 71, 0.11),
+      0 2.5px 0 var(--nav-ind-accent, var(--cobalt));
+  }
+  :root[data-theme="dark"] .nav-indicator {
+    background: #172338;
+    box-shadow:
+      0 1px 4px rgba(0, 0, 0, 0.48),
+      0 2.5px 0 var(--nav-ind-accent, var(--cobalt));
   }
 }
 
-@keyframes atomaiSectionItemIn {
-  from {
+@media (min-width: 921px) and (max-width: 1080px) {
+  .topbar__inner {
+    padding: 0 14px;
+    gap: 10px;
+  }
+  .nav-tab {
+    font-size: 13.5px;
+    padding: 0 11px;
+  }
+}
+
+@media (max-width: 920px) {
+  .nav-tab {
+    font-size: 15px;
+    height: 42px;
+    padding: 0 12px;
+    border-radius: 8px;
+  }
+  .nav-tab:not(:last-child)::after {
+    display: none;
+  }
+  .nav-tab + .nav-tab {
+    border-top: 1px solid var(--border);
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+  .nav-tab.active {
+    background: rgba(var(--nav-accent-rgb, 50, 93, 201), 0.11);
+    box-shadow: inset 3px 0 0 var(--nav-accent, var(--cobalt));
+    transform: none;
+  }
+}
+
+/* 2. Navy blue night-theme toggle (moon icon in Light Mode) */
+.theme-toggle {
+  color: #0f2447;
+  background: rgba(15, 36, 71, 0.06);
+  border-color: rgba(15, 36, 71, 0.24);
+}
+.theme-toggle:hover {
+  color: #09172e;
+  background: rgba(15, 36, 71, 0.13);
+  border-color: rgba(15, 36, 71, 0.42);
+  transform: translateY(-1px);
+}
+.icon-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* 3. Larger, crisp, box-filling icons inside all filled icon tiles & badges */
+.box-head__icon,
+.gateway-icon-tile {
+  width: 52px;
+  height: 52px;
+  border-radius: 13px;
+}
+.box-head__icon svg,
+.gateway-icon-tile svg {
+  width: 34px;
+  height: 34px;
+}
+
+.gateway-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+}
+.gateway-badge svg {
+  width: 28px;
+  height: 28px;
+}
+
+.doc-card__ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+}
+.doc-card__ico svg {
+  width: 28px;
+  height: 28px;
+}
+
+.video-module__badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+}
+.video-module__badge svg {
+  width: 17px;
+  height: 17px;
+  margin-left: 1px;
+}
+
+.vm-btn--play svg {
+  width: 14px;
+  height: 14px;
+}
+.video-module__overlay-btn svg {
+  width: 26px;
+  height: 26px;
+}
+
+
+/* ================================================================
+   AtomAI v74 Additions — Borderless Minimal Header with Ultra-Faint
+   Separators, Refined 7-Color Palette, Exact Active-Section Top
+   Header Bar & Tab Color, & Reliable Block Reveal Transitions
+   ================================================================ */
+
+/* 1. Refined, cohesive 7-color palette (WCAG AA compliant in both themes) */
+:root {
+  --tab-ink: #1e3557;
+  --tab-ink-active: #0f2447;
+
+  /* 1. Home (Hero) — Rich Royal Cobalt */
+  --cobalt: #2557d6;
+  --cobalt-hover: #1d46b0;
+  --cobalt-rgb: 37, 87, 214;
+
+  /* 2. Search Compositions — Jewel Deep Teal */
+  --teal: #0d7a71;
+  --teal-hover: #09615a;
+  --teal-rgb: 13, 122, 113;
+
+  /* 3. Workflow — Editorial Royal Violet */
+  --indigo: #6d28d9;
+  --indigo-rgb: 109, 40, 217;
+
+  /* 4. Applications — Balanced Emerald */
+  --emerald: #15803d;
+  --emerald-hover: #116630;
+  --emerald-rgb: 21, 128, 61;
+
+  /* 5. Vision — Warm Burnt Amber */
+  --amber: #b45309;
+  --amber-hover: #92400e;
+  --amber-rgb: 180, 83, 9;
+
+  /* 6. Documents — Cerulean Sky */
+  --sky: #0369a1;
+  --sky-hover: #075985;
+  --sky-rgb: 3, 105, 161;
+
+  /* 7. Team — Vivid Crimson Plum */
+  --plum: #b5225c;
+  --plum-hover: #941a4a;
+  --plum-rgb: 181, 34, 92;
+}
+
+:root[data-theme="dark"] {
+  --tab-ink: #c4d8f6;
+  --tab-ink-active: #eef4ff;
+
+  --cobalt: #709bf5;
+  --cobalt-hover: #89aef7;
+  --cobalt-rgb: 112, 155, 245;
+
+  --teal: #45ccb8;
+  --teal-hover: #62d8c7;
+  --teal-rgb: 69, 204, 184;
+
+  --indigo: #b088f9;
+  --indigo-rgb: 176, 136, 249;
+
+  --emerald: #3ed07e;
+  --emerald-hover: #5ad992;
+  --emerald-rgb: 62, 208, 126;
+
+  --amber: #f59e4c;
+  --amber-hover: #f7b06d;
+  --amber-rgb: 245, 158, 76;
+
+  --sky: #45c4fb;
+  --sky-hover: #70d3fc;
+  --sky-rgb: 69, 196, 251;
+
+  --plum: #eb7ca7;
+  --plum-hover: #f196b9;
+  --plum-rgb: 235, 124, 167;
+}
+
+/* Keep AtomAI brand wordmark anchored in crisp deep navy / soft light blue */
+.brand__name {
+  color: #0f2447;
+  text-transform: none !important;
+}
+:root[data-theme="dark"] .brand__name {
+  color: #dce9ff;
+}
+.brand__name em {
+  color: inherit;
+  font-style: normal;
+}
+.brand:hover {
+  background: rgba(var(--cobalt-rgb), 0.08);
+}
+:root[data-theme="dark"] .brand:hover {
+  background: rgba(var(--cobalt-rgb), 0.14);
+}
+
+/* 2. Exact distinct section color strip along the very top of the header */
+.topbar {
+  --topbar-accent: var(--cobalt);
+  --topbar-accent-rgb: var(--cobalt-rgb);
+  border-bottom-color: rgba(var(--topbar-accent-rgb), 0.20);
+  box-shadow: 0 2px 12px rgba(var(--topbar-accent-rgb), 0.05);
+  transition: border-bottom-color 0.28s var(--ease), box-shadow 0.28s var(--ease);
+}
+:root[data-theme="dark"] .topbar {
+  border-bottom-color: rgba(var(--topbar-accent-rgb), 0.28);
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.42);
+}
+.topbar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--topbar-accent);
+  pointer-events: none;
+  z-index: 3;
+  transition: background-color 0.28s var(--ease);
+}
+.topbar__inner {
+  padding-top: 2px;
+}
+
+.topbar[data-active-nav="top"]          { --topbar-accent: var(--cobalt);  --topbar-accent-rgb: var(--cobalt-rgb); }
+.topbar[data-active-nav="compositions"] { --topbar-accent: var(--teal);    --topbar-accent-rgb: var(--teal-rgb); }
+.topbar[data-active-nav="discovery"]    { --topbar-accent: var(--indigo);  --topbar-accent-rgb: var(--indigo-rgb); }
+.topbar[data-active-nav="applications"] { --topbar-accent: var(--emerald); --topbar-accent-rgb: var(--emerald-rgb); }
+.topbar[data-active-nav="vision"]       { --topbar-accent: var(--amber);   --topbar-accent-rgb: var(--amber-rgb); }
+.topbar[data-active-nav="documents"]    { --topbar-accent: var(--sky);     --topbar-accent-rgb: var(--sky-rgb); }
+.topbar[data-active-nav="team"]         { --topbar-accent: var(--plum);    --topbar-accent-rgb: var(--plum-rgb); }
+
+/* 3. Remove unified outer box around nav tabs; keep only whisper-faint separators */
+@media (min-width: 921px) {
+  .topbar__nav,
+  :root[data-theme="dark"] .topbar__nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .nav-tab {
+    position: relative;
+    height: 36px;
+    padding: 0 15px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--tab-ink);
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+    transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
+  }
+
+  /* Barely-there vertical hairline separator between adjacent tabs */
+  .nav-tab:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: -1.5px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 14px;
+    background: rgba(15, 36, 71, 0.10);
+    pointer-events: none;
+    transition: opacity 0.18s var(--ease);
+  }
+  :root[data-theme="dark"] .nav-tab:not(:last-child)::after {
+    background: rgba(207, 224, 255, 0.12);
+  }
+
+  /* Fade separators out cleanly beside hovered or active tabs */
+  .nav-tab:hover::after,
+  .nav-tab.active::after,
+  .nav-tab:has(+ .nav-tab:hover)::after,
+  .nav-tab:has(+ .nav-tab.active)::after {
     opacity: 0;
-    transform: translateY(18px);
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  /* Hover state: soft section-tinted pill + section-colored text */
+  .nav-tab:hover {
+    background: rgba(var(--nav-accent-rgb, var(--cobalt-rgb)), 0.08);
+    color: var(--nav-accent, var(--tab-ink-active));
+    box-shadow: none;
+    transform: none;
+  }
+  :root[data-theme="dark"] .nav-tab:hover {
+    background: rgba(var(--nav-accent-rgb, var(--cobalt-rgb)), 0.14);
+  }
+  .nav-tab:active {
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* Active tab uses the exact distinct color of its section */
+  .nav-tab.active,
+  .nav-tab.active:hover,
+  .topbar__nav.has-indicator .nav-tab.active,
+  .topbar__nav.has-indicator .nav-tab.active:hover {
+    color: var(--nav-accent, var(--cobalt));
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+  }
+
+  /* Gliding indicator: exact section soft tint + subtle inset ring + bottom bar */
+  .nav-indicator {
+    height: 36px;
+    border-radius: 8px;
+    background: rgba(var(--nav-ind-rgb, var(--cobalt-rgb)), 0.09);
+    box-shadow:
+      inset 0 0 0 1px rgba(var(--nav-ind-rgb, var(--cobalt-rgb)), 0.20),
+      inset 0 -2.5px 0 var(--nav-ind-accent, var(--cobalt));
+    transform: translate3d(0, -50%, 0);
+  }
+  :root[data-theme="dark"] .nav-indicator {
+    background: rgba(var(--nav-ind-rgb, var(--cobalt-rgb)), 0.16);
+    box-shadow:
+      inset 0 0 0 1px rgba(var(--nav-ind-rgb, var(--cobalt-rgb)), 0.30),
+      inset 0 -2.5px 0 var(--nav-ind-accent, var(--cobalt));
+  }
+  .nav-indicator.is-animated {
+    transition:
+      transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+      width 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.2s ease,
+      background-color 0.26s var(--ease),
+      box-shadow 0.26s var(--ease);
   }
 }
 
-@keyframes atomaiSectionPulseArrive {
-  0% {
-    transform: translateY(10px) scale(0.992);
+@media (min-width: 921px) and (max-width: 1080px) {
+  .topbar__inner {
+    padding: 2px 14px 0;
+    gap: 10px;
   }
-  55% {
-    transform: translateY(-2px) scale(1);
-  }
-  100% {
-    transform: translateY(0) scale(1);
+  .nav-tab {
+    font-size: 13.5px;
+    padding: 0 11px;
   }
 }
 
-/* Reset wrapper-level transform so outer head & inner card stagger cleanly */
+@media (max-width: 920px) {
+  .nav-tab.active {
+    color: var(--nav-accent, var(--cobalt));
+    background: rgba(var(--nav-accent-rgb, var(--cobalt-rgb)), 0.10);
+    box-shadow: inset 3px 0 0 var(--nav-accent, var(--cobalt));
+  }
+  :root[data-theme="dark"] .nav-tab.active {
+    background: rgba(var(--nav-accent-rgb, var(--cobalt-rgb)), 0.17);
+  }
+}
+
+/* 4. Reliable, flicker-free editorial block transitions on Home
+      Uses :not(.is-revealed) for hidden offsets so normal :hover rules never
+      conflict, and .is-entering ONLY during the active reveal window so hover
+      remains snappy (0.22s) and class removal never double-blinks. */
 .js body.is-home [data-reveal] {
   opacity: 1;
   transform: none;
   transition: none;
 }
 
-/* Initial hidden state before a segment enters the viewport */
-.js body.is-home .section-block[data-reveal] .section-outer-head {
+.js body.is-home .section-block[data-reveal]:not(.is-revealed) .section-outer-head {
   opacity: 0;
-  transform: translateX(-22px);
+  transform: translate3d(-18px, 0, 0);
+  transition: none;
+}
+.js body.is-home .section-block[data-reveal]:not(.is-revealed) > .card {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0) scale(0.986);
+  transition: none;
+}
+.js body.is-home .section-block[data-reveal]:not(.is-revealed) .gateway-box,
+.js body.is-home .section-block[data-reveal]:not(.is-revealed) .flow-tile,
+.js body.is-home .section-block[data-reveal]:not(.is-revealed) .app-preview-card,
+.js body.is-home .section-block[data-reveal]:not(.is-revealed) .milestone--compact,
+.js body.is-home .section-block[data-reveal]:not(.is-revealed) .doc-card,
+.js body.is-home .section-block[data-reveal]:not(.is-revealed) .gallery-group {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition: none;
+}
+
+/* Active reveal transition window (removed after ~780ms) */
+.js body.is-home .section-block[data-reveal].is-entering .section-outer-head {
+  will-change: opacity, transform;
   transition:
-    opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.js body.is-home .section-block[data-reveal].is-entering > .card {
   will-change: opacity, transform;
+  transition:
+    opacity 0.54s cubic-bezier(0.22, 1, 0.36, 1) 0.04s,
+    transform 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.04s,
+    border-color 0.22s var(--ease),
+    box-shadow 0.22s var(--ease);
 }
-.js body.is-home .section-block[data-reveal] > .card {
-  opacity: 0;
-  transform: translateY(38px) scale(0.984);
+.js body.is-home .section-block[data-reveal].is-entering .gateway-box,
+.js body.is-home .section-block[data-reveal].is-entering .flow-tile,
+.js body.is-home .section-block[data-reveal].is-entering .app-preview-card,
+.js body.is-home .section-block[data-reveal].is-entering .milestone--compact,
+.js body.is-home .section-block[data-reveal].is-entering .doc-card,
+.js body.is-home .section-block[data-reveal].is-entering .gallery-group {
   will-change: opacity, transform;
+  transition:
+    opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.46s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s var(--ease),
+    background-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+.js body.is-home .section-block[data-reveal].is-entering .gateway-box:nth-child(1),
+.js body.is-home .section-block[data-reveal].is-entering .flow-tile:nth-child(1),
+.js body.is-home .section-block[data-reveal].is-entering .app-preview-card:nth-child(1),
+.js body.is-home .section-block[data-reveal].is-entering .milestone--compact:nth-child(1),
+.js body.is-home .section-block[data-reveal].is-entering .doc-card:nth-child(1),
+.js body.is-home .section-block[data-reveal].is-entering .gallery-group:nth-child(1) {
+  transition-delay: 0.10s;
+}
+.js body.is-home .section-block[data-reveal].is-entering .gateway-box:nth-child(2),
+.js body.is-home .section-block[data-reveal].is-entering .flow-tile:nth-child(2),
+.js body.is-home .section-block[data-reveal].is-entering .app-preview-card:nth-child(2),
+.js body.is-home .section-block[data-reveal].is-entering .milestone--compact:nth-child(2),
+.js body.is-home .section-block[data-reveal].is-entering .doc-card:nth-child(2),
+.js body.is-home .section-block[data-reveal].is-entering .gallery-group:nth-child(2) {
+  transition-delay: 0.15s;
+}
+.js body.is-home .section-block[data-reveal].is-entering .flow-tile:nth-child(3),
+.js body.is-home .section-block[data-reveal].is-entering .app-preview-card:nth-child(3),
+.js body.is-home .section-block[data-reveal].is-entering .milestone--compact:nth-child(3),
+.js body.is-home .section-block[data-reveal].is-entering .doc-card:nth-child(3) {
+  transition-delay: 0.20s;
+}
+.js body.is-home .section-block[data-reveal].is-entering .flow-tile:nth-child(4),
+.js body.is-home .section-block[data-reveal].is-entering .milestone--compact:nth-child(4),
+.js body.is-home .section-block[data-reveal].is-entering .doc-card:nth-child(4) {
+  transition-delay: 0.25s;
 }
 
-/* Revealed state — animations use `backwards` so `.card:hover` stays snappy */
-.js body.is-home .section-block[data-reveal].is-revealed .section-outer-head {
-  opacity: 1;
-  transform: translateX(0);
-}
-.js body.is-home .section-block[data-reveal].is-revealed > .card {
-  opacity: 1;
-  transform: none;
-  animation: atomaiSectionCardIn 0.64s cubic-bezier(0.22, 1, 0.36, 1) 0.06s backwards;
+/* Keep hover responsive if cursor is over a card while it is finishing reveal */
+.js body.is-home .section-block[data-reveal].is-entering .gateway-box:hover,
+.js body.is-home .section-block[data-reveal].is-entering .flow-tile:hover,
+.js body.is-home .section-block[data-reveal].is-entering .doc-card:hover {
+  transition-delay: 0s !important;
 }
 
-/* Staggered cascade for child cards inside each revealed section */
-.js body.is-home .section-block[data-reveal].is-revealed .gateway-box,
-.js body.is-home .section-block[data-reveal].is-revealed .flow-tile,
-.js body.is-home .section-block[data-reveal].is-revealed .app-preview-card,
-.js body.is-home .section-block[data-reveal].is-revealed .milestone--compact,
-.js body.is-home .section-block[data-reveal].is-revealed .doc-card,
-.js body.is-home .section-block[data-reveal].is-revealed .gallery-group {
-  animation: atomaiSectionItemIn 0.50s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+/* Gentle non-blinking arrival pulse when jumping to an already-revealed section */
+@keyframes atomaiSectionArriveV74 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  42% {
+    transform: translate3d(0, -4px, 0) scale(1.003);
+    box-shadow: 0 12px 28px rgba(var(--card-accent-rgb, var(--cobalt-rgb)), 0.15);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
 }
-.js body.is-home .section-block[data-reveal].is-revealed .gateway-box:nth-child(1),
-.js body.is-home .section-block[data-reveal].is-revealed .flow-tile:nth-child(1),
-.js body.is-home .section-block[data-reveal].is-revealed .app-preview-card:nth-child(1),
-.js body.is-home .section-block[data-reveal].is-revealed .milestone--compact:nth-child(1),
-.js body.is-home .section-block[data-reveal].is-revealed .doc-card:nth-child(1),
-.js body.is-home .section-block[data-reveal].is-revealed .gallery-group:nth-child(1) {
-  animation-delay: 0.14s;
-}
-.js body.is-home .section-block[data-reveal].is-revealed .gateway-box:nth-child(2),
-.js body.is-home .section-block[data-reveal].is-revealed .flow-tile:nth-child(2),
-.js body.is-home .section-block[data-reveal].is-revealed .app-preview-card:nth-child(2),
-.js body.is-home .section-block[data-reveal].is-revealed .milestone--compact:nth-child(2),
-.js body.is-home .section-block[data-reveal].is-revealed .doc-card:nth-child(2),
-.js body.is-home .section-block[data-reveal].is-revealed .gallery-group:nth-child(2) {
-  animation-delay: 0.21s;
-}
-.js body.is-home .section-block[data-reveal].is-revealed .flow-tile:nth-child(3),
-.js body.is-home .section-block[data-reveal].is-revealed .app-preview-card:nth-child(3),
-.js body.is-home .section-block[data-reveal].is-revealed .milestone--compact:nth-child(3),
-.js body.is-home .section-block[data-reveal].is-revealed .doc-card:nth-child(3) {
-  animation-delay: 0.28s;
-}
-.js body.is-home .section-block[data-reveal].is-revealed .flow-tile:nth-child(4),
-.js body.is-home .section-block[data-reveal].is-revealed .milestone--compact:nth-child(4),
-.js body.is-home .section-block[data-reveal].is-revealed .doc-card:nth-child(4) {
-  animation-delay: 0.35s;
-}
-
-/* Gentle arrival glide when jumping directly to a section via topbar tab */
 .js body.is-home .section-block.is-section-arrive > .card {
-  animation: atomaiSectionPulseArrive 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: atomaiSectionArriveV74 0.46s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Instant reveal on back-navigation so scroll restoration never flashes */
+/* Instant visibility on back-navigation so scroll restoration never flashes */
 .js.is-back-entering body.is-home .section-block[data-reveal] .section-outer-head,
-.js.is-back-entering body.is-home .section-block[data-reveal] > .card {
+.js.is-back-entering body.is-home .section-block[data-reveal] > .card,
+.js.is-back-entering body.is-home .section-block[data-reveal] .gateway-box,
+.js.is-back-entering body.is-home .section-block[data-reveal] .flow-tile,
+.js.is-back-entering body.is-home .section-block[data-reveal] .app-preview-card,
+.js.is-back-entering body.is-home .section-block[data-reveal] .milestone--compact,
+.js.is-back-entering body.is-home .section-block[data-reveal] .doc-card,
+.js.is-back-entering body.is-home .section-block[data-reveal] .gallery-group {
   opacity: 1 !important;
   transform: none !important;
   transition: none !important;
@@ -5831,14 +6299,17 @@ body.is-home .card--team-strip {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .topbar,
+  .topbar::before,
+  .nav-indicator,
   .js body.is-home .section-block[data-reveal] .section-outer-head,
   .js body.is-home .section-block[data-reveal] > .card,
-  .js body.is-home .section-block[data-reveal].is-revealed .gateway-box,
-  .js body.is-home .section-block[data-reveal].is-revealed .flow-tile,
-  .js body.is-home .section-block[data-reveal].is-revealed .app-preview-card,
-  .js body.is-home .section-block[data-reveal].is-revealed .milestone--compact,
-  .js body.is-home .section-block[data-reveal].is-revealed .doc-card,
-  .js body.is-home .section-block[data-reveal].is-revealed .gallery-group,
+  .js body.is-home .section-block[data-reveal] .gateway-box,
+  .js body.is-home .section-block[data-reveal] .flow-tile,
+  .js body.is-home .section-block[data-reveal] .app-preview-card,
+  .js body.is-home .section-block[data-reveal] .milestone--compact,
+  .js body.is-home .section-block[data-reveal] .doc-card,
+  .js body.is-home .section-block[data-reveal] .gallery-group,
   .js body.is-home .section-block.is-section-arrive > .card {
     opacity: 1 !important;
     transform: none !important;

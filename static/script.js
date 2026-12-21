@@ -1,4 +1,4 @@
-/* AtomAI v72 — Single-Flow Scrollspy, Gliding Tab Indicator, Animated Expand Transitions & Lightbox */
+/* AtomAI v74 — Single-Flow Scrollspy, Gliding Tab Indicator, Animated Expand Transitions & Lightbox */
 (function () {
   "use strict";
 
@@ -40,16 +40,18 @@
   /* -------------------------------------------------------------
      0. Gliding Topbar Indicator + Scrollspy + Tab Navigation
      ------------------------------------------------------------- */
+  const topbarEl = document.getElementById("topbar");
   const navToggle = document.getElementById("navToggle");
   const navLinksEl = document.getElementById("navLinks");
   const navIndicator = document.getElementById("navIndicator");
   const navTabs = navLinksEl ? Array.from(navLinksEl.querySelectorAll(".nav-tab[data-nav]")) : [];
   const brandHomeEl = document.querySelector(".brand[data-nav='top']");
+  let indicatorVisible = false;
 
   function hideIndicator() {
     if (!navIndicator) return;
     navIndicator.style.opacity = "0";
-    navIndicator.style.width = "0px";
+    indicatorVisible = false;
   }
 
   function setNav(open) {
@@ -63,17 +65,28 @@
     if (window.innerWidth <= 920) return;
     const x = tabEl.offsetLeft;
     const w = tabEl.offsetWidth;
-    if (!animate) {
+    const shouldGlide = animate && indicatorVisible && !reduceMotion;
+
+    if (!shouldGlide) {
       navIndicator.classList.remove("is-animated");
-    } else if (!reduceMotion) {
+    } else {
       navIndicator.classList.add("is-animated");
     }
+
     navIndicator.style.width = w + "px";
-    navIndicator.style.transform = `translate3d(${x}px, calc(-50% - 1px), 0)`;
+    navIndicator.style.transform = `translate3d(${x}px, -50%, 0)`;
+
+    if (!indicatorVisible && animate && !reduceMotion) {
+      // Snap position/width while invisible, then fade in cleanly behind the tab
+      void navIndicator.offsetWidth;
+      navIndicator.classList.add("is-animated");
+    }
+
     navIndicator.style.opacity = "1";
+    indicatorVisible = true;
     navLinksEl.classList.add("has-indicator");
-    if (!animate && !reduceMotion) {
-      // Force layout commit before enabling smooth gliding
+
+    if (!shouldGlide && !reduceMotion) {
       void navIndicator.offsetWidth;
       navIndicator.classList.add("is-animated");
     }
@@ -91,8 +104,9 @@
         t.removeAttribute("aria-current");
       }
     });
+    const activeKey = matched ? key : "top";
     if (brandHomeEl) {
-      const isTop = key === "top";
+      const isTop = activeKey === "top";
       brandHomeEl.classList.toggle("is-active", isTop);
       if (isTop) {
         brandHomeEl.setAttribute("aria-current", "page");
@@ -100,6 +114,10 @@
         brandHomeEl.removeAttribute("aria-current");
       }
     }
+    if (navLinksEl) navLinksEl.dataset.activeNav = activeKey;
+    if (topbarEl) topbarEl.dataset.activeNav = activeKey;
+    body.dataset.activeNav = activeKey;
+
     if (matched) {
       positionIndicator(matched, animate);
     } else {
@@ -107,14 +125,88 @@
     }
   }
 
-  if (navToggle && navLinksEl) {
-    navToggle.addEventListener("click", () => setNav(!navLinksEl.classList.contains("is-open")));
-    window.addEventListener("resize", () => {
-      if (window.innerWidth > 920) {
-        setNav(false);
-        const current = navLinksEl.querySelector(".nav-tab.active");
-        if (current) positionIndicator(current, false);
+  // Reliable Home section reveal & arrival-pulse engine (defined early for scroll/arrival hooks)
+  const revealEls = isHome ? Array.from(document.querySelectorAll("[data-reveal]")) : [];
+  const enterTimers = new WeakMap();
+  const pulseTimers = new WeakMap();
+  let revealRaf = null;
+  let revealAllowReset = false;
+
+  function revealSection(el, animate = true) {
+    if (!el) return;
+    if (el.classList.contains("is-revealed")) return;
+    const prevT = enterTimers.get(el);
+    if (prevT) {
+      clearTimeout(prevT);
+      enterTimers.delete(el);
+    }
+    if (!animate || reduceMotion || root.classList.contains("is-back-entering")) {
+      el.classList.remove("is-entering", "is-section-arrive");
+      el.classList.add("is-revealed");
+      return;
+    }
+    el.classList.add("is-entering");
+    void el.offsetHeight;
+    el.classList.add("is-revealed");
+    const t = setTimeout(() => {
+      el.classList.remove("is-entering");
+      enterTimers.delete(el);
+    }, 780);
+    enterTimers.set(el, t);
+  }
+
+  function resetSection(el) {
+    if (!el || !el.classList.contains("is-revealed") || el.classList.contains("is-entering")) return;
+    const prevE = enterTimers.get(el);
+    if (prevE) { clearTimeout(prevE); enterTimers.delete(el); }
+    const prevP = pulseTimers.get(el);
+    if (prevP) { clearTimeout(prevP); pulseTimers.delete(el); }
+    el.classList.remove("is-revealed", "is-entering", "is-section-arrive");
+  }
+
+  function pulseSection(el) {
+    if (!el || reduceMotion || !el.classList.contains("is-revealed") || el.classList.contains("is-entering")) return;
+    const prevP = pulseTimers.get(el);
+    if (prevP) {
+      clearTimeout(prevP);
+      pulseTimers.delete(el);
+    }
+    el.classList.remove("is-section-arrive");
+    void el.offsetWidth;
+    el.classList.add("is-section-arrive");
+    const t = setTimeout(() => {
+      el.classList.remove("is-section-arrive");
+      pulseTimers.delete(el);
+    }, 480);
+    pulseTimers.set(el, t);
+  }
+
+  function syncReveals(allowReset = true) {
+    if (!isHome || !revealEls.length) return;
+    const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    for (let i = 0; i < revealEls.length; i++) {
+      const el = revealEls[i];
+      const rect = el.getBoundingClientRect();
+      if (rect.bottom <= 0) {
+        // Already scrolled above the viewport: keep revealed immediately (no blank scroll-up)
+        revealSection(el, false);
+      } else if (rect.top < vh * 0.94) {
+        revealSection(el, true);
+      } else if (allowReset && scrollLockedKey === null && rect.top > vh + 120) {
+        resetSection(el);
       }
+    }
+  }
+
+  function scheduleRevealSync(allowReset = true) {
+    if (!isHome || !revealEls.length) return;
+    if (allowReset) revealAllowReset = true;
+    if (revealRaf !== null) return;
+    revealRaf = requestAnimationFrame(() => {
+      const doReset = revealAllowReset;
+      revealRaf = null;
+      revealAllowReset = false;
+      syncReveals(doReset);
     });
   }
 
@@ -122,6 +214,8 @@
   const sections = isHome ? Array.from(document.querySelectorAll("[data-section]")) : [];
   let scrollLockTimer = null;
   let scrollLockedKey = null;
+  let pendingArriveTarget = null;
+  let pinnedBottomKey = null;
 
   function computeActiveSection() {
     if (!sections.length) return "top";
@@ -131,7 +225,7 @@
     if (scrollY + window.innerHeight >= docH - 40) {
       return sections[sections.length - 1].dataset.section;
     }
-    const topbarH = parseInt(getComputedStyle(root).getPropertyValue("--topbar-h"), 10) || 64;
+    const topbarH = parseInt(getComputedStyle(root).getPropertyValue("--topbar-h"), 10) || 68;
     const triggerLine = scrollY + topbarH + window.innerHeight * 0.28;
     let current = sections[0].dataset.section;
     for (let i = 0; i < sections.length; i++) {
@@ -146,41 +240,123 @@
     return current;
   }
 
+  function finishScrollLock() {
+    if (scrollLockTimer) {
+      clearTimeout(scrollLockTimer);
+      scrollLockTimer = null;
+    }
+    const arrivedKey = scrollLockedKey;
+    const arrivedEl = pendingArriveTarget;
+    scrollLockedKey = null;
+    pendingArriveTarget = null;
+
+    if (arrivedEl) {
+      if (!arrivedEl.classList.contains("is-revealed")) {
+        revealSection(arrivedEl, true);
+      } else {
+        pulseSection(arrivedEl);
+      }
+    }
+    syncReveals(false);
+
+    if (arrivedKey && arrivedEl) {
+      const rect = arrivedEl.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const computed = computeActiveSection();
+      // Keep the clicked near-bottom tab (e.g. Documents) selected if it's cleanly in view
+      if (computed !== arrivedKey && rect.top >= 0 && rect.top < vh * 0.65) {
+        pinnedBottomKey = arrivedKey;
+        return;
+      }
+    }
+    pinnedBottomKey = null;
+    if (arrivedKey !== null) {
+      setActiveTab(computeActiveSection(), true);
+    }
+  }
+
   function scrollToHomeSection(key, smooth = true) {
     const target = key === "top" ? document.getElementById("top") : document.getElementById(key);
     if (!target) return;
     if (scrollLockTimer) clearTimeout(scrollLockTimer);
+    pinnedBottomKey = null;
     scrollLockedKey = key;
     setActiveTab(key, true);
+
+    // Reveal sections above target immediately so sweeping down leaves no blank gaps
+    if (key !== "top" && revealEls.length) {
+      for (let i = 0; i < revealEls.length; i++) {
+        if (revealEls[i] === target) break;
+        revealSection(revealEls[i], false);
+      }
+    }
+
+    pendingArriveTarget = (smooth && !reduceMotion && key !== "top" && target.classList.contains("section-block"))
+      ? target
+      : null;
+
+    const currentY = window.scrollY || window.pageYOffset;
+    const topbarH = parseInt(getComputedStyle(root).getPropertyValue("--topbar-h"), 10) || 68;
+    const targetY = key === "top" ? 0 : Math.max(0, target.getBoundingClientRect().top + currentY - topbarH - 28);
+    const dist = Math.abs(targetY - currentY);
+
     if (key === "top") {
       window.scrollTo({ top: 0, behavior: smooth && !reduceMotion ? "smooth" : "instant" });
     } else {
       target.scrollIntoView({ behavior: smooth && !reduceMotion ? "smooth" : "instant", block: "start" });
     }
     try { history.replaceState(null, "", key === "top" ? "/" : "/#" + key); } catch (e) {}
-    if (smooth && !reduceMotion && key !== "top" && target.classList.contains("section-block")) {
-      if (target.classList.contains("is-revealed")) {
-        target.classList.remove("is-section-arrive");
-        setTimeout(() => {
-          void target.offsetWidth;
-          target.classList.add("is-section-arrive");
-          setTimeout(() => target.classList.remove("is-section-arrive"), 520);
-        }, 320);
+
+    if (!smooth || reduceMotion) {
+      if (key !== "top" && target.classList.contains("section-block")) {
+        revealSection(target, false);
       }
+      scrollLockTimer = setTimeout(finishScrollLock, 60);
+    } else if (dist < 8) {
+      scrollLockTimer = setTimeout(finishScrollLock, 80);
+    } else {
+      const fallbackMs = Math.max(340, Math.min(920, Math.round(dist * 0.45) + 220));
+      scrollLockTimer = setTimeout(finishScrollLock, fallbackMs);
     }
-    scrollLockTimer = setTimeout(() => {
-      scrollLockedKey = null;
-    }, smooth ? 880 : 60);
+  }
+
+  if (navToggle && navLinksEl) {
+    navToggle.addEventListener("click", () => setNav(!navLinksEl.classList.contains("is-open")));
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 920) {
+        setNav(false);
+        const current = navLinksEl.querySelector(".nav-tab.active");
+        if (current) positionIndicator(current, false);
+      }
+      scheduleRevealSync(false);
+    });
   }
 
   if (isHome && sections.length) {
     let ticking = false;
+    const releaseManualScroll = () => {
+      pinnedBottomKey = null;
+      if (scrollLockedKey !== null) {
+        if (scrollLockTimer) { clearTimeout(scrollLockTimer); scrollLockTimer = null; }
+        scrollLockedKey = null;
+        pendingArriveTarget = null;
+      }
+    };
+    window.addEventListener("wheel", releaseManualScroll, { passive: true });
+    window.addEventListener("touchmove", releaseManualScroll, { passive: true });
+    window.addEventListener("keydown", (e) => {
+      if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(e.key)) {
+        releaseManualScroll();
+      }
+    });
+
     const onScroll = () => {
+      scheduleRevealSync(true);
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(() => {
         ticking = false;
-        if (scrollLockedKey !== null) return;
+        if (scrollLockedKey !== null || pinnedBottomKey !== null) return;
         const nextKey = computeActiveSection();
         const curEl = navLinksEl && navLinksEl.querySelector(".nav-tab.active");
         const curKey = curEl ? curEl.dataset.nav : "top";
@@ -193,9 +369,7 @@
     if ("onscrollend" in window) {
       window.addEventListener("scrollend", () => {
         if (scrollLockedKey !== null) {
-          clearTimeout(scrollLockTimer);
-          scrollLockedKey = null;
-          setActiveTab(computeActiveSection(), true);
+          finishScrollLock();
         }
       });
     }
@@ -219,7 +393,7 @@
   }
 
   function revealAllHomeSections() {
-    document.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("is-revealed"));
+    revealEls.forEach((el) => revealSection(el, false));
   }
 
   // Handle arrival transitions & scroll restoration
@@ -246,8 +420,21 @@
         if ("scrollRestoration" in history) history.scrollRestoration = "auto";
       });
     } else if (isHome) {
-      const initialKey = computeActiveSection();
-      setActiveTab(initialKey, false);
+      const hashKey = (window.location.hash || "").replace(/^#/, "");
+      const hashEl = hashKey && hashKey !== "top" ? document.getElementById(hashKey) : null;
+      if (hashEl && hashEl.hasAttribute("data-section")) {
+        for (let i = 0; i < revealEls.length; i++) {
+          revealSection(revealEls[i], false);
+          if (revealEls[i] === hashEl) break;
+        }
+        setActiveTab(hashKey, false);
+      } else {
+        const vh = window.innerHeight || 800;
+        revealEls.forEach((el) => {
+          if (el.getBoundingClientRect().top < vh * 0.96) revealSection(el, false);
+        });
+        setActiveTab(computeActiveSection(), false);
+      }
     } else {
       setActiveTab(body.dataset.activeNav || "top", false);
     }
@@ -284,6 +471,7 @@
     resetTransitionState();
     if ("scrollRestoration" in history) history.scrollRestoration = "auto";
     if (isHome) {
+      syncReveals(false);
       setActiveTab(computeActiveSection(), false);
     } else {
       setActiveTab(body.dataset.activeNav || "top", false);
@@ -434,35 +622,18 @@
   });
 
   /* -------------------------------------------------------------
-     2. Smooth editorial scroll-reveal on Home sections
-        (Reveals as each segment enters; resets only when exiting
-         below the viewport so downward scrolling always feels
-         alive while upward scrolling stays steady and flicker-free.)
+     2. Smooth editorial scroll-reveal observer on Home sections
+        (Pairs with rAF scroll fallback so no block ever stays hidden)
      ------------------------------------------------------------- */
-  if (isHome) {
-    const revealEls = Array.from(document.querySelectorAll("[data-reveal]"));
+  if (isHome && revealEls.length) {
     if (reduceMotion || !("IntersectionObserver" in window)) {
-      revealEls.forEach((el) => el.classList.add("is-revealed"));
+      revealAllHomeSections();
     } else {
       const revealIO = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            const rect = entry.boundingClientRect;
-            if (entry.isIntersecting && (entry.intersectionRatio >= 0.08 || rect.top < window.innerHeight * 0.88)) {
-              entry.target.classList.add("is-revealed");
-            } else if (!entry.isIntersecting && rect.top > window.innerHeight * 1.04) {
-              entry.target.classList.remove("is-revealed", "is-section-arrive");
-            }
-          });
-        },
-        { threshold: [0, 0.08, 0.16], rootMargin: "0px 0px -6% 0px" }
+        () => scheduleRevealSync(true),
+        { threshold: 0, rootMargin: "0px 0px -4% 0px" }
       );
-      revealEls.forEach((el) => {
-        if (el.getBoundingClientRect().top < window.innerHeight * 0.92) {
-          el.classList.add("is-revealed");
-        }
-        revealIO.observe(el);
-      });
+      revealEls.forEach((el) => revealIO.observe(el));
     }
   }
 

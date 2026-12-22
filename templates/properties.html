@@ -55,9 +55,9 @@
           </div>
           <div class="field">
             <span class="group-label" id="statusLabel">Material Status</span>
-            <div class="seg-track seg-track--multi" id="bgStatusToggle" role="group" aria-labelledby="statusLabel">
-              <button type="button" class="seg-btn is-active" data-status="Known" aria-pressed="true">Known</button>
-              <button type="button" class="seg-btn is-active" data-status="Predicted" aria-pressed="true">Predicted</button>
+            <div class="seg-track seg-track--multi" id="bgStatusToggle" role="radiogroup" aria-labelledby="statusLabel">
+              <button type="button" class="seg-btn is-active" role="radio" data-status="Known" aria-checked="true" tabindex="0">Known</button>
+              <button type="button" class="seg-btn" role="radio" data-status="Predicted" aria-checked="false" tabindex="-1">Predicted</button>
             </div>
           </div>
         </div>

@@ -1,4 +1,4 @@
-/* AtomAI v74 — Single-Flow Scrollspy, Gliding Tab Indicator, Animated Expand Transitions & Lightbox */
+/* AtomAI v76 — Single-Flow Scrollspy, Gliding Tab Indicator, Animated Expand Transitions & Lightbox */
 (function () {
   "use strict";
 
@@ -7,7 +7,7 @@
   const isHome = body.classList.contains("is-home");
   const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const EXPAND_DURATION_MS = 1600;
+  const EXPAND_DURATION_MS = 960;
   const MIN_SEARCH_LOAD_MS = reduceMotion ? 0 : 480;
 
   function showSearchLoading(container, label, accent) {
@@ -29,7 +29,7 @@
     const rem = MIN_SEARCH_LOAD_MS - elapsed;
     return rem > 0 ? new Promise((r) => setTimeout(r, rem)) : Promise.resolve();
   }
-  const BACK_DURATION_MS = 280;
+  const BACK_DURATION_MS = 168;
   let isNavigating = false;
 
   const ptOverlay = document.getElementById("pageTransitionOverlay");
@@ -376,7 +376,7 @@
   }
 
   /* -------------------------------------------------------------
-     1. Page Transitions (Expand ~1.6s + Back/Nav Curtain) & Restore
+     1. Page Transitions (Expand ~0.96s + Back/Nav Curtain) & Restore
      ------------------------------------------------------------- */
   function resetTransitionState() {
     isNavigating = false;
@@ -452,7 +452,7 @@
           root.classList.remove("is-expand-entering");
           root.classList.add("is-expand-revealing");
           try { sessionStorage.removeItem("atomai-transition-mode"); } catch (e) {}
-          setTimeout(() => root.classList.remove("is-expand-revealing"), 520);
+          setTimeout(() => root.classList.remove("is-expand-revealing"), 312);
         });
       });
     } else if (root.classList.contains("is-back-entering")) {
@@ -532,13 +532,13 @@
         if (!ptSub || !isNavigating) return;
         ptSub.textContent = "Opening page…";
         ptSub.classList.remove("is-swapping");
-      }, 170);
-    }, 840);
+      }, 102);
+    }, 504);
 
     // Fade the centered card out slightly before swapping so the arrival curtain is seamless
     setTimeout(() => {
       if (ptOverlay && isNavigating) ptOverlay.classList.add("is-card-fading");
-    }, EXPAND_DURATION_MS - 260);
+    }, EXPAND_DURATION_MS - 156);
 
     setTimeout(() => {
       window.location.href = href;
@@ -588,7 +588,7 @@
     });
   });
 
-  // Intercept expandable links -> ~1.6s animated transition
+  // Intercept expandable links -> ~0.96s animated transition
   document.querySelectorAll("[data-expand-transition]").forEach((link) => {
     link.addEventListener("click", (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -1205,8 +1205,9 @@
     }
 
     function activeStatuses() {
-      if (!bgStatusToggle) return [];
-      return Array.from(bgStatusToggle.querySelectorAll(".seg-btn.is-active")).map((b) => b.dataset.status);
+      if (!bgStatusToggle) return ["Known"];
+      const active = bgStatusToggle.querySelector(".seg-btn.is-active");
+      return [active ? active.dataset.status : "Known"];
     }
 
     function renderServerTable() {
@@ -1361,11 +1362,30 @@
     });
 
     if (bgStatusToggle) {
-      bgStatusToggle.querySelectorAll(".seg-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const on = btn.classList.toggle("is-active");
-          btn.setAttribute("aria-pressed", on ? "true" : "false");
-          if (bgMin.value !== "" && bgMax.value !== "") runBandGapSearch(1);
+      const statusBtns = Array.from(bgStatusToggle.querySelectorAll(".seg-btn"));
+      function selectStatusBtn(targetBtn, moveFocus = false) {
+        const wasActive = targetBtn.classList.contains("is-active");
+        statusBtns.forEach((b) => {
+          const isSelected = b === targetBtn;
+          b.classList.toggle("is-active", isSelected);
+          b.setAttribute("aria-checked", isSelected ? "true" : "false");
+          b.setAttribute("tabindex", isSelected ? "0" : "-1");
+        });
+        if (moveFocus) targetBtn.focus();
+        if (!wasActive && bgMin.value !== "" && bgMax.value !== "") {
+          runBandGapSearch(1);
+        }
+      }
+      statusBtns.forEach((btn, idx) => {
+        btn.addEventListener("click", () => selectStatusBtn(btn));
+        btn.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+            e.preventDefault();
+            selectStatusBtn(statusBtns[(idx + 1) % statusBtns.length], true);
+          } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+            e.preventDefault();
+            selectStatusBtn(statusBtns[(idx - 1 + statusBtns.length) % statusBtns.length], true);
+          }
         });
       });
     }

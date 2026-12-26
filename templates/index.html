@@ -17,6 +17,7 @@
             <video id="heroVideo" class="video-module__video" playsinline preload="metadata" poster="{{ url_for('static', filename='AtomAI_thumbnail.jpg') }}?v={{ app_version }}" aria-label="AtomAI introduction video">
               <source src="{{ url_for('static', filename='AtomAI.mp4') }}?v={{ app_version }}" type="video/mp4">
             </video>
+            <img class="video-module__poster" src="{{ url_for('static', filename='AtomAI_thumbnail.jpg') }}?v={{ app_version }}" alt="" aria-hidden="true">
             <button type="button" class="video-module__overlay" id="heroVideoOverlay" aria-label="Play AtomAI video">
               <span class="video-module__overlay-btn" aria-hidden="true">
                 <svg class="vm-ico-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>

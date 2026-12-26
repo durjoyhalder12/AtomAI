@@ -9,7 +9,7 @@
 }
 
 /* ================================================================
-   AtomAI v81 — Editorial Design System (VocabPulse v67 Parity)
+   AtomAI v82 — Editorial Design System (VocabPulse v67 Parity)
    Typography: Newsreader (editorial headings/brand/formulas)
              + Plus Jakarta Sans (UI/tables/tabular KPIs)
    Layout:     1040px single-column card-on-canvas with 2.5px
@@ -7073,10 +7073,7 @@ html.is-page-leaving main.page {
   .kpi__num {
     font-size: 18px;
   }
-  .doc-card__actions {
-    flex-direction: column;
-    align-items: stretch;
-  }
+
 }
 
 
@@ -7315,12 +7312,9 @@ html.is-page-leaving main.page {
   z-index: 1;
   pointer-events: auto;
 }
-@media (pointer: coarse), (max-width: 640px) {
+@media (pointer: coarse), (max-width: 920px) {
   .doc-reader__drive-mask {
-    top: 0;
-    right: 0;
-    width: 64px;
-    height: 60px;
+    display: none;
   }
 }
 
@@ -7351,4 +7345,109 @@ html.is-page-leaving main.page {
 .video-module__hud.is-visible {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
+}
+
+
+/* ================================================================
+   AtomAI v82 Additions — Mobile Document Card & Button Polish,
+   & Video End-Screen Thumbnail Overlay
+   ================================================================ */
+
+/* 1. End-screen thumbnail overlay (reuses AtomAI_thumbnail.jpg without reloading) */
+.video-module__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.24s var(--ease), visibility 0.24s ease;
+}
+.video-module.is-ended .video-module__poster {
+  opacity: 1;
+  visibility: visible;
+}
+.video-module__overlay {
+  z-index: 2;
+}
+.video-module__fallback {
+  z-index: 5;
+}
+.video-module:fullscreen .video-module__poster,
+.video-module:-webkit-full-screen .video-module__poster {
+  border-radius: 11px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-module__poster {
+    transition: none;
+  }
+}
+
+/* 2. Mobile document card polish (<= 640px; desktop unchanged) */
+@media (max-width: 640px) {
+  .doc-card--live {
+    padding: 16px;
+    border-radius: 12px;
+  }
+  .doc-card__top {
+    margin-bottom: 12px;
+  }
+  .doc-card__ico {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+  }
+  .doc-card__ico svg {
+    width: 24px;
+    height: 24px;
+  }
+  .doc-card--home-live h3 {
+    font-size: 18.5px;
+    line-height: 1.24;
+    margin-bottom: 6px;
+  }
+  .doc-card__summary {
+    font-size: 13.5px;
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+  .doc-card__actions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    width: 100%;
+    gap: 10px;
+    padding-top: 2px;
+  }
+  .doc-card__actions .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 42px;
+    min-height: 42px;
+    padding: 0 12px;
+    font-size: 13.5px;
+    border-radius: 10px;
+    justify-content: center;
+  }
+  :root[data-theme="dark"] .doc-card__actions .btn--outline {
+    border-color: rgba(var(--sky-rgb), 0.34);
+  }
+}
+
+/* Safe stack fallback only for ultra-narrow screens (< 320px) */
+@media (max-width: 319px) {
+  .doc-card__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .doc-card__actions .btn {
+    flex: 0 0 auto;
+    width: 100%;
+  }
 }

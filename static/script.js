@@ -1,4 +1,4 @@
-/* AtomAI v81 — Single-Flow Scrollspy, Gliding Tab Indicator, Animated Expand Transitions & Lightbox */
+/* AtomAI v82 — Single-Flow Scrollspy, Gliding Tab Indicator, Animated Expand Transitions & Lightbox */
 (function () {
   "use strict";
 
@@ -1726,6 +1726,7 @@
         return;
       }
 
+      if (target < dur - 0.15) vmWrap.classList.remove("is-ended");
       pendingSeekRatio = null;
       lastCommittedRatio = ratio;
       lastSeekOrigin = vmVideo.currentTime || 0;
@@ -1830,6 +1831,7 @@
       if (vmFallback && !vmFallback.hidden) return;
       activateVideo();
       if (vmVideo.paused || vmVideo.ended) {
+        vmWrap.classList.remove("is-ended");
         if (vmVideo.ended) vmVideo.currentTime = 0;
         const p = vmVideo.play();
         if (p && typeof p.catch === "function") p.catch(() => {});
@@ -1858,6 +1860,7 @@
 
     function showFallback() {
       if (blobState === "loading") return;
+      vmWrap.classList.remove("is-ended");
       if (vmFallback) vmFallback.hidden = false;
       if (vmOverlay) vmOverlay.hidden = true;
       if (vmPlayBtn) vmPlayBtn.disabled = true;
@@ -1914,11 +1917,24 @@
       lastRequestedTarget = null;
       syncProgress();
     });
-    vmVideo.addEventListener("play", syncPlayState);
+    vmVideo.addEventListener("play", () => {
+      vmWrap.classList.remove("is-ended");
+      syncPlayState();
+    });
+    vmVideo.addEventListener("playing", () => {
+      vmWrap.classList.remove("is-ended");
+    });
+    vmVideo.addEventListener("seeking", () => {
+      const dur = getDuration();
+      if (dur <= 0 || (vmVideo.currentTime || 0) < dur - 0.15) {
+        vmWrap.classList.remove("is-ended");
+      }
+    });
     vmVideo.addEventListener("pause", syncPlayState);
     vmVideo.addEventListener("ended", () => {
       lockedSeekTime = null;
       lastRequestedTarget = null;
+      vmWrap.classList.add("is-ended");
       syncProgress();
       syncPlayState();
     });

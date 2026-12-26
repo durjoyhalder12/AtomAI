@@ -1,5 +1,5 @@
 """
-AtomAI — DPO Explorer (v80 — PythonAnywhere Editorial Edition)
+AtomAI — DPO Explorer (v81 — PythonAnywhere Editorial Edition)
 ==============================================================
 Flask web application for the AtomAI double-perovskite-oxide search engine,
 combining the v51/v52 Cloudflare server-side pagination/sorting API and
@@ -24,7 +24,7 @@ import pandas as pd
 from flask import Flask, Response, abort, jsonify, redirect, render_template, request, url_for
 from markupsafe import Markup, escape
 
-APP_VERSION = "v80"
+APP_VERSION = "v81"
 
 # Ensure 3D .glb models always get the proper glTF binary MIME type
 mimetypes.add_type("model/gltf-binary", ".glb")
@@ -704,9 +704,9 @@ def vision_page():
 
 
 
-@app.route("/static/AtomAI.mp4", methods=["GET"])
+@app.route("/static/AtomAI.mp4", methods=["GET", "HEAD"])
 def serve_hero_video():
-    """Serve AtomAI.mp4 with HTTP 206 Partial Content byte-range support for seeking."""
+    """Serve AtomAI.mp4 with RFC 9110 HTTP 206 byte-range support for instant seeking."""
     video_path = BASE_DIR / "static" / "AtomAI.mp4"
     if not video_path.is_file():
         abort(404)
@@ -715,7 +715,8 @@ def serve_hero_video():
     file_size = st.st_size
     etag = f'"{st.st_mtime_ns:x}-{file_size:x}"'
     range_header = request.headers.get("Range")
-    chunk_size = 262144  # 256 KB chunks to keep RAM footprint tiny
+    chunk_size = 262144        # 256 KB read chunks (low RAM)
+    max_open_range = 2097152   # 2 MiB cap for open-ended Range: bytes=start-
 
     def stream_slice(start_pos: int, total_bytes: int):
         with open(video_path, "rb") as fh:
@@ -730,7 +731,7 @@ def serve_hero_video():
 
     base_headers = {
         "Accept-Ranges": "bytes",
-        "Cache-Control": "public, max-age=86400",
+        "Cache-Control": "public, max-age=86400, no-transform",
         "ETag": etag,
     }
 
@@ -738,14 +739,15 @@ def serve_hero_video():
         m = re.match(r"bytes=(\d*)-(\d*)", range_header.strip())
         if not m or (m.group(1) == "" and m.group(2) == ""):
             return Response(
+                b"",
                 status=416,
                 headers={"Content-Range": f"bytes */{file_size}", "Accept-Ranges": "bytes"},
             )
         if m.group(1) == "":
-            # Suffix byte range: last N bytes
             suffix_len = int(m.group(2))
             if suffix_len <= 0:
                 return Response(
+                    b"",
                     status=416,
                     headers={"Content-Range": f"bytes */{file_size}", "Accept-Ranges": "bytes"},
                 )
@@ -753,9 +755,13 @@ def serve_hero_video():
             end = file_size - 1
         else:
             start = int(m.group(1))
-            end = int(m.group(2)) if m.group(2) != "" else file_size - 1
+            if m.group(2) != "":
+                end = int(m.group(2))
+            else:
+                end = min(start + max_open_range - 1, file_size - 1)
             if start >= file_size or end < start:
                 return Response(
+                    b"",
                     status=416,
                     headers={"Content-Range": f"bytes */{file_size}", "Accept-Ranges": "bytes"},
                 )
@@ -767,6 +773,8 @@ def serve_hero_video():
             "Content-Range": f"bytes {start}-{end}/{file_size}",
             "Content-Length": str(length),
         }
+        if request.method == "HEAD":
+            return Response(b"", status=206, mimetype="video/mp4", headers=headers)
         return Response(
             stream_slice(start, length),
             status=206,
@@ -776,6 +784,8 @@ def serve_hero_video():
         )
 
     headers = {**base_headers, "Content-Length": str(file_size)}
+    if request.method == "HEAD":
+        return Response(b"", status=200, mimetype="video/mp4", headers=headers)
     return Response(
         stream_slice(0, file_size),
         status=200,
@@ -885,4 +895,4 @@ def band_gap_search():
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
     debug_mode = os.environ.get("FLASK_DEBUG", "1") == "1"
-    app.run(host="0.0.0.0", port=port, debug=debug_mode)
+    app.run(host="0.0.0.0", port=port, debug=debug_mode, threaded=True)

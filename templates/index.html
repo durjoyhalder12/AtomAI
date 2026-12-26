@@ -12,7 +12,7 @@
           <h2 class="video-module__title"><span class="brand-case">AtomAI</span> in just a minute!</h2>
         </div>
 
-        <div class="video-module" id="heroVideoModule">
+        <div class="video-module" id="heroVideoModule" tabindex="-1">
           <div class="video-module__stage" id="heroVideoStage">
             <video id="heroVideo" class="video-module__video" playsinline preload="metadata" poster="{{ url_for('static', filename='AtomAI_thumbnail.jpg') }}?v={{ app_version }}" aria-label="AtomAI introduction video">
               <source src="{{ url_for('static', filename='AtomAI.mp4') }}?v={{ app_version }}" type="video/mp4">
@@ -23,6 +23,7 @@
                 <svg class="vm-ico-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2"/></svg>
               </span>
             </button>
+            <div class="video-module__hud" id="heroVideoHud" aria-live="polite" aria-atomic="true"></div>
             <div class="video-module__fallback" id="heroVideoFallback" hidden>
               <span class="video-module__fallback-ico" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 5.25A2.25 2.25 0 0 1 6.75 3h7.5a2.25 2.25 0 0 1 2.25 2.25v2.06l3.36-1.92A1.125 1.125 0 0 1 21.5 6.37v11.26a1.125 1.125 0 0 1-1.64.98l-3.36-1.92v2.06A2.25 2.25 0 0 1 14.25 21h-7.5a2.25 2.25 0 0 1-2.25-2.25V5.25Z"/></svg>
@@ -33,7 +34,7 @@
           </div>
 
           <div class="video-module__dock">
-            <button type="button" class="vm-btn vm-btn--play" id="heroVideoPlayBtn" aria-label="Play video" title="Play / Pause">
+            <button type="button" class="vm-btn vm-btn--play" id="heroVideoPlayBtn" aria-label="Play video" title="Play / Pause (Space / K)">
               <svg class="vm-ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>
               <svg class="vm-ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2"/></svg>
             </button>
@@ -42,7 +43,7 @@
               <input type="range" id="heroVideoSeek" class="video-module__range" min="0" max="1000" value="0" step="1" aria-label="Seek video">
             </div>
             <span class="video-module__time" id="heroVideoTime">00:00 / 00:00</span>
-            <button type="button" class="vm-btn vm-btn--icon" id="heroVideoMute" aria-label="Mute video" title="Mute / Unmute">
+            <button type="button" class="vm-btn vm-btn--icon" id="heroVideoMute" aria-label="Mute video" title="Mute / Unmute (M)">
               <svg class="vm-ico-vol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
               <svg class="vm-ico-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
             </button>
@@ -52,7 +53,7 @@
               <option value="1.25">1.25&times;</option>
               <option value="1.5">1.5&times;</option>
             </select>
-            <button type="button" class="vm-btn vm-btn--icon" id="heroVideoFs" aria-label="Fullscreen" title="Fullscreen">
+            <button type="button" class="vm-btn vm-btn--icon" id="heroVideoFs" aria-label="Fullscreen" title="Fullscreen (F)">
               <svg class="vm-ico-fs-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
               <svg class="vm-ico-fs-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg>
             </button>

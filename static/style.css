@@ -9,7 +9,7 @@
 }
 
 /* ================================================================
-   AtomAI v80 — Editorial Design System (VocabPulse v67 Parity)
+   AtomAI v81 — Editorial Design System (VocabPulse v67 Parity)
    Typography: Newsreader (editorial headings/brand/formulas)
              + Plus Jakarta Sans (UI/tables/tabular KPIs)
    Layout:     1040px single-column card-on-canvas with 2.5px
@@ -6625,27 +6625,7 @@ html.is-page-leaving main.page {
   pointer-events: none;
 }
 
-.doc-reader__foot {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  padding: 9px 16px;
-  font-size: 12.5px;
-  color: var(--ink-muted);
-  background: var(--surface-inset);
-  border-top: 1px solid var(--border);
-  flex-shrink: 0;
-}
-.doc-reader__foot a {
-  color: var(--sky);
-  font-weight: 700;
-  text-decoration: none;
-}
-.doc-reader__foot a:hover {
-  text-decoration: underline;
-}
+
 
 .page-top-bar--split {
   display: flex;
@@ -7057,11 +7037,7 @@ html.is-page-leaving main.page {
     width: 34px;
     height: 34px;
   }
-  .doc-reader__foot {
-    font-size: 11.5px;
-    padding: 8px 12px;
-    text-align: center;
-  }
+
 
   /* Footer centered cleanly on mobile */
   .footer {
@@ -7112,10 +7088,7 @@ html.is-page-leaving main.page {
   margin-bottom: 0;
 }
 
-.doc-reader__foot-sep {
-  opacity: 0.45;
-  user-select: none;
-}
+
 
 /* Match compact Vision roadmap card headings to .flow-tile h3 */
 .milestone--compact {
@@ -7317,4 +7290,65 @@ html.is-page-leaving main.page {
   .model-viewer--compact {
     height: 250px;
   }
+}
+
+
+/* ================================================================
+   AtomAI v81 Additions — Clean PDF Viewer (Mask Duplicate Drive
+   Pop-Out Icon & Match Canvas) + Video Keyboard HUD Feedback
+   ================================================================ */
+.doc-reader__stage,
+.doc-reader__frame {
+  background: #1d1e1f;
+}
+
+/* Cover Google Drive's built-in top-right pop-out icon (40x40 at top:12 right:16)
+   since "View directly on Drive" is already in the header bar; leave 0..13px free
+   for the right-edge scrollbar. */
+.doc-reader__drive-mask {
+  position: absolute;
+  top: 6px;
+  right: 13px;
+  width: 48px;
+  height: 52px;
+  background: #1d1e1f;
+  z-index: 1;
+  pointer-events: auto;
+}
+@media (pointer: coarse), (max-width: 640px) {
+  .doc-reader__drive-mask {
+    top: 0;
+    right: 0;
+    width: 64px;
+    height: 60px;
+  }
+}
+
+.video-module:focus {
+  outline: none;
+}
+
+.video-module__hud {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-4px);
+  z-index: 4;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.84);
+  color: #f8fafc;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.16s var(--ease), transform 0.16s var(--ease);
+}
+.video-module__hud.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }

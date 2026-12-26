@@ -1,4 +1,4 @@
-/* AtomAI v80 — Single-Flow Scrollspy, Gliding Tab Indicator, Animated Expand Transitions & Lightbox */
+/* AtomAI v81 — Single-Flow Scrollspy, Gliding Tab Indicator, Animated Expand Transitions & Lightbox */
 (function () {
   "use strict";
 
@@ -744,10 +744,7 @@
   const pdfLoadingTitleEl = document.getElementById("pdfViewerLoadingTitle");
   const pdfLoadingSubEl = document.getElementById("pdfViewerLoadingSub");
   const pdfDownloadEl = document.getElementById("pdfViewerDownload");
-  const pdfFootDownloadEl = document.getElementById("pdfViewerFootDownload");
   const pdfDriveEl = document.getElementById("pdfViewerDrive");
-  const pdfFootDriveEl = document.getElementById("pdfViewerFootDrive");
-  const pdfHintEl = document.getElementById("pdfViewerHint");
   let pdfLoadTimer = null;
 
   function markPdfLoaded(stageEl) {
@@ -776,10 +773,7 @@
     if (pdfLoadingTitleEl) pdfLoadingTitleEl.textContent = `Loading ${title}\u2026`;
     if (pdfLoadingSubEl) pdfLoadingSubEl.textContent = "Preparing embedded PDF preview";
     if (pdfDownloadEl) pdfDownloadEl.href = downloadUrl;
-    if (pdfFootDownloadEl) pdfFootDownloadEl.href = downloadUrl;
     if (pdfDriveEl) pdfDriveEl.href = driveUrl;
-    if (pdfFootDriveEl) pdfFootDriveEl.href = driveUrl;
-    if (pdfHintEl) pdfHintEl.textContent = "Preview didn\u2019t load?";
 
     if (pdfStage) pdfStage.classList.remove("is-loaded");
     if (pdfLoadTimer) clearTimeout(pdfLoadTimer);
@@ -1504,6 +1498,7 @@
   if (vmWrap && vmVideo) {
     const vmOverlay = document.getElementById("heroVideoOverlay");
     const vmFallback = document.getElementById("heroVideoFallback");
+    const vmHud = document.getElementById("heroVideoHud");
     const vmTime = document.getElementById("heroVideoTime");
     const vmScrub = document.getElementById("heroVideoScrub");
     const vmTooltip = document.getElementById("heroVideoTooltip");
@@ -1512,12 +1507,24 @@
     const vmMute = document.getElementById("heroVideoMute");
     const vmSpeed = document.getElementById("heroVideoSpeed");
     const vmFs = document.getElementById("heroVideoFs");
+    const vmSource = vmVideo.querySelector("source");
+    const originalSrc = (vmSource && vmSource.getAttribute("src")) || vmVideo.getAttribute("src") || "";
 
     let isDragging = false;
+    let videoActive = false;
     let pendingSeekRatio = null;
     let lockedSeekTime = null;
     let seekLockTimer = null;
+    let seekVerifyTimer = null;
     let lastDragCommitTs = 0;
+    let lastCommittedRatio = null;
+    let lastRequestedTarget = null;
+    let lastSeekOrigin = 0;
+
+    let blobState = "idle"; // "idle" | "loading" | "ready" | "failed"
+    let blobUrl = null;
+    let blobPendingTarget = null;
+    let hudTimer = null;
 
     function fmtTime(sec) {
       if (!isFinite(sec) || sec < 0) return "00:00";
@@ -1530,6 +1537,46 @@
     function getDuration() {
       const d = vmVideo.duration;
       return isFinite(d) && d > 0 ? d : 0;
+    }
+
+    function showHud(label, durationMs = 700) {
+      if (!vmHud) return;
+      vmHud.textContent = label;
+      vmHud.classList.add("is-visible");
+      if (hudTimer) clearTimeout(hudTimer);
+      hudTimer = setTimeout(() => {
+        vmHud.classList.remove("is-visible");
+        hudTimer = null;
+      }, durationMs);
+    }
+
+    function isFullscreen() {
+      const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+      return fsEl === vmWrap || fsEl === vmVideo;
+    }
+
+    function isVideoInView() {
+      const rect = vmWrap.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      return rect.width > 0 && rect.height > 0 && rect.bottom > 60 && rect.top < vh - 40;
+    }
+
+    function isModalOrLightboxOpen() {
+      if (activeModal) return true;
+      if (lightboxOverlay && lightboxOverlay.classList.contains("is-open")) return true;
+      if (pdfOverlay && pdfOverlay.classList.contains("is-open")) return true;
+      return false;
+    }
+
+    function isSeekableTarget(t) {
+      try {
+        const sr = vmVideo.seekable;
+        if (!sr || !sr.length) return false;
+        for (let i = 0; i < sr.length; i++) {
+          if (t >= sr.start(i) - 0.5 && t <= sr.end(i) + 0.5) return true;
+        }
+      } catch (e) {}
+      return false;
     }
 
     function setVisualProgress(ratio, displayTime) {
@@ -1559,7 +1606,7 @@
         }
         if (bufEnd === 0) bufEnd = vmVideo.buffered.end(vmVideo.buffered.length - 1);
       }
-      const bufPct = dur > 0 ? Math.min(100, Math.max(0, (bufEnd / dur) * 100)) : 0;
+      const bufPct = blobState === "ready" ? 100 : (dur > 0 ? Math.min(100, Math.max(0, (bufEnd / dur) * 100)) : 0);
       vmSeek.style.setProperty("--vm-buf", bufPct.toFixed(2) + "%");
     }
 
@@ -1567,8 +1614,12 @@
       syncBuffered();
       if (isDragging) return;
       const dur = getDuration();
+      if (blobState === "loading" && blobPendingTarget !== null) {
+        setVisualProgress(dur > 0 ? blobPendingTarget / dur : 0, blobPendingTarget);
+        return;
+      }
       if (lockedSeekTime !== null) {
-        if (!vmVideo.seeking && Math.abs((vmVideo.currentTime || 0) - lockedSeekTime) < 0.75) {
+        if (!vmVideo.seeking && Math.abs((vmVideo.currentTime || 0) - lockedSeekTime) < 1.0) {
           lockedSeekTime = null;
           if (seekLockTimer) { clearTimeout(seekLockTimer); seekLockTimer = null; }
         } else {
@@ -1580,32 +1631,172 @@
       setVisualProgress(dur > 0 ? cur / dur : 0, cur);
     }
 
-    function commitSeekRatio(ratio) {
+    // Fallback when a server/proxy ignores HTTP 206 Range or the MP4 lacks faststart:
+    // fetches the video once into an in-memory Blob URL so every timestamp is seekable.
+    async function enableBlobFallback(targetTime) {
+      blobPendingTarget = targetTime;
+      if (blobState !== "idle" || !originalSrc || typeof fetch !== "function" || typeof URL === "undefined" || !URL.createObjectURL) {
+        return;
+      }
+      blobState = "loading";
+      showHud("Loading video for seeking\u2026", 15000);
+      try {
+        const res = await fetch(originalSrc, { credentials: "same-origin" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const blob = await res.blob();
+        blobUrl = URL.createObjectURL(blob);
+
+        const wasPlaying = !vmVideo.paused && !vmVideo.ended;
+        const savedMuted = vmVideo.muted;
+        const savedVol = vmVideo.volume;
+        const savedRate = vmVideo.playbackRate;
+
+        if (vmSource) vmSource.remove();
+        vmVideo.src = blobUrl;
+        vmVideo.muted = savedMuted;
+        vmVideo.volume = savedVol;
+        vmVideo.playbackRate = savedRate;
+
+        await new Promise((resolve) => {
+          const done = () => {
+            vmVideo.removeEventListener("loadedmetadata", done);
+            vmVideo.removeEventListener("error", done);
+            resolve();
+          };
+          vmVideo.addEventListener("loadedmetadata", done, { once: true });
+          vmVideo.addEventListener("error", done, { once: true });
+          vmVideo.load();
+        });
+
+        blobState = "ready";
+        const dur = getDuration();
+        const jumpTo = blobPendingTarget !== null ? Math.min(dur || blobPendingTarget, Math.max(0, blobPendingTarget)) : 0;
+        blobPendingTarget = null;
+        if (dur > 0) {
+          lockedSeekTime = jumpTo;
+          vmVideo.currentTime = jumpTo;
+          setVisualProgress(jumpTo / dur, jumpTo);
+        }
+        if (vmHud) {
+          vmHud.classList.remove("is-visible");
+          if (hudTimer) { clearTimeout(hudTimer); hudTimer = null; }
+        }
+        syncBuffered();
+        if (wasPlaying) {
+          const p = vmVideo.play();
+          if (p && typeof p.catch === "function") p.catch(() => {});
+        }
+      } catch (e) {
+        blobState = "failed";
+        blobPendingTarget = null;
+        if (vmHud) vmHud.classList.remove("is-visible");
+        lockedSeekTime = null;
+        syncProgress();
+      }
+    }
+
+    window.addEventListener("pagehide", () => {
+      if (blobUrl) {
+        try { URL.revokeObjectURL(blobUrl); } catch (e) {}
+        blobUrl = null;
+      }
+    });
+
+    function maybeTriggerBlobFallback(target, origin) {
+      if (blobState !== "idle") return;
+      if (Math.abs(target - origin) < 1.5) return;
+      if (Math.abs((vmVideo.currentTime || 0) - target) <= 1.5) return;
+      enableBlobFallback(target);
+    }
+
+    function commitSeekTime(targetSec, force = false) {
+      const dur = getDuration();
+      if (dur <= 0) return;
+      const target = Math.min(dur, Math.max(0, targetSec));
+      const ratio = target / dur;
+
+      if (blobState === "loading") {
+        blobPendingTarget = target;
+        lockedSeekTime = target;
+        setVisualProgress(ratio, target);
+        return;
+      }
+
+      if (!force && lastCommittedRatio !== null && Math.abs(ratio - lastCommittedRatio) < 0.0015 && lockedSeekTime !== null) {
+        return;
+      }
+
+      pendingSeekRatio = null;
+      lastCommittedRatio = ratio;
+      lastSeekOrigin = vmVideo.currentTime || 0;
+      lastRequestedTarget = target;
+      lockedSeekTime = target;
+
+      if (seekLockTimer) clearTimeout(seekLockTimer);
+      if (seekVerifyTimer) clearTimeout(seekVerifyTimer);
+
+      setVisualProgress(ratio, target);
+
+      // If the browser explicitly reports this position is outside seekable ranges,
+      // wait briefly after assigning currentTime in case it fires a 206 fetch, then fall back.
+      const seekableNow = isSeekableTarget(target);
+
+      try {
+        vmVideo.currentTime = target;
+      } catch (e) {
+        pendingSeekRatio = ratio;
+        return;
+      }
+
+      // Chrome silently ignores currentTime when a server doesn't support Range requests
+      // (vmVideo.seeking stays false and no "seeked" event fires). Catch that quickly.
+      seekVerifyTimer = setTimeout(() => {
+        seekVerifyTimer = null;
+        if (isDragging || blobState !== "idle") return;
+        if (!vmVideo.seeking && Math.abs((vmVideo.currentTime || 0) - target) > 1.5) {
+          maybeTriggerBlobFallback(target, lastSeekOrigin);
+        }
+      }, seekableNow ? 450 : 220);
+
+      seekLockTimer = setTimeout(() => {
+        seekLockTimer = null;
+        if (blobState === "loading") return;
+        if (!vmVideo.seeking && !isSeekableTarget(target)) {
+          maybeTriggerBlobFallback(target, lastSeekOrigin);
+        }
+        lockedSeekTime = null;
+        syncProgress();
+      }, 2200);
+    }
+
+    function commitSeekRatio(ratio, force = false) {
       const clamped = Math.min(1, Math.max(0, ratio));
       const dur = getDuration();
       if (dur <= 0) {
         pendingSeekRatio = clamped;
+        lastCommittedRatio = clamped;
         setVisualProgress(clamped, 0);
         if (vmVideo.readyState === 0) {
           try { vmVideo.load(); } catch (e) {}
         }
         return;
       }
-      pendingSeekRatio = null;
-      const target = Math.min(dur, Math.max(0, clamped * dur));
-      lockedSeekTime = target;
-      if (seekLockTimer) clearTimeout(seekLockTimer);
-      seekLockTimer = setTimeout(() => {
-        lockedSeekTime = null;
-        seekLockTimer = null;
-        syncProgress();
-      }, 900);
-      setVisualProgress(clamped, target);
-      try {
-        vmVideo.currentTime = target;
-      } catch (e) {
-        pendingSeekRatio = clamped;
+      commitSeekTime(clamped * dur, force);
+    }
+
+    function seekByDelta(deltaSec) {
+      const dur = getDuration();
+      if (dur <= 0) {
+        if (vmVideo.readyState === 0) {
+          try { vmVideo.load(); } catch (e) {}
+        }
+        return;
       }
+      const base = lockedSeekTime !== null ? lockedSeekTime : (vmVideo.currentTime || 0);
+      const next = Math.min(dur, Math.max(0, base + deltaSec));
+      commitSeekTime(next, true);
+      const sign = deltaSec > 0 ? "+" : "\u2212";
+      showHud(`${sign}${Math.abs(deltaSec)}s  (${fmtTime(next)})`);
     }
 
     function ratioFromPointer(e) {
@@ -1630,8 +1821,14 @@
       if (vmOverlay) vmOverlay.setAttribute("aria-label", playing ? "Pause AtomAI video" : "Play AtomAI video");
     }
 
+    function activateVideo() {
+      videoActive = true;
+      try { vmWrap.focus({ preventScroll: true }); } catch (e) {}
+    }
+
     function togglePlay() {
       if (vmFallback && !vmFallback.hidden) return;
+      activateVideo();
       if (vmVideo.paused || vmVideo.ended) {
         if (vmVideo.ended) vmVideo.currentTime = 0;
         const p = vmVideo.play();
@@ -1641,7 +1838,26 @@
       }
     }
 
+    function toggleMute() {
+      activateVideo();
+      vmVideo.muted = !vmVideo.muted;
+      showHud(vmVideo.muted ? "Muted" : "Unmuted");
+    }
+
+    function toggleFullscreen() {
+      activateVideo();
+      const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+      if (fsEl) {
+        (document.exitFullscreen || document.webkitExitFullscreen || function () {}).call(document);
+      } else {
+        const target = vmWrap.requestFullscreen ? vmWrap : vmVideo;
+        if (target.requestFullscreen) target.requestFullscreen().catch(() => {});
+        else if (target.webkitRequestFullscreen) target.webkitRequestFullscreen();
+      }
+    }
+
     function showFallback() {
+      if (blobState === "loading") return;
       if (vmFallback) vmFallback.hidden = false;
       if (vmOverlay) vmOverlay.hidden = true;
       if (vmPlayBtn) vmPlayBtn.disabled = true;
@@ -1661,7 +1877,7 @@
       if (pendingSeekRatio !== null && getDuration() > 0) {
         const r = pendingSeekRatio;
         pendingSeekRatio = null;
-        commitSeekRatio(r);
+        commitSeekRatio(r, true);
       } else {
         syncProgress();
       }
@@ -1681,20 +1897,28 @@
     vmVideo.addEventListener("canplay", syncProgress);
     vmVideo.addEventListener("progress", syncBuffered);
 
-    const vmSource = vmVideo.querySelector("source");
     vmVideo.addEventListener("error", showFallback);
     if (vmSource) vmSource.addEventListener("error", showFallback);
 
     vmVideo.addEventListener("timeupdate", syncProgress);
     vmVideo.addEventListener("seeked", () => {
+      if (seekVerifyTimer) { clearTimeout(seekVerifyTimer); seekVerifyTimer = null; }
       if (seekLockTimer) { clearTimeout(seekLockTimer); seekLockTimer = null; }
+      const target = lastRequestedTarget;
+      const origin = lastSeekOrigin;
+      if (!isDragging && target !== null && blobState === "idle" && Math.abs((vmVideo.currentTime || 0) - target) > 1.5 && Math.abs(target - origin) >= 1.5) {
+        maybeTriggerBlobFallback(target, origin);
+        return;
+      }
       lockedSeekTime = null;
+      lastRequestedTarget = null;
       syncProgress();
     });
     vmVideo.addEventListener("play", syncPlayState);
     vmVideo.addEventListener("pause", syncPlayState);
     vmVideo.addEventListener("ended", () => {
       lockedSeekTime = null;
+      lastRequestedTarget = null;
       syncProgress();
       syncPlayState();
     });
@@ -1705,51 +1929,43 @@
     });
 
     function syncFullscreenState() {
-      const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
-      const active = fsEl === vmWrap || fsEl === vmVideo;
+      const active = isFullscreen();
       vmWrap.classList.toggle("is-fullscreen", active);
       if (vmFs) vmFs.setAttribute("aria-label", active ? "Exit fullscreen" : "Fullscreen");
     }
     document.addEventListener("fullscreenchange", syncFullscreenState);
     document.addEventListener("webkitfullscreenchange", syncFullscreenState);
 
-    if (vmPlayBtn) vmPlayBtn.addEventListener("click", () => { togglePlay(); vmPlayBtn.blur(); });
-    if (vmOverlay) vmOverlay.addEventListener("click", () => { togglePlay(); vmOverlay.blur(); });
-    if (vmMute) {
-      vmMute.addEventListener("click", () => {
-        vmVideo.muted = !vmVideo.muted;
-        vmMute.blur();
-      });
-    }
+    if (vmPlayBtn) vmPlayBtn.addEventListener("click", togglePlay);
+    if (vmOverlay) vmOverlay.addEventListener("click", togglePlay);
+    if (vmMute) vmMute.addEventListener("click", toggleMute);
     if (vmSpeed) {
       vmSpeed.addEventListener("change", () => {
         const rate = parseFloat(vmSpeed.value);
         if (isFinite(rate) && rate > 0) vmVideo.playbackRate = rate;
-        vmSpeed.blur();
+        activateVideo();
       });
     }
-    if (vmFs) {
-      vmFs.addEventListener("click", () => {
-        const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
-        if (fsEl) {
-          (document.exitFullscreen || document.webkitExitFullscreen || function () {}).call(document);
-        } else {
-          const target = vmWrap.requestFullscreen ? vmWrap : vmVideo;
-          if (target.requestFullscreen) target.requestFullscreen().catch(() => {});
-          else if (target.webkitRequestFullscreen) target.webkitRequestFullscreen();
-        }
-        vmFs.blur();
-      });
-    }
+    if (vmFs) vmFs.addEventListener("click", toggleFullscreen);
+
+    // Track whether the user is interacting with the video vs elsewhere on the page
+    vmWrap.addEventListener("pointerdown", () => { videoActive = true; });
+    document.addEventListener("pointerdown", (e) => {
+      if (!vmWrap.contains(e.target)) videoActive = false;
+    });
 
     // Unified click/drag scrubbing on the entire .video-module__scrub hit area
     if (vmScrub && vmSeek) {
+      let didMoveDuringDrag = false;
+
       const finishDrag = (e) => {
         if (!isDragging) return;
         isDragging = false;
         vmScrub.classList.remove("is-dragging");
-        const ratio = e && typeof e.clientX === "number" ? ratioFromPointer(e) : parseFloat(vmSeek.value) / 1000;
-        commitSeekRatio(ratio);
+        if (didMoveDuringDrag) {
+          const ratio = e && typeof e.clientX === "number" ? ratioFromPointer(e) : parseFloat(vmSeek.value) / 1000;
+          commitSeekRatio(ratio, true);
+        }
         window.removeEventListener("pointermove", onDragMove);
         window.removeEventListener("pointerup", finishDrag);
         window.removeEventListener("pointercancel", finishDrag);
@@ -1757,13 +1973,14 @@
 
       const onDragMove = (e) => {
         if (!isDragging) return;
+        didMoveDuringDrag = true;
         const ratio = ratioFromPointer(e);
         setVisualProgress(ratio);
         updateTooltip(ratio);
         const now = performance.now();
-        if (now - lastDragCommitTs >= 120) {
+        if (now - lastDragCommitTs >= 140) {
           lastDragCommitTs = now;
-          commitSeekRatio(ratio);
+          commitSeekRatio(ratio, true);
         }
       };
 
@@ -1771,13 +1988,15 @@
         if (e.button !== undefined && e.button !== 0) return;
         if (vmFallback && !vmFallback.hidden) return;
         e.preventDefault();
+        activateVideo();
         isDragging = true;
+        didMoveDuringDrag = false;
         vmScrub.classList.add("is-dragging", "is-hovering");
         const ratio = ratioFromPointer(e);
         setVisualProgress(ratio);
         updateTooltip(ratio);
         lastDragCommitTs = performance.now();
-        commitSeekRatio(ratio);
+        commitSeekRatio(ratio, true);
         if (vmScrub.setPointerCapture && e.pointerId !== undefined) {
           try { vmScrub.setPointerCapture(e.pointerId); } catch (err) {}
         }
@@ -1796,18 +2015,73 @@
         if (!isDragging) vmScrub.classList.remove("is-hovering");
       });
 
-      // Keyboard seeking support on the native range input
+      // Sync if vmSeek is changed programmatically or via assistive tech
       vmSeek.addEventListener("input", () => {
         if (isDragging) return;
         const ratio = parseFloat(vmSeek.value) / 1000;
         setVisualProgress(ratio);
-        commitSeekRatio(ratio);
-      });
-      vmSeek.addEventListener("change", () => {
-        if (isDragging) return;
-        const ratio = parseFloat(vmSeek.value) / 1000;
-        commitSeekRatio(ratio);
+        commitSeekRatio(ratio, true);
       });
     }
+
+    // Keyboard controls for the hero video
+    document.addEventListener("keydown", (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (vmFallback && !vmFallback.hidden) return;
+      if (isModalOrLightboxOpen()) return;
+
+      const target = e.target;
+      const tag = target && target.tagName ? target.tagName.toUpperCase() : "";
+      if ((tag === "INPUT" && target !== vmSeek) || tag === "TEXTAREA" || tag === "SELECT" || (target && target.isContentEditable)) {
+        return;
+      }
+
+      const playing = !vmVideo.paused && !vmVideo.ended;
+      const fs = isFullscreen();
+      const focused = target && vmWrap.contains(target);
+      const engaged = playing || fs || focused || (videoActive && isVideoInView());
+      const inView = isVideoInView();
+
+      const key = e.key;
+      const lower = key.length === 1 ? key.toLowerCase() : key;
+
+      if (key === "ArrowRight" || key === "ArrowLeft") {
+        if (target && target.closest && target.closest('[role="radiogroup"], [role="tablist"], [role="menu"]')) return;
+        if (!engaged && !inView) return;
+        e.preventDefault();
+        const step = e.shiftKey ? 10 : 5;
+        seekByDelta(key === "ArrowRight" ? step : -step);
+        return;
+      }
+
+      if (!engaged) return;
+
+      if (lower === "l" || lower === "j") {
+        e.preventDefault();
+        seekByDelta(lower === "l" ? 10 : -10);
+      } else if (lower === "k") {
+        e.preventDefault();
+        togglePlay();
+      } else if (key === " ") {
+        if (tag === "BUTTON") return;
+        e.preventDefault();
+        togglePlay();
+      } else if (lower === "m") {
+        e.preventDefault();
+        toggleMute();
+      } else if (lower === "f") {
+        e.preventDefault();
+        toggleFullscreen();
+      } else if ((key === "Home" || key === "End") && (focused || fs)) {
+        e.preventDefault();
+        commitSeekRatio(key === "Home" ? 0 : 1, true);
+        showHud(key === "Home" ? "00:00" : fmtTime(getDuration()));
+      } else if (key >= "0" && key <= "9") {
+        e.preventDefault();
+        const pct = parseInt(key, 10) * 10;
+        commitSeekRatio(pct / 100, true);
+        showHud(`${pct}%`);
+      }
+    });
   }
 })();

@@ -9,7 +9,7 @@
 }
 
 /* ================================================================
-   AtomAI v82 — Editorial Design System (VocabPulse v67 Parity)
+   AtomAI v83 — Editorial Design System (VocabPulse v67 Parity)
    Typography: Newsreader (editorial headings/brand/formulas)
              + Plus Jakarta Sans (UI/tables/tabular KPIs)
    Layout:     1040px single-column card-on-canvas with 2.5px
@@ -4292,8 +4292,10 @@ body.is-home .card--team-strip {
   cursor: pointer;
   transition: opacity 0.22s var(--ease), background-color 0.22s var(--ease);
 }
-.video-module__stage:hover .video-module__overlay {
-  background: rgba(11, 17, 32, 0.30);
+@media (hover: hover) and (pointer: fine) {
+  .video-module:not(.is-touch-input) .video-module__stage:hover .video-module__overlay {
+    background: rgba(11, 17, 32, 0.30);
+  }
 }
 .video-module__overlay-btn {
   width: 56px;
@@ -4314,16 +4316,20 @@ body.is-home .card--team-strip {
 .video-module__overlay-btn .vm-ico-play {
   margin-left: 2px;
 }
-.video-module__stage:hover .video-module__overlay-btn {
-  transform: scale(1.08);
-  background: var(--cobalt-hover);
+@media (hover: hover) and (pointer: fine) {
+  .video-module:not(.is-touch-input) .video-module__stage:hover .video-module__overlay-btn {
+    transform: scale(1.08);
+    background: var(--cobalt-hover);
+  }
 }
 .video-module.is-playing .video-module__overlay {
   opacity: 0;
   background: rgba(11, 17, 32, 0.08);
 }
-.video-module.is-playing .video-module__stage:hover .video-module__overlay {
-  opacity: 1;
+@media (hover: hover) and (pointer: fine) {
+  .video-module.is-playing:not(.is-touch-input) .video-module__stage:hover .video-module__overlay {
+    opacity: 1;
+  }
 }
 .video-module .vm-ico-pause { display: none; }
 .video-module.is-playing .vm-ico-play { display: none; }
@@ -5704,8 +5710,10 @@ body.is-home .card--team-strip {
 .video-module__overlay {
   background: rgba(11, 17, 32, 0.05);
 }
-.video-module__stage:hover .video-module__overlay {
-  background: rgba(11, 17, 32, 0.13);
+@media (hover: hover) and (pointer: fine) {
+  .video-module:not(.is-touch-input) .video-module__stage:hover .video-module__overlay {
+    background: rgba(11, 17, 32, 0.13);
+  }
 }
 .video-module__video[poster] {
   object-fit: cover;
@@ -7450,4 +7458,23 @@ html.is-page-leaving main.page {
     flex: 0 0 auto;
     width: 100%;
   }
+}
+
+
+/* ================================================================
+   AtomAI v83 Additions — Touch-Safe Video Play/Pause Overlay
+   ================================================================ */
+.video-module__overlay {
+  -webkit-tap-highlight-color: transparent;
+}
+.video-module.is-playing .video-module__overlay {
+  opacity: 0;
+  background: transparent;
+}
+.video-module.is-playing .video-module__overlay.is-pressing {
+  opacity: 1;
+  background: rgba(11, 17, 32, 0.14);
+}
+.video-module__overlay.is-pressing .video-module__overlay-btn {
+  transform: scale(0.96);
 }

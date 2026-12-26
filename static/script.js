@@ -1,4 +1,4 @@
-/* AtomAI v82 — Single-Flow Scrollspy, Gliding Tab Indicator, Animated Expand Transitions & Lightbox */
+/* AtomAI v83 — Single-Flow Scrollspy, Gliding Tab Indicator, Animated Expand Transitions & Lightbox */
 (function () {
   "use strict";
 
@@ -1919,6 +1919,7 @@
     });
     vmVideo.addEventListener("play", () => {
       vmWrap.classList.remove("is-ended");
+      if (vmOverlay) vmOverlay.classList.remove("is-pressing");
       syncPlayState();
     });
     vmVideo.addEventListener("playing", () => {
@@ -1947,13 +1948,46 @@
     function syncFullscreenState() {
       const active = isFullscreen();
       vmWrap.classList.toggle("is-fullscreen", active);
+      if (vmOverlay) vmOverlay.classList.remove("is-pressing");
       if (vmFs) vmFs.setAttribute("aria-label", active ? "Exit fullscreen" : "Fullscreen");
     }
     document.addEventListener("fullscreenchange", syncFullscreenState);
     document.addEventListener("webkitfullscreenchange", syncFullscreenState);
 
     if (vmPlayBtn) vmPlayBtn.addEventListener("click", togglePlay);
-    if (vmOverlay) vmOverlay.addEventListener("click", togglePlay);
+    if (vmOverlay) {
+      let pressStartX = 0;
+      let pressStartY = 0;
+      const clearOverlayPress = () => vmOverlay.classList.remove("is-pressing");
+
+      vmOverlay.addEventListener("pointerdown", (e) => {
+        if (vmFallback && !vmFallback.hidden) return;
+        if (e.pointerType === "touch" || e.pointerType === "pen") {
+          vmWrap.classList.add("is-touch-input");
+        } else if (e.pointerType === "mouse") {
+          vmWrap.classList.remove("is-touch-input");
+        }
+        if (e.button === undefined || e.button === 0) {
+          pressStartX = e.clientX || 0;
+          pressStartY = e.clientY || 0;
+          vmOverlay.classList.add("is-pressing");
+        }
+      });
+      vmOverlay.addEventListener("pointermove", (e) => {
+        if (!vmOverlay.classList.contains("is-pressing")) return;
+        if (Math.hypot((e.clientX || 0) - pressStartX, (e.clientY || 0) - pressStartY) > 8) {
+          clearOverlayPress();
+        }
+      });
+      vmOverlay.addEventListener("pointerup", clearOverlayPress);
+      vmOverlay.addEventListener("pointercancel", clearOverlayPress);
+      vmOverlay.addEventListener("pointerleave", clearOverlayPress);
+      vmOverlay.addEventListener("click", () => {
+        clearOverlayPress();
+        togglePlay();
+        vmOverlay.blur();
+      });
+    }
     if (vmMute) vmMute.addEventListener("click", toggleMute);
     if (vmSpeed) {
       vmSpeed.addEventListener("change", () => {
@@ -1965,9 +1999,17 @@
     if (vmFs) vmFs.addEventListener("click", toggleFullscreen);
 
     // Track whether the user is interacting with the video vs elsewhere on the page
-    vmWrap.addEventListener("pointerdown", () => { videoActive = true; });
+    vmWrap.addEventListener("pointerdown", (e) => {
+      videoActive = true;
+      if (e.pointerType === "touch" || e.pointerType === "pen") {
+        vmWrap.classList.add("is-touch-input");
+      } else if (e.pointerType === "mouse") {
+        vmWrap.classList.remove("is-touch-input");
+      }
+    });
     document.addEventListener("pointerdown", (e) => {
       if (!vmWrap.contains(e.target)) videoActive = false;
+      if (vmOverlay && !vmOverlay.contains(e.target)) vmOverlay.classList.remove("is-pressing");
     });
 
     // Unified click/drag scrubbing on the entire .video-module__scrub hit area

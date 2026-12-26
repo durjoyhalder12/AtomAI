@@ -1,4 +1,4 @@
-/* AtomAI v79 — Single-Flow Scrollspy, Gliding Tab Indicator, Animated Expand Transitions & Lightbox */
+/* AtomAI v80 — Single-Flow Scrollspy, Gliding Tab Indicator, Animated Expand Transitions & Lightbox */
 (function () {
   "use strict";
 
@@ -1513,7 +1513,11 @@
     const vmSpeed = document.getElementById("heroVideoSpeed");
     const vmFs = document.getElementById("heroVideoFs");
 
-    let isSeeking = false;
+    let isDragging = false;
+    let pendingSeekRatio = null;
+    let lockedSeekTime = null;
+    let seekLockTimer = null;
+    let lastDragCommitTs = 0;
 
     function fmtTime(sec) {
       if (!isFinite(sec) || sec < 0) return "00:00";
@@ -1523,19 +1527,100 @@
       return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
     }
 
-    function syncProgress() {
-      const dur = vmVideo.duration || 0;
-      const cur = vmVideo.currentTime || 0;
-      const pct = dur > 0 ? Math.min(100, Math.max(0, (cur / dur) * 100)) : 0;
-      if (vmSeek && !isSeeking) {
-        vmSeek.value = String(Math.round(pct * 10));
-      }
+    function getDuration() {
+      const d = vmVideo.duration;
+      return isFinite(d) && d > 0 ? d : 0;
+    }
+
+    function setVisualProgress(ratio, displayTime) {
+      const clamped = Math.min(1, Math.max(0, ratio));
+      const pct = clamped * 100;
       if (vmSeek) {
+        vmSeek.value = String(Math.round(pct * 10));
         vmSeek.style.setProperty("--vm-pct", pct.toFixed(2) + "%");
       }
       if (vmTime) {
-        vmTime.textContent = fmtTime(cur) + " / " + fmtTime(dur);
+        const dur = getDuration();
+        const t = typeof displayTime === "number" ? displayTime : clamped * dur;
+        vmTime.textContent = fmtTime(t) + " / " + fmtTime(dur);
       }
+    }
+
+    function syncBuffered() {
+      if (!vmSeek) return;
+      const dur = getDuration();
+      let bufEnd = 0;
+      if (dur > 0 && vmVideo.buffered && vmVideo.buffered.length) {
+        const cur = vmVideo.currentTime || 0;
+        for (let i = 0; i < vmVideo.buffered.length; i++) {
+          if (vmVideo.buffered.start(i) <= cur + 0.5 && vmVideo.buffered.end(i) > bufEnd) {
+            bufEnd = vmVideo.buffered.end(i);
+          }
+        }
+        if (bufEnd === 0) bufEnd = vmVideo.buffered.end(vmVideo.buffered.length - 1);
+      }
+      const bufPct = dur > 0 ? Math.min(100, Math.max(0, (bufEnd / dur) * 100)) : 0;
+      vmSeek.style.setProperty("--vm-buf", bufPct.toFixed(2) + "%");
+    }
+
+    function syncProgress() {
+      syncBuffered();
+      if (isDragging) return;
+      const dur = getDuration();
+      if (lockedSeekTime !== null) {
+        if (!vmVideo.seeking && Math.abs((vmVideo.currentTime || 0) - lockedSeekTime) < 0.75) {
+          lockedSeekTime = null;
+          if (seekLockTimer) { clearTimeout(seekLockTimer); seekLockTimer = null; }
+        } else {
+          setVisualProgress(dur > 0 ? lockedSeekTime / dur : 0, lockedSeekTime);
+          return;
+        }
+      }
+      const cur = vmVideo.currentTime || 0;
+      setVisualProgress(dur > 0 ? cur / dur : 0, cur);
+    }
+
+    function commitSeekRatio(ratio) {
+      const clamped = Math.min(1, Math.max(0, ratio));
+      const dur = getDuration();
+      if (dur <= 0) {
+        pendingSeekRatio = clamped;
+        setVisualProgress(clamped, 0);
+        if (vmVideo.readyState === 0) {
+          try { vmVideo.load(); } catch (e) {}
+        }
+        return;
+      }
+      pendingSeekRatio = null;
+      const target = Math.min(dur, Math.max(0, clamped * dur));
+      lockedSeekTime = target;
+      if (seekLockTimer) clearTimeout(seekLockTimer);
+      seekLockTimer = setTimeout(() => {
+        lockedSeekTime = null;
+        seekLockTimer = null;
+        syncProgress();
+      }, 900);
+      setVisualProgress(clamped, target);
+      try {
+        vmVideo.currentTime = target;
+      } catch (e) {
+        pendingSeekRatio = clamped;
+      }
+    }
+
+    function ratioFromPointer(e) {
+      const el = vmSeek || vmScrub;
+      if (!el) return 0;
+      const rect = el.getBoundingClientRect();
+      if (!rect.width) return 0;
+      return Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+    }
+
+    function updateTooltip(ratio) {
+      if (!vmTooltip) return;
+      const clamped = Math.min(1, Math.max(0, ratio));
+      vmTooltip.textContent = fmtTime(clamped * getDuration());
+      vmTooltip.style.left = (clamped * 100).toFixed(2) + "%";
     }
 
     function syncPlayState() {
@@ -1567,25 +1652,49 @@
         vmWrap.style.setProperty("--vm-ar", (vmVideo.videoWidth / vmVideo.videoHeight).toFixed(6));
       }
     }
-    if (vmVideo.readyState >= 1) syncVideoAspect();
 
-    vmVideo.addEventListener("loadedmetadata", () => {
+    function onMetadataReady() {
       if (vmFallback) vmFallback.hidden = true;
       if (vmOverlay) vmOverlay.hidden = false;
       if (vmPlayBtn) vmPlayBtn.disabled = false;
       syncVideoAspect();
+      if (pendingSeekRatio !== null && getDuration() > 0) {
+        const r = pendingSeekRatio;
+        pendingSeekRatio = null;
+        commitSeekRatio(r);
+      } else {
+        syncProgress();
+      }
+      syncPlayState();
+    }
+
+    if (vmVideo.readyState >= 1) {
+      onMetadataReady();
+    } else {
       syncProgress();
       syncPlayState();
-    });
+    }
+
+    vmVideo.addEventListener("loadedmetadata", onMetadataReady);
+    vmVideo.addEventListener("durationchange", onMetadataReady);
+    vmVideo.addEventListener("loadeddata", syncProgress);
+    vmVideo.addEventListener("canplay", syncProgress);
+    vmVideo.addEventListener("progress", syncBuffered);
 
     const vmSource = vmVideo.querySelector("source");
     vmVideo.addEventListener("error", showFallback);
     if (vmSource) vmSource.addEventListener("error", showFallback);
 
     vmVideo.addEventListener("timeupdate", syncProgress);
+    vmVideo.addEventListener("seeked", () => {
+      if (seekLockTimer) { clearTimeout(seekLockTimer); seekLockTimer = null; }
+      lockedSeekTime = null;
+      syncProgress();
+    });
     vmVideo.addEventListener("play", syncPlayState);
     vmVideo.addEventListener("pause", syncPlayState);
     vmVideo.addEventListener("ended", () => {
+      lockedSeekTime = null;
       syncProgress();
       syncPlayState();
     });
@@ -1632,33 +1741,72 @@
         vmFs.blur();
       });
     }
-    if (vmSeek) {
-      vmSeek.addEventListener("pointerdown", () => { isSeeking = true; });
-      vmSeek.addEventListener("input", () => {
-        const pct = parseFloat(vmSeek.value) / 10;
-        vmSeek.style.setProperty("--vm-pct", pct.toFixed(2) + "%");
-        const dur = vmVideo.duration || 0;
-        if (dur > 0) {
-          vmVideo.currentTime = (pct / 100) * dur;
-          if (vmTime) vmTime.textContent = fmtTime(vmVideo.currentTime) + " / " + fmtTime(dur);
+
+    // Unified click/drag scrubbing on the entire .video-module__scrub hit area
+    if (vmScrub && vmSeek) {
+      const finishDrag = (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        vmScrub.classList.remove("is-dragging");
+        const ratio = e && typeof e.clientX === "number" ? ratioFromPointer(e) : parseFloat(vmSeek.value) / 1000;
+        commitSeekRatio(ratio);
+        window.removeEventListener("pointermove", onDragMove);
+        window.removeEventListener("pointerup", finishDrag);
+        window.removeEventListener("pointercancel", finishDrag);
+      };
+
+      const onDragMove = (e) => {
+        if (!isDragging) return;
+        const ratio = ratioFromPointer(e);
+        setVisualProgress(ratio);
+        updateTooltip(ratio);
+        const now = performance.now();
+        if (now - lastDragCommitTs >= 120) {
+          lastDragCommitTs = now;
+          commitSeekRatio(ratio);
         }
+      };
+
+      vmScrub.addEventListener("pointerdown", (e) => {
+        if (e.button !== undefined && e.button !== 0) return;
+        if (vmFallback && !vmFallback.hidden) return;
+        e.preventDefault();
+        isDragging = true;
+        vmScrub.classList.add("is-dragging", "is-hovering");
+        const ratio = ratioFromPointer(e);
+        setVisualProgress(ratio);
+        updateTooltip(ratio);
+        lastDragCommitTs = performance.now();
+        commitSeekRatio(ratio);
+        if (vmScrub.setPointerCapture && e.pointerId !== undefined) {
+          try { vmScrub.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+        window.addEventListener("pointermove", onDragMove);
+        window.addEventListener("pointerup", finishDrag);
+        window.addEventListener("pointercancel", finishDrag);
       });
-      const endSeek = () => { isSeeking = false; };
-      vmSeek.addEventListener("pointerup", endSeek);
-      vmSeek.addEventListener("change", endSeek);
-    }
-    if (vmScrub && vmTooltip) {
+
       vmScrub.addEventListener("pointermove", (e) => {
-        const rect = vmScrub.getBoundingClientRect();
-        if (!rect.width) return;
-        const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
-        const dur = vmVideo.duration || 0;
-        vmTooltip.textContent = fmtTime(ratio * dur);
-        vmTooltip.style.left = (ratio * 100).toFixed(2) + "%";
+        if (isDragging) return;
+        updateTooltip(ratioFromPointer(e));
         vmScrub.classList.add("is-hovering");
       });
+
       vmScrub.addEventListener("pointerleave", () => {
-        vmScrub.classList.remove("is-hovering");
+        if (!isDragging) vmScrub.classList.remove("is-hovering");
+      });
+
+      // Keyboard seeking support on the native range input
+      vmSeek.addEventListener("input", () => {
+        if (isDragging) return;
+        const ratio = parseFloat(vmSeek.value) / 1000;
+        setVisualProgress(ratio);
+        commitSeekRatio(ratio);
+      });
+      vmSeek.addEventListener("change", () => {
+        if (isDragging) return;
+        const ratio = parseFloat(vmSeek.value) / 1000;
+        commitSeekRatio(ratio);
       });
     }
   }

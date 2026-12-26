@@ -1,5 +1,5 @@
 """
-AtomAI — DPO Explorer (v79 — PythonAnywhere Editorial Edition)
+AtomAI — DPO Explorer (v80 — PythonAnywhere Editorial Edition)
 ==============================================================
 Flask web application for the AtomAI double-perovskite-oxide search engine,
 combining the v51/v52 Cloudflare server-side pagination/sorting API and
@@ -21,13 +21,14 @@ from functools import lru_cache
 from pathlib import Path
 
 import pandas as pd
-from flask import Flask, abort, jsonify, redirect, render_template, request, url_for
+from flask import Flask, Response, abort, jsonify, redirect, render_template, request, url_for
 from markupsafe import Markup, escape
 
-APP_VERSION = "v79"
+APP_VERSION = "v80"
 
 # Ensure 3D .glb models always get the proper glTF binary MIME type
 mimetypes.add_type("model/gltf-binary", ".glb")
+mimetypes.add_type("video/mp4", ".mp4")
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -699,6 +700,88 @@ def vision_page():
         "vision.html",
         active_nav="vision",
         page_title="Vision & Roadmap — AtomAI",
+    )
+
+
+
+@app.route("/static/AtomAI.mp4", methods=["GET"])
+def serve_hero_video():
+    """Serve AtomAI.mp4 with HTTP 206 Partial Content byte-range support for seeking."""
+    video_path = BASE_DIR / "static" / "AtomAI.mp4"
+    if not video_path.is_file():
+        abort(404)
+
+    st = video_path.stat()
+    file_size = st.st_size
+    etag = f'"{st.st_mtime_ns:x}-{file_size:x}"'
+    range_header = request.headers.get("Range")
+    chunk_size = 262144  # 256 KB chunks to keep RAM footprint tiny
+
+    def stream_slice(start_pos: int, total_bytes: int):
+        with open(video_path, "rb") as fh:
+            fh.seek(start_pos)
+            remaining = total_bytes
+            while remaining > 0:
+                buf = fh.read(min(chunk_size, remaining))
+                if not buf:
+                    break
+                remaining -= len(buf)
+                yield buf
+
+    base_headers = {
+        "Accept-Ranges": "bytes",
+        "Cache-Control": "public, max-age=86400",
+        "ETag": etag,
+    }
+
+    if range_header:
+        m = re.match(r"bytes=(\d*)-(\d*)", range_header.strip())
+        if not m or (m.group(1) == "" and m.group(2) == ""):
+            return Response(
+                status=416,
+                headers={"Content-Range": f"bytes */{file_size}", "Accept-Ranges": "bytes"},
+            )
+        if m.group(1) == "":
+            # Suffix byte range: last N bytes
+            suffix_len = int(m.group(2))
+            if suffix_len <= 0:
+                return Response(
+                    status=416,
+                    headers={"Content-Range": f"bytes */{file_size}", "Accept-Ranges": "bytes"},
+                )
+            start = max(0, file_size - suffix_len)
+            end = file_size - 1
+        else:
+            start = int(m.group(1))
+            end = int(m.group(2)) if m.group(2) != "" else file_size - 1
+            if start >= file_size or end < start:
+                return Response(
+                    status=416,
+                    headers={"Content-Range": f"bytes */{file_size}", "Accept-Ranges": "bytes"},
+                )
+            end = min(end, file_size - 1)
+
+        length = end - start + 1
+        headers = {
+            **base_headers,
+            "Content-Range": f"bytes {start}-{end}/{file_size}",
+            "Content-Length": str(length),
+        }
+        return Response(
+            stream_slice(start, length),
+            status=206,
+            mimetype="video/mp4",
+            headers=headers,
+            direct_passthrough=True,
+        )
+
+    headers = {**base_headers, "Content-Length": str(file_size)}
+    return Response(
+        stream_slice(0, file_size),
+        status=200,
+        mimetype="video/mp4",
+        headers=headers,
+        direct_passthrough=True,
     )
 
 

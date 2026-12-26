@@ -1,5 +1,5 @@
 """
-AtomAI — DPO Explorer (v76 — PythonAnywhere Editorial Edition)
+AtomAI — DPO Explorer (v79 — PythonAnywhere Editorial Edition)
 ==============================================================
 Flask web application for the AtomAI double-perovskite-oxide search engine,
 combining the v51/v52 Cloudflare server-side pagination/sorting API and
@@ -21,10 +21,10 @@ from functools import lru_cache
 from pathlib import Path
 
 import pandas as pd
-from flask import Flask, jsonify, redirect, render_template, request, url_for
+from flask import Flask, abort, jsonify, redirect, render_template, request, url_for
 from markupsafe import Markup, escape
 
-APP_VERSION = "v76"
+APP_VERSION = "v79"
 
 # Ensure 3D .glb models always get the proper glTF binary MIME type
 mimetypes.add_type("model/gltf-binary", ".glb")
@@ -474,6 +474,64 @@ def filter_by_band_gap_paginated(
 # ----------------------------------------------------------------------
 
 
+
+# Published PDF documents hosted externally to stay well within PythonAnywhere's quota,
+# surfaced strictly through AtomAI's native viewer and clean /documents/<slug> URLs.
+PUBLISHED_DOCUMENTS = [
+    {
+        "slug": "product-brochure",
+        "title": "Product Brochure",
+        "short_title": "AtomAI Product Brochure",
+        "category": "Platform Overview",
+        "filename": "AtomAI_Product_Brochure.pdf",
+        "meta_label": "Official PDF · Platform Overview",
+        "sub_label": "Official PDF · Platform Overview",
+        "summary": "Official AtomAI overview introducing the platform, AI-driven materials discovery workflow, and double perovskite oxide screening capabilities.",
+        "detail": (
+            "Official AtomAI product brochure presenting the platform vision, "
+            "AI-driven materials discovery workflow, interactive double perovskite oxide "
+            "screening capabilities, and target energy and environmental applications."
+        ),
+        "highlights": [
+            "Complete visual introduction to the AtomAI discovery platform",
+            "Overview of the ML-guided screening workflow and research mission",
+            "Prepared for collaborators, academic showcases, and industry partners",
+        ],
+        "drive_id": "1H5SvQLAInbvw4t0vF5JwLWmTFl7SeIzp",
+        "drive_url": "https://drive.google.com/file/d/1H5SvQLAInbvw4t0vF5JwLWmTFl7SeIzp/view?usp=drive_link",
+        "preview_url": "https://drive.google.com/file/d/1H5SvQLAInbvw4t0vF5JwLWmTFl7SeIzp/preview",
+        "download_url": "https://drive.google.com/uc?export=download&id=1H5SvQLAInbvw4t0vF5JwLWmTFl7SeIzp",
+        "icon": "brochure",
+    },
+    {
+        "slug": "product-specification",
+        "title": "Product Specification Sheet",
+        "short_title": "AtomAI Product Specification",
+        "category": "Technical Sheet",
+        "filename": "AtomAI_Product_Specification.pdf",
+        "meta_label": "2 Pages · CES 2027 Edition",
+        "sub_label": "2 Pages · CES 2027 Edition · PDF",
+        "summary": "Concise 2-page technical specification covering model architecture, dataset scale, test metrics, and experimental Sr₂NiWO₆ validation.",
+        "detail": (
+            "Two-page technical specification sheet (Bangladesh Innovates at CES 2027 edition) "
+            "detailing AtomAI's web-based architecture, 533,876-composition DPO dataset, "
+            "XGBoost performance metrics, and experimental validation of Sr₂NiWO₆."
+        ),
+        "highlights": [
+            "Full system specifications: 67 elements, 34 descriptors, and XGBoost pipeline",
+            "Benchmark metrics: 88% stability, 89% band-gap class, R² = 0.84 regression",
+            "Sr₂NiWO₆ validation comparing ML prediction, DFT, XRD, and UV-Vis results",
+        ],
+        "drive_id": "1jXrKLkbOpHNgUTMo3bdySQNJlUQBBq_V",
+        "drive_url": "https://drive.google.com/file/d/1jXrKLkbOpHNgUTMo3bdySQNJlUQBBq_V/view?usp=drive_link",
+        "preview_url": "https://drive.google.com/file/d/1jXrKLkbOpHNgUTMo3bdySQNJlUQBBq_V/preview",
+        "download_url": "https://drive.google.com/uc?export=download&id=1jXrKLkbOpHNgUTMo3bdySQNJlUQBBq_V",
+        "icon": "spec",
+    },
+]
+PUBLISHED_DOCUMENTS_BY_SLUG = {doc["slug"]: doc for doc in PUBLISHED_DOCUMENTS}
+
+
 @app.context_processor
 def inject_globals():
     return {
@@ -485,6 +543,7 @@ def inject_globals():
         "supervisor": SUPERVISOR,
         "researchers": RESEARCHERS,
         "lab_url": LAB_URL,
+        "published_documents": PUBLISHED_DOCUMENTS,
         "app_version": APP_VERSION,
     }
 
@@ -650,6 +709,27 @@ def documents_page():
         active_nav="documents",
         page_title="All Necessary Documents — AtomAI",
     )
+
+
+@app.route("/documents/<slug>", methods=["GET"])
+def document_viewer(slug):
+    doc = PUBLISHED_DOCUMENTS_BY_SLUG.get(slug)
+    if not doc:
+        abort(404)
+    return render_template(
+        "document_viewer.html",
+        active_nav="documents",
+        page_title=f"{doc['title']} — AtomAI",
+        doc=doc,
+    )
+
+
+@app.route("/documents/<slug>/download", methods=["GET"])
+def document_download(slug):
+    doc = PUBLISHED_DOCUMENTS_BY_SLUG.get(slug)
+    if not doc:
+        abort(404)
+    return redirect(doc["download_url"], code=302)
 
 
 @app.route("/team", methods=["GET"])

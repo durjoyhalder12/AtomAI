@@ -266,11 +266,11 @@
             <svg viewBox="1.4 1.4 21.2 21.2" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2.15c-5.44 0-9.85 4.41-9.85 9.85s4.41 9.85 9.85 9.85 9.85-4.41 9.85-9.85S17.44 2.15 12 2.15Zm4.75 5.1-6.8 2.7-2.7 6.8 6.8-2.7 2.7-6.8ZM12 10.55a1.45 1.45 0 1 0 0 2.9 1.45 1.45 0 0 0 0-2.9Z"/></svg>
           </div>
           <div class="box-head__meta">
-            <p class="box-head__kicker box-head__kicker--amber">Roadmap &middot; 2026&ndash;2036</p>
-            <h3 class="box-head__title">Our Vision Is Big</h3>
+            <p class="box-head__kicker box-head__kicker--amber">Roadmap &middot; 2026&ndash;2032</p>
+            <h3 class="box-head__title">Scaling Beyond the Lab</h3>
           </div>
         </div>
-        <a href="{{ url_for('vision_page') }}" class="btn btn--amber btn--inbox-tab box-head__btn" data-expand-transition="Vision & Roadmap" data-expand-sub="Loading 2026–2036 strategic milestones…" data-expand-accent="amber" data-return-section="vision">Read Full Roadmap &rarr;</a>
+        <a href="{{ url_for('vision_page') }}" class="btn btn--amber btn--inbox-tab box-head__btn" data-expand-transition="Vision & Roadmap" data-expand-sub="Loading 2026–2032 strategic milestones…" data-expand-accent="amber" data-return-section="vision">Read Full Roadmap &rarr;</a>
       </div>
       <div class="roadmap roadmap--compact" role="list">
         <article class="milestone milestone--compact milestone--done" role="listitem">
@@ -278,19 +278,25 @@
             <span class="milestone__year">2026</span>
             <span class="badge badge--stable">Completed</span>
           </div>
-          <h3>AI-Discovered Catalyst</h3>
+          <h3>Platform Development</h3>
         </article>
         <article class="milestone milestone--compact" role="listitem">
-          <span class="milestone__year">2029</span>
-          <h3>Materials Discovery Platform</h3>
+          <div class="milestone__head-row">
+            <span class="milestone__year">2027</span>
+          </div>
+          <h3>Discovery Expansion</h3>
         </article>
         <article class="milestone milestone--compact" role="listitem">
-          <span class="milestone__year">2032</span>
-          <h3>Regional Innovation Network</h3>
+          <div class="milestone__head-row">
+            <span class="milestone__year">2029</span>
+          </div>
+          <h3>DFT &amp; Lab Validation</h3>
         </article>
         <article class="milestone milestone--compact" role="listitem">
-          <span class="milestone__year">2036</span>
-          <h3>Global Materials Leader</h3>
+          <div class="milestone__head-row">
+            <span class="milestone__year">2032</span>
+          </div>
+          <h3>Real-World Impact</h3>
         </article>
       </div>
     </div>
@@ -316,44 +322,46 @@
         <a href="{{ url_for('documents_page') }}" class="btn btn--sky btn--inbox-tab box-head__btn" data-expand-transition="All Necessary Documents" data-expand-sub="Loading AtomAI documents &amp; resources…" data-expand-accent="sky" data-return-section="documents">Open Documents &rarr;</a>
       </div>
 
-      <div class="docs-grid" role="list">
-        <article class="doc-card" role="listitem">
+      <div class="docs-featured-grid" role="list" aria-label="Published documents">
+        {% for doc in published_documents %}
+        <article class="doc-card doc-card--live doc-card--home-live" role="listitem">
           <div class="doc-card__top">
             <span class="doc-card__ico" aria-hidden="true">
-              <svg viewBox="1.8 1 20.4 22" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M5.625 1.5c-1.036 0-1.875.84-1.875 1.875v17.25c0 1.035.84 1.875 1.875 1.875h12.75c1.035 0 1.875-.84 1.875-1.875V12.75A3.75 3.75 0 0 0 16.5 9h-1.875a1.875 1.875 0 0 1-1.875-1.875V5.25A3.75 3.75 0 0 0 9 1.5H5.625ZM7.75 12a.85.85 0 0 0 0 1.7h8.5a.85.85 0 0 0 0-1.7h-8.5Zm0 3.75a.85.85 0 0 0 0 1.7h5.75a.85.85 0 0 0 0-1.7H7.75Z"/><path d="M12.971 1.816A5.23 5.23 0 0 1 14.25 5.25v1.875c0 .207.168.375.375.375H16.5a5.23 5.23 0 0 1 3.434 1.279 9.768 9.768 0 0 0-6.963-6.963Z" opacity="0.82"/></svg>
-            </span>
-            <span class="badge badge--muted">Coming Soon</span>
-          </div>
-          <h3>Research Manuscript</h3>
-        </article>
-        <article class="doc-card" role="listitem">
-          <div class="doc-card__top">
-            <span class="doc-card__ico" aria-hidden="true">
+              {% if doc.icon == 'spec' %}
+              <svg viewBox="1.8 1 20.4 22" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M5.625 1.5c-1.036 0-1.875.84-1.875 1.875v17.25c0 1.035.84 1.875 1.875 1.875h12.75c1.035 0 1.875-.84 1.875-1.875V5.25L15 1.5H5.625ZM7.5 11.25a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5h-7.5a.75.75 0 0 1-.75-.75Zm.75 2.75a.75.75 0 0 0 0 1.5h7.5a.75.75 0 0 0 0-1.5h-7.5Zm0 3.5a.75.75 0 0 0 0 1.5h4.75a.75.75 0 0 0 0-1.5H8.25ZM8.25 6a.75.75 0 0 0-.75.75v1.5c0 .414.336.75.75.75h3a.75.75 0 0 0 .75-.75v-1.5A.75.75 0 0 0 11.25 6h-3Z"/><path d="M14.25 1.95V5.25c0 .414.336.75.75.75h3.3l-4.05-4.05Z" opacity="0.72"/></svg>
+              {% else %}
               <svg viewBox="1.4 1.8 21.2 20.4" fill="currentColor" aria-hidden="true"><path d="M11.25 4.533A9.707 9.707 0 0 0 6 3a9.735 9.735 0 0 0-3.25.555.75.75 0 0 0-.5.707v14.25a.75.75 0 0 0 1 .707A8.237 8.237 0 0 1 6 18.75c1.995 0 3.823.707 5.25 1.886V4.533ZM12.75 20.636A8.214 8.214 0 0 1 18 18.75c.966 0 1.89.166 2.75.47a.75.75 0 0 0 1-.708V4.262a.75.75 0 0 0-.5-.707A9.735 9.735 0 0 0 18 3a9.707 9.707 0 0 0-5.25 1.533v16.103Z"/></svg>
+              {% endif %}
             </span>
-            <span class="badge badge--muted">Coming Soon</span>
+            <div class="doc-card__badges">
+              <span class="badge badge--sky">PDF</span>
+            </div>
           </div>
-          <h3>Platform User Guide</h3>
-        </article>
-        <article class="doc-card" role="listitem">
-          <div class="doc-card__top">
-            <span class="doc-card__ico" aria-hidden="true">
-              <svg viewBox="1.8 1.4 20.4 21.2" fill="currentColor" aria-hidden="true"><path d="M12 2.25c-4.97 0-9 1.343-9 3v2.25c0 1.657 4.03 3 9 3s9-1.343 9-3V5.25c0-1.657-4.03-3-9-3Z"/><path d="M3 10.125v3.375c0 1.657 4.03 3 9 3s9-1.343 9-3v-3.375c-2.05 1.15-5.31 1.875-9 1.875s-6.95-.725-9-1.875Z" opacity="0.86"/><path d="M3 16.125v2.625c0 1.657 4.03 3 9 3s9-1.343 9-3v-2.625c-2.05 1.15-5.31 1.875-9 1.875s-6.95-.725-9-1.875Z" opacity="0.72"/></svg>
-            </span>
-            <span class="badge badge--muted">Coming Soon</span>
+          <h3>{{ doc.title }}</h3>
+          <p class="doc-card__summary">{{ doc.summary }}</p>
+          <div class="doc-card__actions">
+            <a
+              href="{{ url_for('document_viewer', slug=doc.slug) }}"
+              class="btn btn--sky btn--sm"
+              data-open-pdf
+              data-pdf-title="{{ doc.title }}"
+              data-pdf-sub="{{ doc.sub_label }}"
+              data-pdf-preview="{{ doc.preview_url }}"
+              data-pdf-drive="{{ doc.drive_url }}"
+              data-pdf-download="{{ url_for('document_download', slug=doc.slug) }}"
+            >
+              <svg class="btn__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <span>View PDF</span>
+            </a>
+            <a href="{{ url_for('document_download', slug=doc.slug) }}" class="btn btn--outline btn--sm" rel="noopener">
+              <svg class="btn__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Download</span>
+            </a>
           </div>
-          <h3>Dataset &amp; Model Notes</h3>
         </article>
-        <article class="doc-card" role="listitem">
-          <div class="doc-card__top">
-            <span class="doc-card__ico" aria-hidden="true">
-              <svg viewBox="1.2 2.4 21.6 19.6" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M2.25 4.5A.75.75 0 0 1 3 3.75h18a.75.75 0 0 1 0 1.5H3a.75.75 0 0 1-.75-.75Zm1.5 2.25h16.5v8.25A2.25 2.25 0 0 1 18 17.25h-4.72l1.97 2.463a.75.75 0 1 1-1.17.937L12 18.05l-2.08 2.6a.75.75 0 1 1-1.17-.937l1.97-2.463H6a2.25 2.25 0 0 1-2.25-2.25V6.75Zm4.25 2.6a.8.8 0 0 0 0 1.6h8a.8.8 0 0 0 0-1.6H8Zm0 3.1a.8.8 0 0 0 0 1.6h5a.8.8 0 0 0 0-1.6H8Z"/></svg>
-            </span>
-            <span class="badge badge--muted">Coming Soon</span>
-          </div>
-          <h3>Poster &amp; Presentation</h3>
-        </article>
+        {% endfor %}
       </div>
+
     </div>
   </section>
 

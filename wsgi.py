@@ -1,5 +1,5 @@
 """
-PythonAnywhere WSGI configuration reference (v76)
+PythonAnywhere WSGI configuration reference (v79)
 -------------------------------------------------
 Paste this into your PythonAnywhere Web tab WSGI file:
     /var/www/atomai_pythonanywhere_com_wsgi.py

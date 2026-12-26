@@ -1,4 +1,4 @@
-/* AtomAI v76 — Single-Flow Scrollspy, Gliding Tab Indicator, Animated Expand Transitions & Lightbox */
+/* AtomAI v79 — Single-Flow Scrollspy, Gliding Tab Indicator, Animated Expand Transitions & Lightbox */
 (function () {
   "use strict";
 
@@ -705,6 +705,12 @@
     if (!lightboxOverlay || !lightboxOverlay.classList.contains("is-open")) {
       document.body.style.overflow = "";
     }
+    if (target.id === "pdfViewerOverlay") {
+      const frame = document.getElementById("pdfViewerFrame");
+      if (frame) frame.src = "about:blank";
+      const stageEl = document.getElementById("pdfViewerStage");
+      if (stageEl) stageEl.classList.remove("is-loaded");
+    }
     if (restoreFocus && lastTrigger && typeof lastTrigger.focus === "function") {
       lastTrigger.focus();
       lastTrigger = null;
@@ -724,6 +730,98 @@
   const familiesOverlay = document.getElementById("familiesModalOverlay");
   if (familiesBtn && familiesOverlay) {
     familiesBtn.addEventListener("click", () => openModal(familiesOverlay, familiesBtn));
+  }
+
+
+  /* -------------------------------------------------------------
+     4b. In-Site PDF Document Viewer (Modal + Dedicated Reader Page)
+     ------------------------------------------------------------- */
+  const pdfOverlay = document.getElementById("pdfViewerOverlay");
+  const pdfFrame = document.getElementById("pdfViewerFrame");
+  const pdfStage = document.getElementById("pdfViewerStage");
+  const pdfTitleEl = document.getElementById("pdfViewerTitle");
+  const pdfSubEl = document.getElementById("pdfViewerSub");
+  const pdfLoadingTitleEl = document.getElementById("pdfViewerLoadingTitle");
+  const pdfLoadingSubEl = document.getElementById("pdfViewerLoadingSub");
+  const pdfDownloadEl = document.getElementById("pdfViewerDownload");
+  const pdfFootDownloadEl = document.getElementById("pdfViewerFootDownload");
+  const pdfDriveEl = document.getElementById("pdfViewerDrive");
+  const pdfFootDriveEl = document.getElementById("pdfViewerFootDrive");
+  const pdfHintEl = document.getElementById("pdfViewerHint");
+  let pdfLoadTimer = null;
+
+  function markPdfLoaded(stageEl) {
+    if (stageEl) stageEl.classList.add("is-loaded");
+  }
+
+  if (pdfFrame && pdfStage) {
+    pdfFrame.addEventListener("load", () => {
+      if (pdfFrame.src && pdfFrame.src !== "about:blank") {
+        if (pdfLoadTimer) { clearTimeout(pdfLoadTimer); pdfLoadTimer = null; }
+        markPdfLoaded(pdfStage);
+      }
+    });
+  }
+
+  function openPdfViewer(trigger) {
+    if (!pdfOverlay || !pdfFrame || !trigger) return;
+    const title = trigger.dataset.pdfTitle || "Document";
+    const sub = trigger.dataset.pdfSub || "PDF Document";
+    const previewUrl = trigger.dataset.pdfPreview || "";
+    const driveUrl = trigger.dataset.pdfDrive || "#";
+    const downloadUrl = trigger.dataset.pdfDownload || "#";
+
+    if (pdfTitleEl) pdfTitleEl.textContent = title;
+    if (pdfSubEl) pdfSubEl.textContent = sub;
+    if (pdfLoadingTitleEl) pdfLoadingTitleEl.textContent = `Loading ${title}\u2026`;
+    if (pdfLoadingSubEl) pdfLoadingSubEl.textContent = "Preparing embedded PDF preview";
+    if (pdfDownloadEl) pdfDownloadEl.href = downloadUrl;
+    if (pdfFootDownloadEl) pdfFootDownloadEl.href = downloadUrl;
+    if (pdfDriveEl) pdfDriveEl.href = driveUrl;
+    if (pdfFootDriveEl) pdfFootDriveEl.href = driveUrl;
+    if (pdfHintEl) pdfHintEl.textContent = "Preview didn\u2019t load?";
+
+    if (pdfStage) pdfStage.classList.remove("is-loaded");
+    if (pdfLoadTimer) clearTimeout(pdfLoadTimer);
+    pdfFrame.title = `${title} — PDF Preview`;
+    pdfFrame.src = previewUrl;
+    openModal(pdfOverlay, trigger);
+
+    // Fallback: reveal iframe after 9s even if cross-origin load event fires late
+    pdfLoadTimer = setTimeout(() => markPdfLoaded(pdfStage), 9000);
+  }
+
+  document.querySelectorAll("[data-open-pdf]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      if (!pdfOverlay || !pdfFrame) return;
+      e.preventDefault();
+      openPdfViewer(btn);
+    });
+  });
+
+  // Dedicated /documents/<slug> page reader loading indicator
+  const inlineReader = document.getElementById("inlineDocReader");
+  if (inlineReader) {
+    const stageEl = inlineReader.querySelector("[data-pdf-stage]");
+    const frameEl = inlineReader.querySelector("[data-pdf-frame]");
+    if (frameEl && stageEl) {
+      const t = setTimeout(() => markPdfLoaded(stageEl), 9000);
+      frameEl.addEventListener("load", () => {
+        clearTimeout(t);
+        markPdfLoaded(stageEl);
+      });
+    }
+  }
+
+  // Close mobile nav menu when tapping outside topbar
+  if (navToggle && navLinksEl) {
+    document.addEventListener("click", (e) => {
+      if (window.innerWidth > 920) return;
+      if (!navLinksEl.classList.contains("is-open")) return;
+      if (topbarEl && topbarEl.contains(e.target)) return;
+      setNav(false);
+    });
   }
 
   /* -------------------------------------------------------------

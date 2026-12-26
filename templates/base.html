@@ -181,6 +181,56 @@ document.documentElement.classList.add("js");
   </div>
 </div>
 
+<!-- ============ MODAL: IN-SITE PDF DOCUMENT VIEWER ============ -->
+<div class="modal-overlay modal-overlay--pdf" id="pdfViewerOverlay" aria-hidden="true">
+  <div class="modal modal--pdf" id="pdfViewerModal" role="dialog" aria-modal="true" aria-labelledby="pdfViewerTitle">
+    <div class="doc-reader__bar">
+      <div class="doc-reader__id">
+        <span class="doc-reader__ico" aria-hidden="true">
+          <svg viewBox="1.8 1 20.4 22" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M5.625 1.5c-1.036 0-1.875.84-1.875 1.875v17.25c0 1.035.84 1.875 1.875 1.875h12.75c1.035 0 1.875-.84 1.875-1.875V12.75A3.75 3.75 0 0 0 16.5 9h-1.875a1.875 1.875 0 0 1-1.875-1.875V5.25A3.75 3.75 0 0 0 9 1.5H5.625ZM7.75 12a.85.85 0 0 0 0 1.7h8.5a.85.85 0 0 0 0-1.7h-8.5Zm0 3.75a.85.85 0 0 0 0 1.7h5.75a.85.85 0 0 0 0-1.7H7.75Z"/><path d="M12.971 1.816A5.23 5.23 0 0 1 14.25 5.25v1.875c0 .207.168.375.375.375H16.5a5.23 5.23 0 0 1 3.434 1.279 9.768 9.768 0 0 0-6.963-6.963Z" opacity="0.82"/></svg>
+        </span>
+        <div class="doc-reader__meta">
+          <h3 class="doc-reader__title" id="pdfViewerTitle">Document</h3>
+          <p class="doc-reader__sub" id="pdfViewerSub">PDF Document</p>
+        </div>
+      </div>
+      <div class="doc-reader__actions">
+        <a href="#" class="btn btn--outline btn--sm doc-reader__drive" id="pdfViewerDrive" target="_blank" rel="noopener noreferrer" title="View directly on Google Drive" aria-label="View directly on Drive">
+          <svg class="btn__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          <span>View directly on Drive</span>
+        </a>
+        <a href="#" class="btn btn--sky btn--sm" id="pdfViewerDownload" rel="noopener">
+          <svg class="btn__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Download</span>
+        </a>
+        <button type="button" class="doc-reader__close" data-close-modal aria-label="Close document viewer">&times;</button>
+      </div>
+    </div>
+    <div class="doc-reader__stage" id="pdfViewerStage" data-pdf-stage>
+      <div class="doc-reader__loading" id="pdfViewerLoading" data-pdf-loading role="status" aria-live="polite">
+        <span class="search-loading__spinner" aria-hidden="true"></span>
+        <strong id="pdfViewerLoadingTitle">Loading document&hellip;</strong>
+        <span id="pdfViewerLoadingSub">Preparing embedded PDF preview</span>
+      </div>
+      <iframe
+        class="doc-reader__frame"
+        id="pdfViewerFrame"
+        src="about:blank"
+        title="Embedded PDF document preview"
+        allow="fullscreen"
+        referrerpolicy="no-referrer"
+        data-pdf-frame
+      ></iframe>
+    </div>
+    <div class="doc-reader__foot">
+      <span id="pdfViewerHint">Preview didn&rsquo;t load?</span>
+      <a href="#" id="pdfViewerFootDrive" target="_blank" rel="noopener noreferrer">View directly on Drive</a>
+      <span class="doc-reader__foot-sep" aria-hidden="true">&middot;</span>
+      <a href="#" id="pdfViewerFootDownload" rel="noopener">Download PDF &rarr;</a>
+    </div>
+  </div>
+</div>
+
 <!-- ============ LIGHTBOX MODAL (FIGURES & PHOTOS) ============ -->
 <div class="lightbox-overlay" id="lightboxOverlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Enlarged image preview">
   <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Close preview">&times;</button>

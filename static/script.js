@@ -1,4 +1,4 @@
-/* AtomAI v83 — Single-Flow Scrollspy, Gliding Tab Indicator, Animated Expand Transitions & Lightbox */
+/* AtomAI v85 — Single-Flow Scrollspy, Gliding Tab Indicator, Animated Expand Transitions & Lightbox */
 (function () {
   "use strict";
 
@@ -683,17 +683,56 @@
   let activeModal = null;
   let lastTrigger = null;
   const lightboxOverlay = document.getElementById("lightboxOverlay");
+  const bgShellEls = [
+    document.querySelector("header.topbar"),
+    document.querySelector("main.page"),
+    document.querySelector("footer.footer"),
+  ].filter(Boolean);
+
+  function syncOverlayBackground() {
+    const hasModal = Boolean(activeModal && activeModal.classList.contains("is-open"));
+    const hasLightbox = Boolean(lightboxOverlay && lightboxOverlay.classList.contains("is-open"));
+    const locked = hasModal || hasLightbox;
+    document.documentElement.classList.toggle("has-active-overlay", locked);
+    document.body.classList.toggle("has-active-overlay", locked);
+    document.body.style.overflow = locked ? "hidden" : "";
+    bgShellEls.forEach((el) => {
+      if (locked) {
+        el.setAttribute("aria-hidden", "true");
+        el.setAttribute("inert", "");
+        try { el.inert = true; } catch (e) {}
+      } else {
+        el.removeAttribute("aria-hidden");
+        el.removeAttribute("inert");
+        try { el.inert = false; } catch (e) {}
+      }
+    });
+    if (activeModal) {
+      if (hasLightbox) {
+        activeModal.setAttribute("inert", "");
+        try { activeModal.inert = true; } catch (e) {}
+      } else {
+        activeModal.removeAttribute("inert");
+        try { activeModal.inert = false; } catch (e) {}
+      }
+    }
+  }
 
   function openModal(overlay, trigger) {
     if (!overlay) return;
+    setNav(false);
     if (activeModal && activeModal !== overlay) closeModal(activeModal, false);
     activeModal = overlay;
     lastTrigger = trigger || document.activeElement;
+    overlay.removeAttribute("inert");
+    try { overlay.inert = false; } catch (e) {}
     overlay.classList.add("is-open");
     overlay.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
+    syncOverlayBackground();
     const closeBtn = overlay.querySelector("[data-close-modal]");
-    closeBtn && closeBtn.focus();
+    if (closeBtn) {
+      try { closeBtn.focus({ preventScroll: true }); } catch (e) { closeBtn.focus(); }
+    }
   }
 
   function closeModal(overlay, restoreFocus = true) {
@@ -701,18 +740,18 @@
     if (!target) return;
     target.classList.remove("is-open");
     target.setAttribute("aria-hidden", "true");
+    target.removeAttribute("inert");
+    try { target.inert = false; } catch (e) {}
     if (target === activeModal) activeModal = null;
-    if (!lightboxOverlay || !lightboxOverlay.classList.contains("is-open")) {
-      document.body.style.overflow = "";
-    }
     if (target.id === "pdfViewerOverlay") {
       const frame = document.getElementById("pdfViewerFrame");
       if (frame) frame.src = "about:blank";
       const stageEl = document.getElementById("pdfViewerStage");
       if (stageEl) stageEl.classList.remove("is-loaded");
     }
+    syncOverlayBackground();
     if (restoreFocus && lastTrigger && typeof lastTrigger.focus === "function") {
-      lastTrigger.focus();
+      try { lastTrigger.focus({ preventScroll: true }); } catch (e) { lastTrigger.focus(); }
       lastTrigger = null;
     }
   }
@@ -861,14 +900,17 @@
 
   function openLightbox(items, index, trigger) {
     if (!lightboxOverlay || !items.length) return;
+    setNav(false);
     lbState.items = items;
     lbState.index = (index + items.length) % items.length;
     lbState.trigger = trigger || document.activeElement;
     renderLightbox();
     lightboxOverlay.classList.add("is-open");
     lightboxOverlay.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-    lightboxClose && lightboxClose.focus();
+    syncOverlayBackground();
+    if (lightboxClose) {
+      try { lightboxClose.focus({ preventScroll: true }); } catch (e) { lightboxClose.focus(); }
+    }
   }
 
   function closeLightbox() {
@@ -876,9 +918,9 @@
     lightboxOverlay.classList.remove("is-open");
     lightboxOverlay.setAttribute("aria-hidden", "true");
     if (lightboxImg) lightboxImg.src = "";
-    if (!activeModal) document.body.style.overflow = "";
+    syncOverlayBackground();
     if (lbState.trigger && typeof lbState.trigger.focus === "function") {
-      lbState.trigger.focus();
+      try { lbState.trigger.focus({ preventScroll: true }); } catch (e) { lbState.trigger.focus(); }
       lbState.trigger = null;
     }
   }
@@ -930,11 +972,38 @@
       if (e.key === "Escape") closeLightbox();
       else if (e.key === "ArrowLeft") stepLightbox(-1);
       else if (e.key === "ArrowRight") stepLightbox(1);
+      else if (e.key === "Tab") {
+        const focusables = Array.from(lightboxOverlay.querySelectorAll('button:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+          .filter((el) => !el.hidden && el.offsetParent !== null);
+        if (focusables.length) {
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      }
       return;
     }
     if (e.key === "Escape") {
       if (activeModal) closeModal(activeModal);
       setNav(false);
+      return;
+    }
+    if (e.key === "Tab" && activeModal && activeModal.classList.contains("is-open")) {
+      const focusables = Array.from(activeModal.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])'
+      )).filter((el) => !el.hidden && el.offsetParent !== null);
+      if (focusables.length) {
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     }
   });
 

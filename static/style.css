@@ -9,7 +9,7 @@
 }
 
 /* ================================================================
-   AtomAI v83 — Editorial Design System (VocabPulse v67 Parity)
+   AtomAI v85 — Editorial Design System (VocabPulse v67 Parity)
    Typography: Newsreader (editorial headings/brand/formulas)
              + Plus Jakarta Sans (UI/tables/tabular KPIs)
    Layout:     1040px single-column card-on-canvas with 2.5px
@@ -7477,4 +7477,393 @@ html.is-page-leaving main.page {
 }
 .video-module__overlay.is-pressing .video-module__overlay-btn {
   transform: scale(0.96);
+}
+
+
+/* ================================================================
+   AtomAI v84 Additions — Photocatalyst Full-Box Heights, Compact
+   Roadmap Badge Wrap, & Blurred/Inactive Background for Overlays
+   ================================================================ */
+
+/* 1. Uniform 3D application model box heights (matched with max-fit vertex framing) */
+.model-viewer--compact {
+  height: 265px;
+}
+.model-viewer--detail {
+  height: 360px;
+}
+@media (max-width: 920px) {
+  .model-viewer--detail {
+    height: 280px;
+  }
+}
+@media (max-width: 640px) {
+  .model-viewer--compact {
+    height: 300px;
+  }
+}
+
+/* 2. Prevent "PHASE 01 · COMPLETED" from overflowing narrow compact roadmap cards */
+.milestone--compact .milestone__head-row {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+.milestone--compact .badge {
+  font-size: 9.5px;
+  padding: 3px 7px;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+/* Preserve AtomAI mixed casing inside uppercase kickers & segment tags */
+.box-head__kicker .brand-case,
+.segment-tag .brand-case {
+  text-transform: none;
+}
+
+/* 3. Blur & inactivate background website when any modal or lightbox is open */
+html.has-active-overlay,
+body.has-active-overlay {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+body.app-shell > header.topbar,
+body.app-shell > main.page,
+body.app-shell > footer.footer {
+  transition: filter 0.22s var(--ease);
+}
+body.has-active-overlay > header.topbar,
+body.has-active-overlay > main.page,
+body.has-active-overlay > footer.footer {
+  filter: blur(6px);
+  pointer-events: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+.modal-overlay {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  overscroll-behavior: contain;
+}
+.modal-overlay .modal {
+  overscroll-behavior: contain;
+}
+.lightbox-overlay {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  overscroll-behavior: contain;
+}
+@media (prefers-reduced-motion: reduce) {
+  body.app-shell > header.topbar,
+  body.app-shell > main.page,
+  body.app-shell > footer.footer {
+    transition: none;
+  }
+}
+
+
+/* ================================================================
+   AtomAI v85 Additions — Wider Laptop/Desktop Layout (1280px),
+   Single-Line Vision Cards, & Unified Section Typography Scale
+   ================================================================ */
+
+:root {
+  --max-w: 1280px;
+
+  /* Consistent editorial type scale across all sections */
+  --fs-kicker:    11.5px;
+  --fs-section-h: clamp(24px, 2.3vw, 31px);
+  --fs-box-h:     clamp(19px, 1.65vw, 22px);
+  --fs-card-h:    18px;
+  --fs-detail-h:  clamp(19.5px, 1.6vw, 22px);
+  --fs-lede:      clamp(14px, 1.1vw, 15.5px);
+  --fs-body:      14.5px;
+}
+
+/* 1. Wider, cleanly aligned desktop/laptop container (topbar, page, footer, PDF modal) */
+.topbar__inner,
+.page,
+.footer__inner {
+  max-width: var(--max-w);
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+.topbar__inner {
+  padding-left: 28px;
+  padding-right: 28px;
+}
+.page {
+  padding-left: 28px;
+  padding-right: 28px;
+}
+.footer__inner {
+  padding-left: 28px;
+  padding-right: 28px;
+}
+.modal--pdf {
+  max-width: min(1260px, 100%);
+}
+.video-module:fullscreen .video-module__dock,
+.video-module:-webkit-full-screen .video-module__dock {
+  max-width: 1260px;
+}
+
+/* 2. Balanced 3D application viewer heights for the wider 3-column laptop row */
+.model-viewer--compact {
+  height: 285px;
+}
+.model-viewer--detail {
+  height: 380px;
+}
+
+/* 3. Single-line Vision roadmap cards (year + badge on 1 line, title on 1 line) */
+.roadmap--compact {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+.milestone--compact {
+  padding: 18px 16px 20px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.milestone--compact .milestone__head-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 28px;
+  margin-bottom: 10px;
+  min-width: 0;
+}
+.milestone--compact .milestone__year {
+  font-family: var(--serif);
+  font-size: clamp(20px, 1.75vw, 25px);
+  font-weight: 600;
+  line-height: 1;
+  margin: 0;
+  flex-shrink: 0;
+}
+.milestone--compact .badge {
+  font-family: var(--sans);
+  font-size: clamp(8px, 0.66vw, 9.5px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  padding: 4px 7px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-transform: uppercase;
+}
+.milestone--compact h3 {
+  font-family: var(--serif);
+  font-size: clamp(14.5px, 1.28vw, 17.5px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-wrap: nowrap;
+  margin: 0;
+}
+
+/* 4. Consistent font families & sizes for all sections (heading, subheading, text) */
+
+/* Section outer headings */
+.section-outer-title {
+  font-family: var(--serif);
+  font-size: var(--fs-section-h);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.section-outer-title--sm {
+  font-family: var(--serif);
+  font-size: var(--fs-box-h);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+}
+
+/* Section kickers / eyebrows / segment tags / group labels */
+.box-head__kicker,
+.segment-tag,
+.hero__content .eyebrow {
+  font-family: var(--sans);
+  font-size: var(--fs-kicker);
+  font-weight: 700;
+  letter-spacing: 0.085em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+.group-label {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* Card & box primary headings */
+.box-head__title,
+.video-module__title {
+  font-family: var(--serif);
+  font-size: var(--fs-box-h);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0;
+}
+
+/* Compact subcard & tile headings */
+.flow-tile h3,
+.doc-card h3,
+.doc-card--home-live h3,
+.subcard.app-preview-card--compact h3,
+.gateway-box__head h3 {
+  font-family: var(--serif);
+  font-size: var(--fs-card-h);
+  font-weight: 600;
+  line-height: 1.26;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+}
+
+/* Detail page secondary headings */
+.milestone--detail h2,
+.doc-card--detail h2,
+.app-detail__body h2,
+.person--lead h2 {
+  font-family: var(--serif);
+  font-size: var(--fs-detail-h);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+}
+
+/* Ledes & body copy across sections */
+.section-outer-lede,
+.hero__lede {
+  font-family: var(--sans);
+  font-size: var(--fs-lede);
+  font-weight: 400;
+  line-height: 1.62;
+  color: var(--ink-soft);
+}
+.doc-card__summary,
+.doc-card--detail p:not(.doc-card__meta),
+.milestone--detail p,
+.app-detail__body p,
+.flow-tile p,
+.subcard p,
+.detail-list,
+.detail-list li {
+  font-family: var(--sans);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.6;
+}
+.doc-card__summary,
+.doc-card--detail p:not(.doc-card__meta),
+.milestone--detail p,
+.app-detail__body p,
+.flow-tile p,
+.subcard p,
+.detail-list {
+  color: var(--ink-soft);
+}
+
+/* 5. Responsive tablet & mobile tuning */
+@media (max-width: 1020px) {
+  .roadmap--compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .milestone--compact .milestone__year {
+    font-size: 23px;
+  }
+  .milestone--compact .badge {
+    font-size: 9px;
+    padding: 4px 7px;
+  }
+  .milestone--compact h3 {
+    font-size: 17px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 920px) {
+  .topbar__inner,
+  .page,
+  .footer__inner {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .model-viewer--detail {
+    height: 290px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --fs-kicker:    11px;
+    --fs-section-h: clamp(21px, 5.8vw, 26px);
+    --fs-box-h:     18.5px;
+    --fs-card-h:    17px;
+    --fs-detail-h:  19px;
+    --fs-lede:      14px;
+    --fs-body:      13.5px;
+  }
+  .topbar__inner,
+  .page,
+  .footer__inner {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .card--segment {
+    padding: 18px 14px;
+  }
+  .model-viewer--compact {
+    height: 280px;
+  }
+  .milestone--compact {
+    padding: 15px 14px 16px;
+  }
+  .milestone--compact .milestone__year {
+    font-size: 22px;
+  }
+  .milestone--compact .badge {
+    font-size: 9px;
+    padding: 3px 7px;
+  }
+  .milestone--compact h3 {
+    font-size: 16.5px;
+  }
+}
+
+/* Stack Vision cards to 1 column on standard/narrow phones so each stays cleanly one line */
+@media (max-width: 540px) {
+  .roadmap--compact {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .milestone--compact {
+    padding: 14px 16px 15px;
+  }
+  .milestone--compact .milestone__head-row {
+    margin-bottom: 6px;
+    min-height: 24px;
+  }
 }

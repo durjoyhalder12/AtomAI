@@ -232,7 +232,7 @@
       <div class="apps-grid apps-grid--sim-row">
         <article class="subcard app-preview-card app-preview-card--static app-preview-card--compact">
           <div class="model-viewer model-viewer--compact" role="img" aria-label="3D simulation: Photocatalyst Materials"
-               data-glb="{{ url_for('static', filename='models/AtomAI_Photocatalysis.glb') }}?v={{ app_version }}-g{{ glb_version }}" data-tilt="0.1" data-spin="0.3" data-fit="max" data-pad="1.03">
+               data-glb="{{ url_for('static', filename='models/AtomAI_Photocatalysis.glb') }}?v={{ app_version }}-g{{ glb_version }}" data-tilt="0.1" data-spin="0.3" data-fit="max" data-pad="1.03" data-skip-halos="1">
             {{ asset('app_photo', 'app', 'Photocatalyst Materials') }}
           </div>
           <h3>Photocatalyst Materials</h3>
@@ -268,37 +268,40 @@
             <svg viewBox="1.4 1.4 21.2 21.2" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2.15c-5.44 0-9.85 4.41-9.85 9.85s4.41 9.85 9.85 9.85 9.85-4.41 9.85-9.85S17.44 2.15 12 2.15Zm4.75 5.1-6.8 2.7-2.7 6.8 6.8-2.7 2.7-6.8ZM12 10.55a1.45 1.45 0 1 0 0 2.9 1.45 1.45 0 0 0 0-2.9Z"/></svg>
           </div>
           <div class="box-head__meta">
-            <p class="box-head__kicker box-head__kicker--amber">Roadmap &middot; 2026&ndash;2032</p>
+            <p class="box-head__kicker box-head__kicker--amber">Roadmap &middot; 2026&ndash;2036</p>
             <h3 class="box-head__title">Scaling Beyond the Lab</h3>
           </div>
         </div>
-        <a href="{{ url_for('vision_page') }}" class="btn btn--amber btn--inbox-tab box-head__btn" data-expand-transition="Vision & Roadmap" data-expand-sub="Loading 2026–2032 strategic milestones…" data-expand-accent="amber" data-return-section="vision">Read Full Roadmap &rarr;</a>
+        <a href="{{ url_for('vision_page') }}" class="btn btn--amber btn--inbox-tab box-head__btn" data-expand-transition="Vision & Roadmap" data-expand-sub="Loading 2026–2036 strategic milestones…" data-expand-accent="amber" data-return-section="vision">Read Full Roadmap &rarr;</a>
       </div>
       <div class="roadmap roadmap--compact" role="list">
         <article class="milestone milestone--compact milestone--done" role="listitem">
           <div class="milestone__head-row">
             <span class="milestone__year">2026</span>
-            <span class="badge badge--stable">Completed</span>
+            <span class="badge badge--stable">Phase 01 &middot; Completed</span>
           </div>
-          <h3>Platform Development</h3>
+          <h3>Proof of Concept</h3>
         </article>
         <article class="milestone milestone--compact" role="listitem">
           <div class="milestone__head-row">
-            <span class="milestone__year">2027</span>
+            <span class="milestone__year">2028</span>
+            <span class="badge badge--muted">Phase 02</span>
           </div>
-          <h3>Discovery Expansion</h3>
-        </article>
-        <article class="milestone milestone--compact" role="listitem">
-          <div class="milestone__head-row">
-            <span class="milestone__year">2029</span>
-          </div>
-          <h3>DFT &amp; Lab Validation</h3>
+          <h3>Multi-Family Expansion</h3>
         </article>
         <article class="milestone milestone--compact" role="listitem">
           <div class="milestone__head-row">
             <span class="milestone__year">2032</span>
+            <span class="badge badge--muted">Phase 03</span>
           </div>
-          <h3>Real-World Impact</h3>
+          <h3>Closed-Loop Discovery</h3>
+        </article>
+        <article class="milestone milestone--compact" role="listitem">
+          <div class="milestone__head-row">
+            <span class="milestone__year">2036</span>
+            <span class="badge badge--muted">Phase 04</span>
+          </div>
+          <h3>Global Deployment</h3>
         </article>
       </div>
     </div>
@@ -317,8 +320,8 @@
             <svg viewBox="1.8 1 20.4 22" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M5.625 1.5c-1.036 0-1.875.84-1.875 1.875v17.25c0 1.035.84 1.875 1.875 1.875h12.75c1.035 0 1.875-.84 1.875-1.875V12.75A3.75 3.75 0 0 0 16.5 9h-1.875a1.875 1.875 0 0 1-1.875-1.875V5.25A3.75 3.75 0 0 0 9 1.5H5.625ZM7.75 12a.85.85 0 0 0 0 1.7h8.5a.85.85 0 0 0 0-1.7h-8.5Zm0 3.75a.85.85 0 0 0 0 1.7h5.75a.85.85 0 0 0 0-1.7H7.75Z"/><path d="M12.971 1.816A5.23 5.23 0 0 1 14.25 5.25v1.875c0 .207.168.375.375.375H16.5a5.23 5.23 0 0 1 3.434 1.279 9.768 9.768 0 0 0-6.963-6.963Z" opacity="0.82"/></svg>
           </div>
           <div class="box-head__meta">
-            <p class="box-head__kicker box-head__kicker--sky">Resources &amp; Files</p>
-            <h3 class="box-head__title">Papers, Guides &amp; Supporting Files</h3>
+            <p class="box-head__kicker box-head__kicker--sky"><span class="brand-case">AtomAI</span> Repository</p>
+            <h3 class="box-head__title">Platform Overviews &amp; Spec Sheets</h3>
           </div>
         </div>
         <a href="{{ url_for('documents_page') }}" class="btn btn--sky btn--inbox-tab box-head__btn" data-expand-transition="All Necessary Documents" data-expand-sub="Loading AtomAI documents &amp; resources…" data-expand-accent="sky" data-return-section="documents">Open Documents &rarr;</a>

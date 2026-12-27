@@ -1,5 +1,5 @@
 """
-AtomAI — DPO Explorer (v85 — PythonAnywhere Editorial Edition)
+AtomAI — DPO Explorer (v89 — PythonAnywhere Editorial Edition)
 ==============================================================
 Flask web application for the AtomAI double-perovskite-oxide search engine,
 combining the v51/v52 Cloudflare server-side pagination/sorting API and
@@ -24,7 +24,7 @@ import pandas as pd
 from flask import Flask, Response, abort, jsonify, redirect, render_template, request, url_for
 from markupsafe import Markup, escape
 
-APP_VERSION = "v85"
+APP_VERSION = "v89"
 GLB_VERSION = "4"
 
 # Ensure 3D .glb models always get the proper glTF binary MIME type

@@ -9,7 +9,7 @@
 }
 
 /* ================================================================
-   AtomAI v85 — Editorial Design System (VocabPulse v67 Parity)
+   AtomAI v89 — Editorial Design System (VocabPulse v67 Parity)
    Typography: Newsreader (editorial headings/brand/formulas)
              + Plus Jakarta Sans (UI/tables/tabular KPIs)
    Layout:     1040px single-column card-on-canvas with 2.5px
@@ -5188,26 +5188,26 @@ body.is-home .card--team-strip {
 .video-module:-webkit-full-screen .vm-btn--play {
   width: 28px;
   height: 28px;
-  background: #6c96f0;
-  color: #0b0d10;
+  background: var(--cobalt);
+  color: #ffffff;
 }
 .video-module:fullscreen .vm-btn--play:hover:not(:disabled),
 .video-module:-webkit-full-screen .vm-btn--play:hover:not(:disabled) {
-  background: #83a7f4;
-  color: #0b0d10;
+  background: var(--cobalt-hover);
+  color: #ffffff;
 }
 .video-module:fullscreen .video-module__range,
 .video-module:-webkit-full-screen .video-module__range {
-  background: linear-gradient(to right, #6c96f0 0%, #6c96f0 var(--vm-pct, 0%), rgba(156, 163, 175, 0.30) var(--vm-pct, 0%), rgba(156, 163, 175, 0.30) 100%);
+  background: linear-gradient(to right, var(--cobalt) 0%, var(--cobalt) var(--vm-pct, 0%), rgba(156, 163, 175, 0.30) var(--vm-pct, 0%), rgba(156, 163, 175, 0.30) 100%);
 }
 .video-module:fullscreen .video-module__range::-webkit-slider-thumb,
 .video-module:-webkit-full-screen .video-module__range::-webkit-slider-thumb {
-  background: #6c96f0;
+  background: var(--cobalt-ink);
   border-color: #1f2227;
 }
 .video-module:fullscreen .video-module__range::-moz-range-thumb,
 .video-module:-webkit-full-screen .video-module__range::-moz-range-thumb {
-  background: #6c96f0;
+  background: var(--cobalt-ink);
   border-color: #1f2227;
 }
 .video-module:fullscreen .video-module__tooltip,
@@ -5220,34 +5220,34 @@ body.is-home .card--team-strip {
 .nav-tab[data-nav="compositions"] {
   --nav-accent: var(--teal);
   --nav-accent-rgb: var(--teal-rgb);
-  --nav-accent-2: #14b8a6;
+  --nav-accent-2: var(--teal-ink);
 }
 .nav-tab[data-nav="discovery"] {
   --nav-accent: var(--indigo);
   --nav-accent-rgb: var(--indigo-rgb);
-  --nav-accent-2: #a855f7;
+  --nav-accent-2: var(--indigo-ink);
 }
 .nav-tab[data-nav="applications"] {
   --nav-accent: var(--emerald);
   --nav-accent-rgb: var(--emerald-rgb);
-  --nav-accent-2: #22c55e;
+  --nav-accent-2: var(--emerald-ink);
 }
 .nav-tab[data-nav="vision"] {
   --nav-accent: var(--amber);
   --nav-accent-rgb: var(--amber-rgb);
-  --nav-accent-2: #f59e0b;
+  --nav-accent-2: var(--amber-ink);
 }
 .nav-tab[data-nav="team"] {
   --nav-accent: var(--plum);
   --nav-accent-rgb: var(--plum-rgb);
-  --nav-accent-2: #ec4899;
+  --nav-accent-2: var(--plum-ink);
 }
 
-:root[data-theme="dark"] .nav-tab[data-nav="compositions"] { --nav-accent-2: #5eead4; }
-:root[data-theme="dark"] .nav-tab[data-nav="discovery"]    { --nav-accent-2: #d8b4fe; }
-:root[data-theme="dark"] .nav-tab[data-nav="applications"] { --nav-accent-2: #86efac; }
-:root[data-theme="dark"] .nav-tab[data-nav="vision"]       { --nav-accent-2: #fcd34d; }
-:root[data-theme="dark"] .nav-tab[data-nav="team"]         { --nav-accent-2: #f9a8d4; }
+:root[data-theme="dark"] .nav-tab[data-nav="compositions"] { --nav-accent-2: var(--teal-ink); }
+:root[data-theme="dark"] .nav-tab[data-nav="discovery"]    { --nav-accent-2: var(--indigo-ink); }
+:root[data-theme="dark"] .nav-tab[data-nav="applications"] { --nav-accent-2: var(--emerald-ink); }
+:root[data-theme="dark"] .nav-tab[data-nav="vision"]       { --nav-accent-2: var(--amber-ink); }
+:root[data-theme="dark"] .nav-tab[data-nav="team"]         { --nav-accent-2: var(--plum-ink); }
 
 .nav-tab {
   padding: 0 12px 0 9px;
@@ -5549,10 +5549,10 @@ body.is-home .card--team-strip {
 .nav-tab[data-nav="documents"] {
   --nav-accent: var(--sky);
   --nav-accent-rgb: var(--sky-rgb);
-  --nav-accent-2: #0ea5e9;
+  --nav-accent-2: var(--sky-ink);
 }
 :root[data-theme="dark"] .nav-tab[data-nav="documents"] {
-  --nav-accent-2: #7dd3fc;
+  --nav-accent-2: var(--sky-ink);
 }
 
 /* 5. All Necessary Documents grid & cards (/ and /documents) */
@@ -7223,10 +7223,10 @@ html.is-page-leaving main.page {
 .video-module:-webkit-full-screen .video-module__range::-webkit-slider-runnable-track {
   background: linear-gradient(
     to right,
-    #6c96f0 0%,
-    #6c96f0 var(--vm-pct, 0%),
-    rgba(108, 150, 240, 0.32) var(--vm-pct, 0%),
-    rgba(108, 150, 240, 0.32) var(--vm-buf, 0%),
+    var(--cobalt) 0%,
+    var(--cobalt) var(--vm-pct, 0%),
+    rgba(var(--cobalt-rgb), 0.34) var(--vm-pct, 0%),
+    rgba(var(--cobalt-rgb), 0.34) var(--vm-buf, 0%),
     rgba(156, 163, 175, 0.30) var(--vm-buf, 0%),
     rgba(156, 163, 175, 0.30) 100%
   );
@@ -7235,15 +7235,15 @@ html.is-page-leaving main.page {
 .video-module:-webkit-full-screen .video-module__range::-moz-range-track {
   background: linear-gradient(
     to right,
-    rgba(108, 150, 240, 0.32) 0%,
-    rgba(108, 150, 240, 0.32) var(--vm-buf, 0%),
+    rgba(var(--cobalt-rgb), 0.34) 0%,
+    rgba(var(--cobalt-rgb), 0.34) var(--vm-buf, 0%),
     rgba(156, 163, 175, 0.30) var(--vm-buf, 0%),
     rgba(156, 163, 175, 0.30) 100%
   );
 }
 .video-module:fullscreen .video-module__range::-moz-range-progress,
 .video-module:-webkit-full-screen .video-module__range::-moz-range-progress {
-  background: #6c96f0;
+  background: var(--cobalt);
 }
 
 /* 2. Full maximum-fit sizing for the 3D application model boxes */
@@ -7865,5 +7865,1060 @@ body.has-active-overlay > footer.footer {
   .milestone--compact .milestone__head-row {
     margin-bottom: 6px;
     min-height: 24px;
+  }
+}
+
+
+/* ================================================================
+   AtomAI v86 Additions — Refined Mineral Editorial Palette,
+   Dimmer Non-Neon Night Mode (Backgrounds Unchanged), Unified
+   Section Shading, Strict AtomAI Casing & Uniform Interactivity
+   ================================================================ */
+
+/* 1. Strict AtomAI mixed-case protection everywhere */
+.brand-case,
+.brand__name {
+  text-transform: none !important;
+  font-variant: normal !important;
+  font-feature-settings: normal;
+}
+
+/* 2. Section Palette (Light Mode — sampled from reference 7-band layout, v88)
+      Existing backgrounds and neutral inks/borders remain unchanged. */
+:root {
+  --on-accent: #ffffff;
+  --tab-ink: #334155;
+  --tab-ink-active: #0f172a;
+
+  /* Section 1: Home (Hero) — Deep Navy Blue */
+  --cobalt: #1e4a7b;
+  --cobalt-hover: #173a61;
+  --cobalt-rgb: 30, 74, 123;
+  --cobalt-ink: #1e4a7b;
+  --cobalt-on: #ffffff;
+
+  /* Section 2: Search Compositions — Deep Forest Teal */
+  --teal: #165a53;
+  --teal-hover: #104540;
+  --teal-rgb: 22, 90, 83;
+  --teal-ink: #165a53;
+  --teal-on: #ffffff;
+
+  /* Section 3: Workflow — Deep Royal Indigo */
+  --indigo: #493977;
+  --indigo-hover: #392c5e;
+  --indigo-rgb: 73, 57, 119;
+  --indigo-ink: #493977;
+  --indigo-on: #ffffff;
+
+  /* Section 4: Applications — Deep Pine Green */
+  --emerald: #1a5936;
+  --emerald-hover: #134529;
+  --emerald-rgb: 26, 89, 54;
+  --emerald-ink: #1a5936;
+  --emerald-on: #ffffff;
+
+  /* Section 5: Vision — Warm Ochre Bronze (nudged slightly from #a36b2c for WCAG AA) */
+  --amber: #966024;
+  --amber-hover: #7a4d1c;
+  --amber-rgb: 150, 96, 36;
+  --amber-ink: #966024;
+  --amber-on: #ffffff;
+
+  /* Section 6: Documents — Charcoal Slate */
+  --sky: #394754;
+  --sky-hover: #2c3742;
+  --sky-rgb: 57, 71, 84;
+  --sky-ink: #394754;
+  --sky-on: #ffffff;
+
+  /* Section 7: Team — Deep Ocean Steel */
+  --plum: #1d5d80;
+  --plum-hover: #164965;
+  --plum-rgb: 29, 93, 128;
+  --plum-ink: #1d5d80;
+  --plum-on: #ffffff;
+
+  /* Harmonized semantic tones */
+  --ok: #1a5936;
+  --ok-rgb: 26, 89, 54;
+  --warn: #966024;
+  --warn-rgb: 150, 96, 36;
+  --bad: #963b3f;
+  --bad-rgb: 150, 59, 63;
+
+  /* Default section-scoped accent variables */
+  --sec-accent: var(--cobalt);
+  --sec-accent-hover: var(--cobalt-hover);
+  --sec-accent-rgb: var(--cobalt-rgb);
+  --sec-accent-ink: var(--cobalt-ink);
+  --sec-on-accent: var(--cobalt-on);
+}
+
+/* 3. Soft Light-Pastel Night Mode (v88 — Material 3 tone ~80 style)
+      Existing dark backgrounds remain unchanged. Each section uses a calm,
+      airy light shade of its own hue paired with deep same-hue dark ink
+      inside solid buttons and icon tiles. */
+:root[data-theme="dark"] {
+  --on-accent: #0d2542;
+  --tab-ink: #c5cdd8;
+  --tab-ink-active: #f1f5f9;
+
+  /* Section 1: Home (Hero) — Soft Periwinkle Blue */
+  --cobalt: #a8c7ec;
+  --cobalt-hover: #bed6f3;
+  --cobalt-rgb: 168, 199, 236;
+  --cobalt-ink: #a8c7ec;
+  --cobalt-on: #0d2542;
+
+  /* Section 2: Search Compositions — Soft Seafoam Teal */
+  --teal: #9fd8cf;
+  --teal-hover: #b7e3dc;
+  --teal-rgb: 159, 216, 207;
+  --teal-ink: #9fd8cf;
+  --teal-on: #0a2c28;
+
+  /* Section 3: Workflow — Soft Lavender */
+  --indigo: #c5b8eb;
+  --indigo-hover: #d4caf2;
+  --indigo-rgb: 197, 184, 235;
+  --indigo-ink: #c5b8eb;
+  --indigo-on: #221840;
+
+  /* Section 4: Applications — Soft Mint Sage */
+  --emerald: #a3d9b8;
+  --emerald-hover: #b9e4ca;
+  --emerald-rgb: 163, 217, 184;
+  --emerald-ink: #a3d9b8;
+  --emerald-on: #0c2d1b;
+
+  /* Section 5: Vision — Soft Apricot Sand */
+  --amber: #e8c49a;
+  --amber-hover: #f0d4b3;
+  --amber-rgb: 232, 196, 154;
+  --amber-ink: #e8c49a;
+  --amber-on: #362009;
+
+  /* Section 6: Documents — Soft Cool Silver */
+  --sky: #c3cdd7;
+  --sky-hover: #d4dce4;
+  --sky-rgb: 195, 205, 215;
+  --sky-ink: #c3cdd7;
+  --sky-on: #182028;
+
+  /* Section 7: Team — Soft Powder Sky */
+  --plum: #a3cfe6;
+  --plum-hover: #badcef;
+  --plum-rgb: 163, 207, 230;
+  --plum-ink: #a3cfe6;
+  --plum-on: #0c2a3b;
+
+  /* Harmonized soft pastel semantic tones */
+  --ok: #a3d9b8;
+  --ok-rgb: 163, 217, 184;
+  --warn: #f0cfa0;
+  --warn-rgb: 240, 207, 160;
+  --bad: #f2b2ae;
+  --bad-rgb: 242, 178, 174;
+
+  --tab-bg: rgba(var(--cobalt-rgb), 0.16);
+  --tab-bg-hover: rgba(var(--cobalt-rgb), 0.12);
+}
+
+/* 4. Section-Scoped Token Binding (Distinct Hue, Identical Recipe) */
+body[data-active-nav="top"],
+.topbar__nav[data-active-nav="top"],
+.card--cobalt-frame {
+  --sec-accent: var(--cobalt);
+  --sec-accent-hover: var(--cobalt-hover);
+  --sec-accent-rgb: var(--cobalt-rgb);
+  --sec-accent-ink: var(--cobalt-ink);
+  --card-accent: var(--cobalt);
+  --card-accent-rgb: var(--cobalt-rgb);
+}
+body[data-active-nav="compositions"],
+.topbar__nav[data-active-nav="compositions"],
+.nav-tab[data-nav="compositions"],
+.card--teal-frame {
+  --sec-accent: var(--teal);
+  --sec-accent-hover: var(--teal-hover);
+  --sec-accent-rgb: var(--teal-rgb);
+  --sec-accent-ink: var(--teal-ink);
+  --card-accent: var(--teal);
+  --card-accent-rgb: var(--teal-rgb);
+}
+body[data-active-nav="discovery"],
+.topbar__nav[data-active-nav="discovery"],
+.nav-tab[data-nav="discovery"],
+.card--indigo-frame {
+  --sec-accent: var(--indigo);
+  --sec-accent-hover: var(--indigo-hover);
+  --sec-accent-rgb: var(--indigo-rgb);
+  --sec-accent-ink: var(--indigo-ink);
+  --card-accent: var(--indigo);
+  --card-accent-rgb: var(--indigo-rgb);
+}
+body[data-active-nav="applications"],
+.topbar__nav[data-active-nav="applications"],
+.nav-tab[data-nav="applications"],
+.card--emerald-frame {
+  --sec-accent: var(--emerald);
+  --sec-accent-hover: var(--emerald-hover);
+  --sec-accent-rgb: var(--emerald-rgb);
+  --sec-accent-ink: var(--emerald-ink);
+  --card-accent: var(--emerald);
+  --card-accent-rgb: var(--emerald-rgb);
+}
+body[data-active-nav="vision"],
+.topbar__nav[data-active-nav="vision"],
+.nav-tab[data-nav="vision"],
+.card--amber-frame {
+  --sec-accent: var(--amber);
+  --sec-accent-hover: var(--amber-hover);
+  --sec-accent-rgb: var(--amber-rgb);
+  --sec-accent-ink: var(--amber-ink);
+  --card-accent: var(--amber);
+  --card-accent-rgb: var(--amber-rgb);
+}
+body[data-active-nav="documents"],
+.topbar__nav[data-active-nav="documents"],
+.nav-tab[data-nav="documents"],
+.card--sky-frame {
+  --sec-accent: var(--sky);
+  --sec-accent-hover: var(--sky-hover);
+  --sec-accent-rgb: var(--sky-rgb);
+  --sec-accent-ink: var(--sky-ink);
+  --card-accent: var(--sky);
+  --card-accent-rgb: var(--sky-rgb);
+}
+body[data-active-nav="team"],
+.topbar__nav[data-active-nav="team"],
+.nav-tab[data-nav="team"],
+.card--plum-frame {
+  --sec-accent: var(--plum);
+  --sec-accent-hover: var(--plum-hover);
+  --sec-accent-rgb: var(--plum-rgb);
+  --sec-accent-ink: var(--plum-ink);
+  --card-accent: var(--plum);
+  --card-accent-rgb: var(--plum-rgb);
+}
+
+/* 5. Topbar Brand, Tabs & Gliding Indicator — Exact Section Shade Match */
+.brand__name {
+  color: #16263d;
+}
+:root[data-theme="dark"] .brand__name {
+  color: #d6e2f0;
+}
+.theme-toggle {
+  color: var(--cobalt-ink);
+  background: rgba(var(--cobalt-rgb), 0.07);
+  border-color: rgba(var(--cobalt-rgb), 0.24);
+}
+:root[data-theme="dark"] .theme-toggle {
+  color: var(--amber-ink);
+  background: rgba(var(--amber-rgb), 0.14);
+  border-color: rgba(var(--amber-rgb), 0.30);
+}
+
+.topbar__nav[data-active-nav="top"]          { --nav-ind-accent: var(--cobalt);  --nav-ind-rgb: var(--cobalt-rgb); }
+.topbar__nav[data-active-nav="compositions"] { --nav-ind-accent: var(--teal);    --nav-ind-rgb: var(--teal-rgb); }
+.topbar__nav[data-active-nav="discovery"]    { --nav-ind-accent: var(--indigo);  --nav-ind-rgb: var(--indigo-rgb); }
+.topbar__nav[data-active-nav="applications"] { --nav-ind-accent: var(--emerald); --nav-ind-rgb: var(--emerald-rgb); }
+.topbar__nav[data-active-nav="vision"]       { --nav-ind-accent: var(--amber);   --nav-ind-rgb: var(--amber-rgb); }
+.topbar__nav[data-active-nav="documents"]    { --nav-ind-accent: var(--sky);     --nav-ind-rgb: var(--sky-rgb); }
+.topbar__nav[data-active-nav="team"]         { --nav-ind-accent: var(--plum);    --nav-ind-rgb: var(--plum-rgb); }
+
+@media (min-width: 921px) {
+  .nav-tab:hover {
+    background: rgba(var(--sec-accent-rgb), 0.08);
+    color: var(--sec-accent-ink);
+  }
+  :root[data-theme="dark"] .nav-tab:hover {
+    background: rgba(var(--sec-accent-rgb), 0.18);
+    color: var(--sec-accent-ink);
+  }
+  .nav-tab.active,
+  .nav-tab.active:hover,
+  .topbar__nav.has-indicator .nav-tab.active,
+  .topbar__nav.has-indicator .nav-tab.active:hover {
+    color: var(--sec-accent-ink);
+  }
+  .nav-indicator {
+    background: rgba(var(--nav-ind-rgb, var(--cobalt-rgb)), 0.09);
+    box-shadow:
+      inset 0 0 0 1px rgba(var(--nav-ind-rgb, var(--cobalt-rgb)), 0.22),
+      inset 0 -2.5px 0 var(--nav-ind-accent, var(--cobalt));
+  }
+  :root[data-theme="dark"] .nav-indicator {
+    background: rgba(var(--nav-ind-rgb, var(--cobalt-rgb)), 0.20);
+    box-shadow:
+      inset 0 0 0 1px rgba(var(--nav-ind-rgb, var(--cobalt-rgb)), 0.36),
+      inset 0 -2.5px 0 var(--nav-ind-accent, var(--cobalt));
+  }
+}
+
+@media (max-width: 920px) {
+  .nav-tab.active {
+    color: var(--sec-accent-ink);
+    background: rgba(var(--sec-accent-rgb), 0.10);
+    box-shadow: inset 3px 0 0 var(--sec-accent);
+  }
+  :root[data-theme="dark"] .nav-tab.active {
+    color: var(--sec-accent-ink);
+    background: rgba(var(--sec-accent-rgb), 0.20);
+    box-shadow: inset 3px 0 0 var(--sec-accent);
+  }
+}
+
+/* 6. Crisp White Ink on All Solid Accent Buttons & Icon Tiles (Light & Dark) */
+.btn--cobalt,
+.btn--teal,
+.btn--indigo,
+.btn--emerald,
+.btn--amber,
+.btn--sky,
+.btn--plum,
+:root[data-theme="dark"] .btn--cobalt,
+:root[data-theme="dark"] .btn--teal,
+:root[data-theme="dark"] .btn--indigo,
+:root[data-theme="dark"] .btn--emerald,
+:root[data-theme="dark"] .btn--amber,
+:root[data-theme="dark"] .btn--sky,
+:root[data-theme="dark"] .btn--plum,
+.box-head__icon,
+.gateway-icon-tile,
+.gateway-badge,
+.doc-card__ico,
+.doc-reader__ico,
+:root[data-theme="dark"] .box-head__icon,
+:root[data-theme="dark"] .gateway-icon-tile,
+:root[data-theme="dark"] .gateway-badge,
+:root[data-theme="dark"] .doc-card__ico,
+:root[data-theme="dark"] .doc-reader__ico,
+:root[data-theme="dark"] .video-module__overlay-btn,
+:root[data-theme="dark"] .vm-btn--play {
+  color: #ffffff;
+}
+
+/* Explicit hover tokens for indigo & plum (no filter: brightness) */
+.btn--indigo:hover:not(:disabled) {
+  background: var(--indigo-hover);
+  border-color: var(--indigo-hover);
+  filter: none;
+  transform: translateY(-1px);
+}
+.btn--plum:hover:not(:disabled) {
+  background: var(--plum-hover);
+  border-color: var(--plum-hover);
+  filter: none;
+  transform: translateY(-1px);
+}
+.btn--cobalt:hover:not(:disabled) {
+  background: var(--cobalt-hover);
+  border-color: var(--cobalt-hover);
+  transform: translateY(-1px);
+}
+.btn--teal:hover:not(:disabled) {
+  background: var(--teal-hover);
+  border-color: var(--teal-hover);
+  transform: translateY(-1px);
+}
+.btn--emerald:hover:not(:disabled) {
+  background: var(--emerald-hover);
+  border-color: var(--emerald-hover);
+  transform: translateY(-1px);
+}
+.btn--amber:hover:not(:disabled) {
+  background: var(--amber-hover);
+  border-color: var(--amber-hover);
+  transform: translateY(-1px);
+}
+.btn--sky:hover:not(:disabled) {
+  background: var(--sky-hover);
+  border-color: var(--sky-hover);
+  transform: translateY(-1px);
+}
+
+/* Back-to-Home buttons inherit the active detail page's section accent */
+.btn--back {
+  background: var(--sec-accent) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--sec-accent) !important;
+  box-shadow: 0 2px 6px rgba(var(--sec-accent-rgb), 0.22);
+}
+.btn--back:hover:not(:disabled) {
+  background: var(--sec-accent-hover) !important;
+  border-color: var(--sec-accent-hover) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(var(--sec-accent-rgb), 0.28);
+}
+:root[data-theme="dark"] .btn--back {
+  color: #ffffff !important;
+  box-shadow: none;
+}
+
+/* Softer icon tile shadows in dark mode */
+:root[data-theme="dark"] .box-head__icon,
+:root[data-theme="dark"] .gateway-icon-tile,
+:root[data-theme="dark"] .gateway-badge,
+:root[data-theme="dark"] .doc-card__ico {
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* 7. Accessible Accent Ink for Kickers, Tags, Years, Badges & Inner Accents */
+.segment-tag--cobalt,  .box-head__kicker--cobalt  { color: var(--cobalt-ink); }
+.segment-tag--teal,    .box-head__kicker--teal    { color: var(--teal-ink); }
+.segment-tag--indigo,  .box-head__kicker--indigo  { color: var(--indigo-ink); }
+.segment-tag--emerald, .box-head__kicker--emerald { color: var(--emerald-ink); }
+.segment-tag--amber,   .box-head__kicker--amber   { color: var(--amber-ink); }
+.segment-tag--sky,     .box-head__kicker--sky     { color: var(--sky-ink); }
+.segment-tag--plum,    .box-head__kicker--plum    { color: var(--plum-ink); }
+
+.hero__content .eyebrow { color: var(--cobalt-ink); }
+.gateway-kicker { color: var(--teal-ink); }
+.info-bar__icon--teal { color: var(--teal-ink); }
+.info-bar__icon--emerald { color: var(--emerald-ink); }
+.card--plum-frame .eyebrow { color: var(--plum-ink); }
+.funnel-step--accent .funnel-step__num { color: var(--indigo-ink); }
+.pt-kicker { color: var(--pt-accent-ink, var(--pt-accent)); }
+
+:root[data-pt-accent="cobalt"]  { --pt-accent: var(--cobalt);  --pt-accent-ink: var(--cobalt-ink);  --pt-accent-soft: rgba(var(--cobalt-rgb), 0.16); }
+:root[data-pt-accent="teal"]    { --pt-accent: var(--teal);    --pt-accent-ink: var(--teal-ink);    --pt-accent-soft: rgba(var(--teal-rgb), 0.16); }
+:root[data-pt-accent="indigo"]  { --pt-accent: var(--indigo);  --pt-accent-ink: var(--indigo-ink);  --pt-accent-soft: rgba(var(--indigo-rgb), 0.16); }
+:root[data-pt-accent="emerald"] { --pt-accent: var(--emerald); --pt-accent-ink: var(--emerald-ink); --pt-accent-soft: rgba(var(--emerald-rgb), 0.16); }
+:root[data-pt-accent="amber"]   { --pt-accent: var(--amber);   --pt-accent-ink: var(--amber-ink);   --pt-accent-soft: rgba(var(--amber-rgb), 0.16); }
+:root[data-pt-accent="sky"]     { --pt-accent: var(--sky);     --pt-accent-ink: var(--sky-ink);     --pt-accent-soft: rgba(var(--sky-rgb), 0.16); }
+:root[data-pt-accent="plum"]    { --pt-accent: var(--plum);    --pt-accent-ink: var(--plum-ink);    --pt-accent-soft: rgba(var(--plum-rgb), 0.16); }
+
+.badge--sky   { color: var(--sky-ink);    border-color: rgba(var(--sky-rgb), 0.34);    background: rgba(var(--sky-rgb), 0.10); }
+.badge--plum  { color: var(--plum-ink);   border-color: rgba(var(--plum-rgb), 0.36);   background: rgba(var(--plum-rgb), 0.10); }
+.badge--known { color: var(--cobalt-ink); border-color: rgba(var(--cobalt-rgb), 0.34); background: rgba(var(--cobalt-rgb), 0.10); }
+:root[data-theme="dark"] .badge--sky   { background: rgba(var(--sky-rgb), 0.18);    border-color: rgba(var(--sky-rgb), 0.42); }
+:root[data-theme="dark"] .badge--plum  { background: rgba(var(--plum-rgb), 0.18);   border-color: rgba(var(--plum-rgb), 0.42); }
+:root[data-theme="dark"] .badge--known { background: rgba(var(--cobalt-rgb), 0.18); border-color: rgba(var(--cobalt-rgb), 0.42); }
+
+/* Keep Vision 2026 card aligned with the Vision amber section shade;
+   only the "Phase 01 · Completed" pill badge retains semantic --ok green. */
+.milestone__year,
+.milestone--done .milestone__year {
+  color: var(--amber-ink) !important;
+}
+.card--amber-frame .milestone--done {
+  border-color: rgba(var(--amber-rgb), 0.34) !important;
+  background: var(--surface-inset) !important;
+}
+:root[data-theme="dark"] .card--amber-frame .milestone--done {
+  border-color: rgba(var(--amber-rgb), 0.38) !important;
+  background: var(--surface-inset) !important;
+}
+
+/* Segmented controls & jump pills inherit their section shade */
+.card--teal-frame .seg-btn.is-active,
+.card--teal-frame .seg-item input:checked + span {
+  color: var(--teal-ink);
+  border-color: rgba(var(--teal-rgb), 0.36);
+  background: rgba(var(--teal-rgb), 0.08);
+}
+:root[data-theme="dark"] .card--teal-frame .seg-btn.is-active,
+:root[data-theme="dark"] .card--teal-frame .seg-item input:checked + span {
+  background: rgba(var(--teal-rgb), 0.18);
+  border-color: rgba(var(--teal-rgb), 0.46);
+}
+.jump-pill:hover:not(.jump-pill--disabled) {
+  border-color: rgba(var(--sec-accent-rgb), 0.55);
+  color: var(--sec-accent-ink);
+  background: rgba(var(--sec-accent-rgb), 0.07);
+}
+:root[data-theme="dark"] .jump-pill:hover:not(.jump-pill--disabled) {
+  background: rgba(var(--sec-accent-rgb), 0.16);
+}
+
+/* Input focus rings inherit section shade */
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--sec-accent);
+  box-shadow: 0 0 0 3px rgba(var(--sec-accent-rgb), 0.18);
+}
+
+/* 8. Outer Section Cards — Identical Subtle Tint & Frame Recipe */
+.card--cobalt-frame,
+.card--teal-frame,
+.card--indigo-frame,
+.card--emerald-frame,
+.card--amber-frame,
+.card--sky-frame,
+.card--plum-frame {
+  border-radius: 12px;
+  border: 1px solid rgba(var(--sec-accent-rgb), 0.22);
+  border-top: 3px solid var(--sec-accent);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.03);
+  transition:
+    transform 0.22s var(--ease),
+    border-color 0.22s var(--ease),
+    box-shadow 0.22s var(--ease);
+}
+:root[data-theme="dark"] .card--cobalt-frame,
+:root[data-theme="dark"] .card--teal-frame,
+:root[data-theme="dark"] .card--indigo-frame,
+:root[data-theme="dark"] .card--emerald-frame,
+:root[data-theme="dark"] .card--amber-frame,
+:root[data-theme="dark"] .card--sky-frame,
+:root[data-theme="dark"] .card--plum-frame {
+  border-color: rgba(var(--sec-accent-rgb), 0.30);
+  border-top-color: var(--sec-accent);
+  box-shadow: none;
+}
+
+/* Scope outer card hover lift to fine pointers (no sticky hover on touch) */
+@media (hover: hover) and (pointer: fine) {
+  .card--cobalt-frame:hover,
+  .card--teal-frame:hover,
+  .card--indigo-frame:hover,
+  .card--emerald-frame:hover,
+  .card--amber-frame:hover,
+  .card--sky-frame:hover,
+  .card--plum-frame:hover {
+    transform: translateY(-2px);
+    border-color: rgba(var(--sec-accent-rgb), 0.62);
+    border-top-color: var(--sec-accent);
+    box-shadow: 0 10px 26px rgba(var(--sec-accent-rgb), 0.09);
+  }
+  :root[data-theme="dark"] .card--cobalt-frame:hover,
+  :root[data-theme="dark"] .card--teal-frame:hover,
+  :root[data-theme="dark"] .card--indigo-frame:hover,
+  :root[data-theme="dark"] .card--emerald-frame:hover,
+  :root[data-theme="dark"] .card--amber-frame:hover,
+  :root[data-theme="dark"] .card--sky-frame:hover,
+  :root[data-theme="dark"] .card--plum-frame:hover {
+    border-color: rgba(var(--sec-accent-rgb), 0.68);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52);
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .card--cobalt-frame:hover,
+  .card--teal-frame:hover,
+  .card--indigo-frame:hover,
+  .card--emerald-frame:hover,
+  .card--amber-frame:hover,
+  .card--sky-frame:hover,
+  .card--plum-frame:hover {
+    transform: none;
+  }
+}
+
+/* 9. Uniform Interactive Behavior Across All Inner Content Blocks */
+a.app-preview-card,
+a.milestone--compact,
+a.flow-tile,
+a.gateway-box,
+a.doc-card--mini {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+.app-preview-card .model-viewer canvas {
+  pointer-events: none;
+}
+
+.gateway-box,
+.flow-tile,
+.app-preview-card,
+.milestone--compact,
+.doc-card,
+.doc-card--live,
+.doc-card--mini,
+.kpi,
+.team-thumb,
+.fig-card,
+.person,
+.family-item--current {
+  background: var(--surface-inset);
+  border: 1px solid rgba(var(--sec-accent-rgb), 0.20);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.02);
+  transition:
+    transform 0.22s var(--ease),
+    border-color 0.22s var(--ease),
+    background-color 0.22s var(--ease),
+    box-shadow 0.22s var(--ease);
+}
+:root[data-theme="dark"] .gateway-box,
+:root[data-theme="dark"] .flow-tile,
+:root[data-theme="dark"] .app-preview-card,
+:root[data-theme="dark"] .milestone--compact,
+:root[data-theme="dark"] .doc-card,
+:root[data-theme="dark"] .doc-card--live,
+:root[data-theme="dark"] .doc-card--mini,
+:root[data-theme="dark"] .kpi,
+:root[data-theme="dark"] .team-thumb,
+:root[data-theme="dark"] .fig-card,
+:root[data-theme="dark"] .person {
+  background: var(--surface-inset);
+  border-color: rgba(var(--sec-accent-rgb), 0.24);
+  box-shadow: none;
+}
+
+/* Reset static override on clickable Applications cards */
+a.app-preview-card--compact {
+  cursor: pointer;
+}
+
+/* Uniform hover lift + section-tinted border/surface/shadow (fine pointer only) */
+@media (hover: hover) and (pointer: fine) {
+  .gateway-box:hover,
+  .flow-tile:hover,
+  .app-preview-card:hover,
+  .milestone--compact:hover,
+  .doc-card:hover,
+  .doc-card--live:hover,
+  .doc-card--mini:hover,
+  .kpi:hover,
+  .team-thumb:hover,
+  .fig-card:hover,
+  .person:hover {
+    transform: translateY(-2px);
+    border-color: rgba(var(--sec-accent-rgb), 0.58) !important;
+    background: var(--surface-hover) !important;
+    box-shadow: 0 8px 20px rgba(var(--sec-accent-rgb), 0.10);
+  }
+  :root[data-theme="dark"] .gateway-box:hover,
+  :root[data-theme="dark"] .flow-tile:hover,
+  :root[data-theme="dark"] .app-preview-card:hover,
+  :root[data-theme="dark"] .milestone--compact:hover,
+  :root[data-theme="dark"] .doc-card:hover,
+  :root[data-theme="dark"] .doc-card--live:hover,
+  :root[data-theme="dark"] .doc-card--mini:hover,
+  :root[data-theme="dark"] .kpi:hover,
+  :root[data-theme="dark"] .team-thumb:hover,
+  :root[data-theme="dark"] .fig-card:hover,
+  :root[data-theme="dark"] .person:hover {
+    border-color: rgba(var(--sec-accent-rgb), 0.66) !important;
+    background: var(--surface-hover) !important;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+  }
+}
+
+/* Prevent sticky hover lift on touch devices */
+@media (hover: none), (pointer: coarse) {
+  .gateway-box:hover,
+  .flow-tile:hover,
+  .app-preview-card:hover,
+  .milestone--compact:hover,
+  .doc-card:hover,
+  .doc-card--live:hover,
+  .doc-card--mini:hover,
+  .kpi:hover,
+  .team-thumb:hover,
+  .fig-card:hover,
+  .person:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+/* Uniform active press feedback */
+.gateway-box:active,
+.flow-tile:active,
+a.app-preview-card:active,
+a.milestone--compact:active,
+a.doc-card--mini:active,
+.team-thumb:active {
+  transform: translateY(0) scale(0.99);
+}
+
+/* Uniform 2px section-colored keyboard focus-visible ring */
+.gateway-box:focus-visible,
+.flow-tile:focus-visible,
+.app-preview-card:focus-visible,
+.milestone--compact:focus-visible,
+.doc-card:focus-visible,
+.doc-card--mini:focus-visible,
+.team-thumb:focus-visible,
+.nav-tab:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--sec-accent-ink);
+  outline-offset: 2px;
+}
+
+/* Keep Applications card's subtle 3D model scale consistent */
+@media (hover: hover) and (pointer: fine) {
+  .app-preview-card:hover .model-viewer {
+    transform: scale(1.015);
+  }
+}
+
+/* Keep Materials Families active item tinted with teal */
+.family-item--current {
+  border-color: rgba(var(--teal-rgb), 0.36);
+  background: rgba(var(--teal-rgb), 0.07);
+}
+:root[data-theme="dark"] .family-item--current {
+  border-color: rgba(var(--teal-rgb), 0.44);
+  background: rgba(var(--teal-rgb), 0.14);
+}
+
+/* Subtle dark-mode outline button borders tinted to section */
+:root[data-theme="dark"] .btn--outline {
+  border-color: rgba(var(--sec-accent-rgb), 0.36);
+}
+:root[data-theme="dark"] .btn--outline:hover:not(:disabled) {
+  border-color: rgba(var(--sec-accent-rgb), 0.65);
+  background: rgba(var(--sec-accent-rgb), 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card--cobalt-frame,
+  .card--teal-frame,
+  .card--indigo-frame,
+  .card--emerald-frame,
+  .card--amber-frame,
+  .card--sky-frame,
+  .card--plum-frame,
+  .gateway-box,
+  .flow-tile,
+  .app-preview-card,
+  .milestone--compact,
+  .doc-card,
+  .doc-card--live,
+  .doc-card--mini,
+  .kpi,
+  .team-thumb,
+  .fig-card,
+  .person {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+
+/* ================================================================
+   AtomAI v88 Additions — Deep Same-Hue Dark-Mode On-Accent Ink,
+   Soft Pastel Active Pills, & Fullscreen Video Parity
+   ================================================================ */
+
+/* Bind --sec-on-accent per section */
+body[data-active-nav="top"],          .card--cobalt-frame  { --sec-on-accent: var(--cobalt-on); }
+body[data-active-nav="compositions"], .card--teal-frame    { --sec-on-accent: var(--teal-on); }
+body[data-active-nav="discovery"],    .card--indigo-frame  { --sec-on-accent: var(--indigo-on); }
+body[data-active-nav="applications"], .card--emerald-frame { --sec-on-accent: var(--emerald-on); }
+body[data-active-nav="vision"],       .card--amber-frame   { --sec-on-accent: var(--amber-on); }
+body[data-active-nav="documents"],    .card--sky-frame     { --sec-on-accent: var(--sky-on); }
+body[data-active-nav="team"],         .card--plum-frame    { --sec-on-accent: var(--plum-on); }
+
+/* Dark mode: deep same-hue dark text/icons on soft light-pastel solid fills */
+:root[data-theme="dark"] .btn--cobalt  { color: var(--cobalt-on); }
+:root[data-theme="dark"] .btn--teal    { color: var(--teal-on); }
+:root[data-theme="dark"] .btn--indigo  { color: var(--indigo-on); }
+:root[data-theme="dark"] .btn--emerald { color: var(--emerald-on); }
+:root[data-theme="dark"] .btn--amber   { color: var(--amber-on); }
+:root[data-theme="dark"] .btn--sky     { color: var(--sky-on); }
+:root[data-theme="dark"] .btn--plum    { color: var(--plum-on); }
+
+:root[data-theme="dark"] .btn--back {
+  color: var(--sec-on-accent) !important;
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .box-head__icon--cobalt  { color: var(--cobalt-on); }
+:root[data-theme="dark"] .box-head__icon--teal,
+:root[data-theme="dark"] .gateway-icon-tile,
+:root[data-theme="dark"] .gateway-badge--teal,
+:root[data-theme="dark"] .gateway-badge--green    { color: var(--teal-on); }
+:root[data-theme="dark"] .gateway-badge--blue     { color: var(--cobalt-on); }
+:root[data-theme="dark"] .box-head__icon--indigo  { color: var(--indigo-on); }
+:root[data-theme="dark"] .box-head__icon--emerald { color: var(--emerald-on); }
+:root[data-theme="dark"] .box-head__icon--amber   { color: var(--amber-on); }
+:root[data-theme="dark"] .box-head__icon--sky,
+:root[data-theme="dark"] .doc-card__ico,
+:root[data-theme="dark"] .doc-reader__ico         { color: var(--sky-on); }
+:root[data-theme="dark"] .box-head__icon--plum    { color: var(--plum-on); }
+
+:root[data-theme="dark"] .video-module__overlay-btn,
+:root[data-theme="dark"] .vm-btn--play {
+  color: var(--cobalt-on);
+}
+
+/* Clean, calm pastel tile sheen in dark mode */
+:root[data-theme="dark"] .box-head__icon,
+:root[data-theme="dark"] .gateway-icon-tile,
+:root[data-theme="dark"] .gateway-badge,
+:root[data-theme="dark"] .doc-card__ico,
+:root[data-theme="dark"] .doc-reader__ico {
+  background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.24) 0%, rgba(0, 0, 0, 0.04) 100%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* Soft tinted active nav indicator & hover pill in dark mode */
+@media (min-width: 921px) {
+  :root[data-theme="dark"] .nav-tab:hover {
+    background: rgba(var(--sec-accent-rgb), 0.14);
+    color: var(--sec-accent-ink);
+  }
+  :root[data-theme="dark"] .nav-indicator {
+    background: rgba(var(--nav-ind-rgb, var(--cobalt-rgb)), 0.17);
+    box-shadow:
+      inset 0 0 0 1px rgba(var(--nav-ind-rgb, var(--cobalt-rgb)), 0.30),
+      inset 0 -2.5px 0 var(--nav-ind-accent, var(--cobalt));
+  }
+}
+@media (max-width: 920px) {
+  :root[data-theme="dark"] .nav-tab.active {
+    background: rgba(var(--sec-accent-rgb), 0.17);
+    color: var(--sec-accent-ink);
+    box-shadow: inset 3px 0 0 var(--sec-accent);
+  }
+}
+
+/* Balanced, refined pastel card frames in dark mode */
+:root[data-theme="dark"] .card--cobalt-frame,
+:root[data-theme="dark"] .card--teal-frame,
+:root[data-theme="dark"] .card--indigo-frame,
+:root[data-theme="dark"] .card--emerald-frame,
+:root[data-theme="dark"] .card--amber-frame,
+:root[data-theme="dark"] .card--sky-frame,
+:root[data-theme="dark"] .card--plum-frame {
+  border-color: rgba(var(--sec-accent-rgb), 0.22);
+  border-top-color: rgba(var(--sec-accent-rgb), 0.78);
+}
+@media (hover: hover) and (pointer: fine) {
+  :root[data-theme="dark"] .card--cobalt-frame:hover,
+  :root[data-theme="dark"] .card--teal-frame:hover,
+  :root[data-theme="dark"] .card--indigo-frame:hover,
+  :root[data-theme="dark"] .card--emerald-frame:hover,
+  :root[data-theme="dark"] .card--amber-frame:hover,
+  :root[data-theme="dark"] .card--sky-frame:hover,
+  :root[data-theme="dark"] .card--plum-frame:hover {
+    border-color: rgba(var(--sec-accent-rgb), 0.56);
+    border-top-color: var(--sec-accent);
+  }
+}
+
+/* Dark-mode inner subcards & outline buttons with soft pastel border balance */
+:root[data-theme="dark"] .gateway-box,
+:root[data-theme="dark"] .flow-tile,
+:root[data-theme="dark"] .app-preview-card,
+:root[data-theme="dark"] .milestone--compact,
+:root[data-theme="dark"] .doc-card,
+:root[data-theme="dark"] .doc-card--live,
+:root[data-theme="dark"] .doc-card--mini,
+:root[data-theme="dark"] .kpi,
+:root[data-theme="dark"] .team-thumb,
+:root[data-theme="dark"] .fig-card,
+:root[data-theme="dark"] .person {
+  border-color: rgba(var(--sec-accent-rgb), 0.18);
+}
+:root[data-theme="dark"] .btn--outline {
+  border-color: rgba(var(--sec-accent-rgb), 0.30);
+}
+:root[data-theme="dark"] .btn--outline:hover:not(:disabled) {
+  border-color: rgba(var(--sec-accent-rgb), 0.58);
+  background: rgba(var(--sec-accent-rgb), 0.10);
+}
+
+/* Fullscreen video dock (always sits on a dark #24272c dock) */
+.video-module:fullscreen .vm-btn--play,
+.video-module:-webkit-full-screen .vm-btn--play {
+  background: #a8c7ec;
+  color: #0d2542;
+}
+.video-module:fullscreen .vm-btn--play:hover:not(:disabled),
+.video-module:-webkit-full-screen .vm-btn--play:hover:not(:disabled) {
+  background: #bed6f3;
+  color: #0d2542;
+}
+.video-module:fullscreen .video-module__range::-webkit-slider-runnable-track,
+.video-module:-webkit-full-screen .video-module__range::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    to right,
+    #a8c7ec 0%,
+    #a8c7ec var(--vm-pct, 0%),
+    rgba(168, 199, 236, 0.30) var(--vm-pct, 0%),
+    rgba(168, 199, 236, 0.30) var(--vm-buf, 0%),
+    rgba(156, 163, 175, 0.28) var(--vm-buf, 0%),
+    rgba(156, 163, 175, 0.28) 100%
+  );
+}
+.video-module:fullscreen .video-module__range::-moz-range-progress,
+.video-module:-webkit-full-screen .video-module__range::-moz-range-progress {
+  background: #a8c7ec;
+}
+.video-module:fullscreen .video-module__range::-webkit-slider-thumb,
+.video-module:-webkit-full-screen .video-module__range::-webkit-slider-thumb,
+.video-module:fullscreen .video-module__range::-moz-range-thumb,
+.video-module:-webkit-full-screen .video-module__range::-moz-range-thumb {
+  background: #bed6f3;
+  border-color: #1f2227;
+}
+
+
+/* ================================================================
+   AtomAI v89 Additions — Individually Calibrated Filled Icon Boxes
+   (Keep Filled Aesthetic, Lighter Weight, Consistent Optical Margin)
+   ================================================================ */
+
+.box-head__icon svg,
+.gateway-icon-tile svg,
+.gateway-badge svg,
+.doc-card__ico svg,
+.doc-reader__ico svg,
+.video-module__badge svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* 1. Section Header Filled Tiles (50x50 desktop; 42x42 mobile) */
+.box-head__icon,
+.gateway-icon-tile {
+  width: 50px;
+  height: 50px;
+  border-radius: 13px;
+  box-shadow: 0 4px 12px rgba(var(--sec-accent-rgb), 0.22);
+}
+.gateway-icon-tile svg,
+.box-head__icon--indigo svg,
+.box-head__icon--plum svg {
+  width: 30px;
+  height: 30px;
+}
+.box-head__icon--amber svg {
+  width: 29px;
+  height: 29px;
+}
+.box-head__icon--emerald svg,
+.box-head__icon--sky svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* 2. Search Mode Filled Badges (40x40 desktop; 38x38 mobile) */
+.gateway-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(var(--sec-accent-rgb), 0.18);
+}
+.gateway-badge svg {
+  width: 25px;
+  height: 25px;
+}
+
+/* 3. Document Card Filled Icons (42x42 desktop; 38x38 mobile) */
+.doc-card__ico {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  box-shadow: 0 3px 8px rgba(var(--sky-rgb), 0.18);
+}
+.doc-card__ico svg {
+  width: 24px;
+  height: 24px;
+}
+.doc-card__ico svg.ico--book {
+  width: 25px;
+  height: 25px;
+}
+
+/* 4. PDF Reader Header Filled Icon (36x36 desktop; 30x30 mobile) */
+.doc-reader__ico {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+}
+.doc-reader__ico svg {
+  width: 21px;
+  height: 21px;
+}
+
+/* 5. Video Module Badges & Play/Pause Controls */
+.video-module__badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+}
+.video-module__badge svg {
+  width: 16px;
+  height: 16px;
+  margin-left: 1px;
+}
+.video-module__overlay-btn svg {
+  width: 27px;
+  height: 27px;
+}
+.vm-btn--play svg {
+  width: 13px;
+  height: 13px;
+}
+.video-module:fullscreen .vm-btn--play svg,
+.video-module:-webkit-full-screen .vm-btn--play svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* 6. Inline Info-Bar & Button Icons */
+.info-bar__icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* 7. Keep dark-mode tile shadows subtle & crisp */
+:root[data-theme="dark"] .box-head__icon,
+:root[data-theme="dark"] .gateway-icon-tile,
+:root[data-theme="dark"] .gateway-badge,
+:root[data-theme="dark"] .doc-card__ico,
+:root[data-theme="dark"] .doc-reader__ico {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.34);
+}
+
+/* 8. Mobile Responsive Proportions (<= 640px) */
+@media (max-width: 640px) {
+  .box-head__icon,
+  .gateway-icon-tile {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+  }
+  .gateway-icon-tile svg,
+  .box-head__icon--indigo svg,
+  .box-head__icon--plum svg,
+  .box-head__icon--amber svg {
+    width: 25px;
+    height: 25px;
+  }
+  .box-head__icon--emerald svg,
+  .box-head__icon--sky svg {
+    width: 23px;
+    height: 23px;
+  }
+  .gateway-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+  .gateway-badge svg {
+    width: 23px;
+    height: 23px;
+  }
+  .doc-card__ico {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+  .doc-card__ico svg {
+    width: 21px;
+    height: 21px;
+  }
+  .doc-card__ico svg.ico--book {
+    width: 22px;
+    height: 22px;
+  }
+  .doc-reader__ico {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+  }
+  .doc-reader__ico svg {
+    width: 17px;
+    height: 17px;
   }
 }

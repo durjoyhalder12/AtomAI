@@ -10,7 +10,7 @@
       <span class="segment-tag segment-tag--indigo">Discovery Workflow</span>
       <h1 class="section-outer-title">Discover Beyond Existing Materials</h1>
       <p class="section-outer-lede justify-text">
-        A complete vertical walkthrough of the AtomAI discovery pipeline &mdash; from machine-learning model training and 67-element dataset curation through interactive browser screening and candidate validation. Click any scientific figure to inspect it in full resolution.
+        A complete vertical walkthrough of the <span class="brand-case">AtomAI</span> discovery pipeline &mdash; from machine-learning model training and 67-element dataset curation through interactive browser screening and candidate validation. Click any scientific figure to inspect it in full resolution.
       </p>
     </div>
 
@@ -37,7 +37,7 @@
           </div>
 
           <p class="justify-text">
-            AtomAI applies a three-stage <strong>XGBoost</strong> machine-learning pipeline to screen hypothetical double perovskite oxide (AA&#x2032;BB&#x2032;O<sub>6</sub>) compositions prior to costly quantum-mechanical simulations or laboratory synthesis. Models are trained on a <strong>90% train / 10% test</strong> split of the labeled dataset (<em>D<sub>t</sub></em> = 4,953 compounds; 497 held-out test samples), incorporating dataset balancing (majority-class dropping and minority-class weighting), systematic feature selection via <strong>Recursive Feature Elimination (RFE)</strong> and <strong>Forward Feature Selection (FFS)</strong>, and <strong>Precision&ndash;Recall (PR) curve threshold optimization</strong> (decision threshold = 0.70) to prioritize high-confidence candidates.
+            <span class="brand-case">AtomAI</span> applies a three-stage <strong>XGBoost</strong> machine-learning pipeline to screen hypothetical double perovskite oxide (AA&#x2032;BB&#x2032;O<sub>6</sub>) compositions prior to costly quantum-mechanical simulations or laboratory synthesis. Models are trained on a <strong>90% train / 10% test</strong> split of the labeled dataset (<em>D<sub>t</sub></em> = 4,953 compounds; 497 held-out test samples), incorporating dataset balancing (majority-class dropping and minority-class weighting), systematic feature selection via <strong>Recursive Feature Elimination (RFE)</strong> and <strong>Forward Feature Selection (FFS)</strong>, and <strong>Precision&ndash;Recall (PR) curve threshold optimization</strong> (decision threshold = 0.70) to prioritize high-confidence candidates.
           </p>
 
           <ul class="detail-list justify-text">
@@ -320,7 +320,7 @@
           <ul class="detail-list justify-text">
             <li><strong>Three DPO Structural Types (819,384 Total):</strong> Type 1 (AA&#x2032;BB&#x2032;O<sub>6</sub>): <strong>777,509</strong>; Type 2 (A<sub>2</sub>BB&#x2032;O<sub>6</sub>): <strong>27,240</strong>; Type 3 (AA&#x2032;B<sub>2</sub>O<sub>6</sub>): <strong>14,635</strong> — all verified for charge balance and geometric tolerance.</li>
             <li><strong>Rich Ionic Metadata:</strong> Links each compound&rsquo;s four ions to elemental properties including ionic radius, electronegativity, ionization energy, electron affinity, atomic volume, HOMO/LUMO energies, Zunger radius, group, period, block, melting/boiling points, and thermal conductivity.</li>
-            <li><strong>Live Web Database Sync:</strong> The interactive AtomAI platform serves the curated production snapshot loaded directly from compressed Apache Parquet (<code>dpo_database.parquet</code>) and <code>elements.csv</code> — currently indexing <strong>{{ total_materials }}</strong> DPOs (<strong>{{ '{:,}'.format(total_known) }}</strong> Known and <strong>{{ '{:,}'.format(total_predicted) }}</strong> ML-Predicted) for fast, low-memory querying.</li>
+            <li><strong>Live Web Database Sync:</strong> The interactive <span class="brand-case">AtomAI</span> platform serves the curated production snapshot loaded directly from compressed Apache Parquet (<code>dpo_database.parquet</code>) and <code>elements.csv</code> — currently indexing <strong>{{ total_materials }}</strong> DPOs (<strong>{{ '{:,}'.format(total_known) }}</strong> Known and <strong>{{ '{:,}'.format(total_predicted) }}</strong> ML-Predicted) for fast, low-memory querying.</li>
           </ul>
         </article>
 
@@ -364,7 +364,7 @@
           </div>
 
           <p class="justify-text">
-            Rather than replacing physics or laboratory experimentation, AtomAI narrows hundreds of thousands of hypothetical oxides down to a focused shortlist of high-potential candidates ready for rigorous verification. Running the complete <strong>814,431</strong> unlabeled dataset (<em>D<sub>p</sub></em>) through the finalized cascade produced <strong>15,523</strong> stable, wide-band-gap oxides spanning <strong>[0.40, 3.81] eV</strong>, ultimately converging on <strong>376</strong> photocatalyst candidates and a top shortlist of <strong>14</strong> ultra-high-confidence oxides (&ge; 98%), exemplified by <strong>Sr<sub>2</sub>NiWO<sub>6</sub></strong>.
+            Rather than replacing physics or laboratory experimentation, <span class="brand-case">AtomAI</span> narrows hundreds of thousands of hypothetical oxides down to a focused shortlist of high-potential candidates ready for rigorous verification. Running the complete <strong>814,431</strong> unlabeled dataset (<em>D<sub>p</sub></em>) through the finalized cascade produced <strong>15,523</strong> stable, wide-band-gap oxides spanning <strong>[0.40, 3.81] eV</strong>, ultimately converging on <strong>376</strong> photocatalyst candidates and a top shortlist of <strong>14</strong> ultra-high-confidence oxides (&ge; 98%), exemplified by <strong>Sr<sub>2</sub>NiWO<sub>6</sub></strong>.
           </p>
 
           <h4 class="sub-label">Candidate Screening Funnel</h4>
@@ -427,7 +427,7 @@
             <li><strong>Application-Driven Shortlisting:</strong> Isolates stable, high-confidence candidates with band gaps and conduction/valence band-edge (CBM/VBM) alignments suited for solar cells, photocatalysis, and photoelectrochemical (PEC) water splitting.</li>
             <li><strong>First-Principles Validation:</strong> Directs follow-up computational studies (such as DFT structural relaxation, electronic band structure, density of states, and phonon/vibrational stability checks) toward top-ranked candidates first.</li>
             <li><strong>Experimental Synthesis Guidance:</strong> Prioritizes viable, charge-balanced chemistries with favorable geometric descriptors &mdash; such as Sr<sub>2</sub>NiWO<sub>6</sub> &mdash; to reduce trial-and-error time, reagent cost, and characterization overhead.</li>
-            <li><strong>Continuous Expansion:</strong> As newly validated oxides are confirmed and upcoming material families (Double Perovskite Halides, MXenes, and MOFs) are integrated, AtomAI evolves into a broader multi-family discovery hub.</li>
+            <li><strong>Continuous Expansion:</strong> As newly validated oxides are confirmed and upcoming material families (Double Perovskite Halides, MXenes, and MOFs) are integrated, <span class="brand-case">AtomAI</span> evolves into a broader multi-family discovery hub.</li>
           </ul>
         </article>
     </div>

@@ -9,7 +9,7 @@
 }
 
 /* ================================================================
-   AtomAI v89 — Editorial Design System (VocabPulse v67 Parity)
+   AtomAI v91 — Editorial Design System (VocabPulse v67 Parity)
    Typography: Newsreader (editorial headings/brand/formulas)
              + Plus Jakarta Sans (UI/tables/tabular KPIs)
    Layout:     1040px single-column card-on-canvas with 2.5px
@@ -7883,143 +7883,158 @@ body.has-active-overlay > footer.footer {
   font-feature-settings: normal;
 }
 
-/* 2. Section Palette (Light Mode — sampled from reference 7-band layout, v88)
-      Existing backgrounds and neutral inks/borders remain unchanged. */
+/* 2. Soft Pastel Section Palette (Light Mode — sampled from 7-band reference, v90)
+      Existing backgrounds and neutral inks/borders remain unchanged.
+      Solid buttons & icon tiles use the light pastel fills paired with deep
+      same-hue dark ink (--*-on); text/kickers/tabs on white cards use --*-ink. */
 :root {
-  --on-accent: #ffffff;
+  --on-accent: #102845;
   --tab-ink: #334155;
   --tab-ink-active: #0f172a;
 
-  /* Section 1: Home (Hero) — Deep Navy Blue */
-  --cobalt: #1e4a7b;
-  --cobalt-hover: #173a61;
-  --cobalt-rgb: 30, 74, 123;
-  --cobalt-ink: #1e4a7b;
-  --cobalt-on: #ffffff;
+  /* Section 1: Home (Hero) — Soft Sky Blue (#a3c9f5) */
+  --cobalt: #a3c9f5;
+  --cobalt-hover: #86b7f0;
+  --cobalt-rgb: 163, 201, 245;
+  --cobalt-ink: #1b4f8c;
+  --cobalt-ink-rgb: 27, 79, 140;
+  --cobalt-on: #102845;
 
-  /* Section 2: Search Compositions — Deep Forest Teal */
-  --teal: #165a53;
-  --teal-hover: #104540;
-  --teal-rgb: 22, 90, 83;
-  --teal-ink: #165a53;
-  --teal-on: #ffffff;
+  /* Section 2: Search Compositions — Soft Mint Green (#9ae097) */
+  --teal: #9ae097;
+  --teal-hover: #7ed47a;
+  --teal-rgb: 154, 224, 151;
+  --teal-ink: #1d6321;
+  --teal-ink-rgb: 29, 99, 33;
+  --teal-on: #0f3012;
 
-  /* Section 3: Workflow — Deep Royal Indigo */
-  --indigo: #493977;
-  --indigo-hover: #392c5e;
-  --indigo-rgb: 73, 57, 119;
-  --indigo-ink: #493977;
-  --indigo-on: #ffffff;
+  /* Section 3: Workflow — Soft Lavender (#d7a6f7) */
+  --indigo: #d7a6f7;
+  --indigo-hover: #c789f3;
+  --indigo-rgb: 215, 166, 247;
+  --indigo-ink: #5f2a8a;
+  --indigo-ink-rgb: 95, 42, 138;
+  --indigo-on: #2a1240;
 
-  /* Section 4: Applications — Deep Pine Green */
-  --emerald: #1a5936;
-  --emerald-hover: #134529;
-  --emerald-rgb: 26, 89, 54;
-  --emerald-ink: #1a5936;
-  --emerald-on: #ffffff;
+  /* Section 4: Applications — Soft Peach Amber (#f9cc88) */
+  --emerald: #f9cc88;
+  --emerald-hover: #f5ba62;
+  --emerald-rgb: 249, 204, 136;
+  --emerald-ink: #824b08;
+  --emerald-ink-rgb: 130, 75, 8;
+  --emerald-on: #3b2204;
 
-  /* Section 5: Vision — Warm Ochre Bronze (nudged slightly from #a36b2c for WCAG AA) */
-  --amber: #966024;
-  --amber-hover: #7a4d1c;
-  --amber-rgb: 150, 96, 36;
-  --amber-ink: #966024;
-  --amber-on: #ffffff;
+  /* Section 5: Vision — Soft Aqua Cyan (#8ad9de) */
+  --amber: #8ad9de;
+  --amber-hover: #6cccd2;
+  --amber-rgb: 138, 217, 222;
+  --amber-ink: #0c656c;
+  --amber-ink-rgb: 12, 101, 108;
+  --amber-on: #083034;
 
-  /* Section 6: Documents — Charcoal Slate */
-  --sky: #394754;
-  --sky-hover: #2c3742;
-  --sky-rgb: 57, 71, 84;
-  --sky-ink: #394754;
-  --sky-on: #ffffff;
+  /* Section 6: Documents — Soft Rose Coral (#f698aa) */
+  --sky: #f698aa;
+  --sky-hover: #f17990;
+  --sky-rgb: 246, 152, 170;
+  --sky-ink: #96263f;
+  --sky-ink-rgb: 150, 38, 63;
+  --sky-on: #420f1c;
 
-  /* Section 7: Team — Deep Ocean Steel */
-  --plum: #1d5d80;
-  --plum-hover: #164965;
-  --plum-rgb: 29, 93, 128;
-  --plum-ink: #1d5d80;
-  --plum-on: #ffffff;
+  /* Section 7: Team — Soft Cool Slate (#c9d5e1) */
+  --plum: #c9d5e1;
+  --plum-hover: #b2c3d4;
+  --plum-rgb: 201, 213, 225;
+  --plum-ink: #384757;
+  --plum-ink-rgb: 56, 71, 87;
+  --plum-on: #18222e;
 
-  /* Harmonized semantic tones */
-  --ok: #1a5936;
-  --ok-rgb: 26, 89, 54;
-  --warn: #966024;
-  --warn-rgb: 150, 96, 36;
-  --bad: #963b3f;
-  --bad-rgb: 150, 59, 63;
+  /* Harmonized semantic tones (readable on light pills) */
+  --ok: #1d6321;
+  --ok-rgb: 29, 99, 33;
+  --warn: #824b08;
+  --warn-rgb: 130, 75, 8;
+  --bad: #96263f;
+  --bad-rgb: 150, 38, 63;
 
   /* Default section-scoped accent variables */
   --sec-accent: var(--cobalt);
   --sec-accent-hover: var(--cobalt-hover);
   --sec-accent-rgb: var(--cobalt-rgb);
   --sec-accent-ink: var(--cobalt-ink);
+  --sec-accent-ink-rgb: var(--cobalt-ink-rgb);
   --sec-on-accent: var(--cobalt-on);
 }
 
-/* 3. Soft Light-Pastel Night Mode (v88 — Material 3 tone ~80 style)
-      Existing dark backgrounds remain unchanged. Each section uses a calm,
-      airy light shade of its own hue paired with deep same-hue dark ink
-      inside solid buttons and icon tiles. */
+/* 3. Matching Soft Pastel Night Mode (v90 — gently toned to stay calm on dark)
+      Existing dark backgrounds remain unchanged. */
 :root[data-theme="dark"] {
-  --on-accent: #0d2542;
+  --on-accent: #0e2440;
   --tab-ink: #c5cdd8;
   --tab-ink-active: #f1f5f9;
 
-  /* Section 1: Home (Hero) — Soft Periwinkle Blue */
-  --cobalt: #a8c7ec;
-  --cobalt-hover: #bed6f3;
-  --cobalt-rgb: 168, 199, 236;
-  --cobalt-ink: #a8c7ec;
-  --cobalt-on: #0d2542;
+  /* Section 1: Home (Hero) — Soft Sky Blue */
+  --cobalt: #9ec2eb;
+  --cobalt-hover: #b3d0f0;
+  --cobalt-rgb: 158, 194, 235;
+  --cobalt-ink: #9ec2eb;
+  --cobalt-ink-rgb: 158, 194, 235;
+  --cobalt-on: #0e2440;
 
-  /* Section 2: Search Compositions — Soft Seafoam Teal */
-  --teal: #9fd8cf;
-  --teal-hover: #b7e3dc;
-  --teal-rgb: 159, 216, 207;
-  --teal-ink: #9fd8cf;
-  --teal-on: #0a2c28;
+  /* Section 2: Search Compositions — Soft Mint Green */
+  --teal: #9ad997;
+  --teal-hover: #afe3ac;
+  --teal-rgb: 154, 217, 151;
+  --teal-ink: #9ad997;
+  --teal-ink-rgb: 154, 217, 151;
+  --teal-on: #0d2b10;
 
   /* Section 3: Workflow — Soft Lavender */
-  --indigo: #c5b8eb;
-  --indigo-hover: #d4caf2;
-  --indigo-rgb: 197, 184, 235;
-  --indigo-ink: #c5b8eb;
-  --indigo-on: #221840;
+  --indigo: #cfa5eb;
+  --indigo-hover: #dcbaef;
+  --indigo-rgb: 207, 165, 235;
+  --indigo-ink: #cfa5eb;
+  --indigo-ink-rgb: 207, 165, 235;
+  --indigo-on: #261038;
 
-  /* Section 4: Applications — Soft Mint Sage */
-  --emerald: #a3d9b8;
-  --emerald-hover: #b9e4ca;
-  --emerald-rgb: 163, 217, 184;
-  --emerald-ink: #a3d9b8;
-  --emerald-on: #0c2d1b;
+  /* Section 4: Applications — Soft Peach Amber */
+  --emerald: #efc68b;
+  --emerald-hover: #f4d3a4;
+  --emerald-rgb: 239, 198, 139;
+  --emerald-ink: #efc68b;
+  --emerald-ink-rgb: 239, 198, 139;
+  --emerald-on: #361e04;
 
-  /* Section 5: Vision — Soft Apricot Sand */
-  --amber: #e8c49a;
-  --amber-hover: #f0d4b3;
-  --amber-rgb: 232, 196, 154;
-  --amber-ink: #e8c49a;
-  --amber-on: #362009;
+  /* Section 5: Vision — Soft Aqua Cyan */
+  --amber: #8ed1d6;
+  --amber-hover: #a4dce0;
+  --amber-rgb: 142, 209, 214;
+  --amber-ink: #8ed1d6;
+  --amber-ink-rgb: 142, 209, 214;
+  --amber-on: #072b2e;
 
-  /* Section 6: Documents — Soft Cool Silver */
-  --sky: #c3cdd7;
-  --sky-hover: #d4dce4;
-  --sky-rgb: 195, 205, 215;
-  --sky-ink: #c3cdd7;
-  --sky-on: #182028;
+  /* Section 6: Documents — Soft Rose Coral */
+  --sky: #eb9aa9;
+  --sky-hover: #f0b0bc;
+  --sky-rgb: 235, 154, 169;
+  --sky-ink: #eb9aa9;
+  --sky-ink-rgb: 235, 154, 169;
+  --sky-on: #3b0d19;
 
-  /* Section 7: Team — Soft Powder Sky */
-  --plum: #a3cfe6;
-  --plum-hover: #badcef;
-  --plum-rgb: 163, 207, 230;
-  --plum-ink: #a3cfe6;
-  --plum-on: #0c2a3b;
+  /* Section 7: Team — Soft Cool Slate */
+  --plum: #c5d0dc;
+  --plum-hover: #d4dde6;
+  --plum-rgb: 197, 208, 220;
+  --plum-ink: #c5d0dc;
+  --plum-ink-rgb: 197, 208, 220;
+  --plum-on: #151f29;
 
   /* Harmonized soft pastel semantic tones */
-  --ok: #a3d9b8;
-  --ok-rgb: 163, 217, 184;
-  --warn: #f0cfa0;
-  --warn-rgb: 240, 207, 160;
-  --bad: #f2b2ae;
-  --bad-rgb: 242, 178, 174;
+  --ok: #9ad997;
+  --ok-rgb: 154, 217, 151;
+  --warn: #efc68b;
+  --warn-rgb: 239, 198, 139;
+  --bad: #eb9aa9;
+  --bad-rgb: 235, 154, 169;
 
   --tab-bg: rgba(var(--cobalt-rgb), 0.16);
   --tab-bg-hover: rgba(var(--cobalt-rgb), 0.12);
@@ -8921,4 +8936,385 @@ body[data-active-nav="team"],         .card--plum-frame    { --sec-on-accent: va
     width: 17px;
     height: 17px;
   }
+}
+
+
+/* ================================================================
+   AtomAI v90 Additions — Light-Mode Pastel Shading, Deep Same-Hue
+   On-Accent Ink on Pastel Fills, & Crisp Borders/Scrubbers
+   ================================================================ */
+
+/* Bind --sec-accent-ink-rgb per section */
+body[data-active-nav="top"],          .card--cobalt-frame  { --sec-accent-ink-rgb: var(--cobalt-ink-rgb);  --nav-ind-ink: var(--cobalt-ink); }
+body[data-active-nav="compositions"], .card--teal-frame    { --sec-accent-ink-rgb: var(--teal-ink-rgb);    --nav-ind-ink: var(--teal-ink); }
+body[data-active-nav="discovery"],    .card--indigo-frame  { --sec-accent-ink-rgb: var(--indigo-ink-rgb);  --nav-ind-ink: var(--indigo-ink); }
+body[data-active-nav="applications"], .card--emerald-frame { --sec-accent-ink-rgb: var(--emerald-ink-rgb); --nav-ind-ink: var(--emerald-ink); }
+body[data-active-nav="vision"],       .card--amber-frame   { --sec-accent-ink-rgb: var(--amber-ink-rgb);   --nav-ind-ink: var(--amber-ink); }
+body[data-active-nav="documents"],    .card--sky-frame     { --sec-accent-ink-rgb: var(--sky-ink-rgb);     --nav-ind-ink: var(--sky-ink); }
+body[data-active-nav="team"],         .card--plum-frame    { --sec-accent-ink-rgb: var(--plum-ink-rgb);    --nav-ind-ink: var(--plum-ink); }
+
+.nav-tab[data-nav="compositions"] { --sec-accent-ink-rgb: var(--teal-ink-rgb); }
+.nav-tab[data-nav="discovery"]    { --sec-accent-ink-rgb: var(--indigo-ink-rgb); }
+.nav-tab[data-nav="applications"] { --sec-accent-ink-rgb: var(--emerald-ink-rgb); }
+.nav-tab[data-nav="vision"]       { --sec-accent-ink-rgb: var(--amber-ink-rgb); }
+.nav-tab[data-nav="documents"]    { --sec-accent-ink-rgb: var(--sky-ink-rgb); }
+.nav-tab[data-nav="team"]         { --sec-accent-ink-rgb: var(--plum-ink-rgb); }
+
+.topbar__nav[data-active-nav="top"]          { --nav-ind-ink-rgb: var(--cobalt-ink-rgb);  --nav-ind-bar: var(--cobalt-ink); }
+.topbar__nav[data-active-nav="compositions"] { --nav-ind-ink-rgb: var(--teal-ink-rgb);    --nav-ind-bar: var(--teal-ink); }
+.topbar__nav[data-active-nav="discovery"]    { --nav-ind-ink-rgb: var(--indigo-ink-rgb);  --nav-ind-bar: var(--indigo-ink); }
+.topbar__nav[data-active-nav="applications"] { --nav-ind-ink-rgb: var(--emerald-ink-rgb); --nav-ind-bar: var(--emerald-ink); }
+.topbar__nav[data-active-nav="vision"]       { --nav-ind-ink-rgb: var(--amber-ink-rgb);   --nav-ind-bar: var(--amber-ink); }
+.topbar__nav[data-active-nav="documents"]    { --nav-ind-ink-rgb: var(--sky-ink-rgb);     --nav-ind-bar: var(--sky-ink); }
+.topbar__nav[data-active-nav="team"]         { --nav-ind-ink-rgb: var(--plum-ink-rgb);    --nav-ind-bar: var(--plum-ink); }
+
+/* 1. Deep same-hue dark text/icons on ALL solid pastel buttons & tiles (Light & Dark) */
+.btn--cobalt  { color: var(--cobalt-on);  border-color: rgba(var(--cobalt-ink-rgb), 0.22); }
+.btn--teal    { color: var(--teal-on);    border-color: rgba(var(--teal-ink-rgb), 0.22); }
+.btn--indigo  { color: var(--indigo-on);  border-color: rgba(var(--indigo-ink-rgb), 0.22); }
+.btn--emerald { color: var(--emerald-on); border-color: rgba(var(--emerald-ink-rgb), 0.22); }
+.btn--amber   { color: var(--amber-on);   border-color: rgba(var(--amber-ink-rgb), 0.22); }
+.btn--sky     { color: var(--sky-on);     border-color: rgba(var(--sky-ink-rgb), 0.22); }
+.btn--plum    { color: var(--plum-on);    border-color: rgba(var(--plum-ink-rgb), 0.22); }
+
+.btn--back {
+  color: var(--sec-on-accent) !important;
+  border-color: rgba(var(--sec-accent-ink-rgb), 0.24) !important;
+  box-shadow: 0 2px 6px rgba(var(--sec-accent-ink-rgb), 0.14);
+}
+.btn--back:hover:not(:disabled) {
+  color: var(--sec-on-accent) !important;
+  border-color: rgba(var(--sec-accent-ink-rgb), 0.36) !important;
+  box-shadow: 0 4px 10px rgba(var(--sec-accent-ink-rgb), 0.18);
+}
+:root[data-theme="dark"] .btn--back {
+  color: var(--sec-on-accent) !important;
+  border-color: transparent !important;
+  box-shadow: none;
+}
+
+.box-head__icon--cobalt  { color: var(--cobalt-on);  border: 1px solid rgba(var(--cobalt-ink-rgb), 0.18); }
+.box-head__icon--teal,
+.gateway-icon-tile,
+.gateway-badge--teal,
+.gateway-badge--green    { color: var(--teal-on);    border: 1px solid rgba(var(--teal-ink-rgb), 0.18); }
+.gateway-badge--blue     { color: var(--cobalt-on);  border: 1px solid rgba(var(--cobalt-ink-rgb), 0.18); }
+.box-head__icon--indigo  { color: var(--indigo-on);  border: 1px solid rgba(var(--indigo-ink-rgb), 0.18); }
+.box-head__icon--emerald { color: var(--emerald-on); border: 1px solid rgba(var(--emerald-ink-rgb), 0.18); }
+.box-head__icon--amber   { color: var(--amber-on);   border: 1px solid rgba(var(--amber-ink-rgb), 0.18); }
+.box-head__icon--sky,
+.doc-card__ico,
+.doc-reader__ico         { color: var(--sky-on);     border: 1px solid rgba(var(--sky-ink-rgb), 0.18); }
+.box-head__icon--plum    { color: var(--plum-on);    border: 1px solid rgba(var(--plum-ink-rgb), 0.18); }
+
+.video-module__overlay-btn {
+  color: var(--cobalt-on);
+  border: 1px solid rgba(var(--cobalt-ink-rgb), 0.22);
+  box-shadow: 0 8px 22px rgba(var(--cobalt-ink-rgb), 0.30), 0 0 0 4px rgba(255, 255, 255, 0.35);
+}
+.vm-btn--play,
+.vm-btn--play:hover:not(:disabled) {
+  color: var(--cobalt-on);
+  border: 1px solid rgba(var(--cobalt-ink-rgb), 0.22);
+  box-shadow: 0 1px 4px rgba(var(--cobalt-ink-rgb), 0.18);
+}
+
+/* Soft, clean pastel tile sheen & gentle shadow in Light Mode */
+.box-head__icon,
+.gateway-icon-tile {
+  background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0) 60%, rgba(0, 0, 0, 0.04) 100%);
+  box-shadow: 0 4px 12px rgba(var(--sec-accent-ink-rgb), 0.12);
+}
+.gateway-badge,
+.doc-card__ico,
+.doc-reader__ico {
+  background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0) 60%, rgba(0, 0, 0, 0.04) 100%);
+  box-shadow: 0 3px 8px rgba(var(--sec-accent-ink-rgb), 0.10);
+}
+:root[data-theme="dark"] .box-head__icon,
+:root[data-theme="dark"] .gateway-icon-tile,
+:root[data-theme="dark"] .gateway-badge,
+:root[data-theme="dark"] .doc-card__ico,
+:root[data-theme="dark"] .doc-reader__ico {
+  border-color: transparent;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.34);
+}
+:root[data-theme="dark"] .video-module__overlay-btn,
+:root[data-theme="dark"] .vm-btn--play {
+  border-color: transparent;
+}
+
+/* 2. Topbar Tabs & Gliding Indicator — Crisp Pastel Pill in Light Mode */
+@media (min-width: 921px) {
+  .nav-tab:hover {
+    background: rgba(var(--sec-accent-rgb), 0.28);
+    color: var(--sec-accent-ink);
+  }
+  .nav-indicator {
+    background: rgba(var(--nav-ind-rgb, var(--cobalt-rgb)), 0.38);
+    box-shadow:
+      inset 0 0 0 1px rgba(var(--nav-ind-ink-rgb, var(--cobalt-ink-rgb)), 0.18),
+      inset 0 -2.5px 0 var(--nav-ind-bar, var(--cobalt-ink));
+  }
+  :root[data-theme="dark"] .nav-tab:hover {
+    background: rgba(var(--sec-accent-rgb), 0.14);
+    color: var(--sec-accent-ink);
+  }
+  :root[data-theme="dark"] .nav-indicator {
+    background: rgba(var(--nav-ind-rgb, var(--cobalt-rgb)), 0.17);
+    box-shadow:
+      inset 0 0 0 1px rgba(var(--nav-ind-rgb, var(--cobalt-rgb)), 0.30),
+      inset 0 -2.5px 0 var(--nav-ind-accent, var(--cobalt));
+  }
+}
+@media (max-width: 920px) {
+  .nav-tab.active {
+    background: rgba(var(--sec-accent-rgb), 0.34);
+    color: var(--sec-accent-ink);
+    box-shadow: inset 3px 0 0 var(--sec-accent-ink);
+  }
+  :root[data-theme="dark"] .nav-tab.active {
+    background: rgba(var(--sec-accent-rgb), 0.17);
+    color: var(--sec-accent-ink);
+    box-shadow: inset 3px 0 0 var(--sec-accent);
+  }
+}
+
+.theme-toggle {
+  color: var(--cobalt-ink);
+  background: rgba(var(--cobalt-rgb), 0.26);
+  border-color: rgba(var(--cobalt-ink-rgb), 0.22);
+}
+:root[data-theme="dark"] .theme-toggle {
+  color: var(--emerald-ink);
+  background: rgba(var(--emerald-rgb), 0.14);
+  border-color: rgba(var(--emerald-rgb), 0.28);
+}
+
+/* 3. Outer Section Cards & Subtle Pastel Shading (Light Mode) */
+.card--cobalt-frame,
+.card--teal-frame,
+.card--indigo-frame,
+.card--emerald-frame,
+.card--amber-frame,
+.card--sky-frame,
+.card--plum-frame {
+  border: 1px solid rgba(var(--sec-accent-rgb), 0.80);
+  border-top: 4px solid var(--sec-accent);
+  background-image: linear-gradient(180deg, rgba(var(--sec-accent-rgb), 0.04) 0%, rgba(var(--sec-accent-rgb), 0) 76px);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(var(--sec-accent-ink-rgb), 0.05);
+}
+@media (hover: hover) and (pointer: fine) {
+  .card--cobalt-frame:hover,
+  .card--teal-frame:hover,
+  .card--indigo-frame:hover,
+  .card--emerald-frame:hover,
+  .card--amber-frame:hover,
+  .card--sky-frame:hover,
+  .card--plum-frame:hover {
+    border-color: var(--sec-accent-hover);
+    border-top-color: var(--sec-accent-hover);
+    box-shadow: 0 10px 26px rgba(var(--sec-accent-ink-rgb), 0.11);
+  }
+}
+:root[data-theme="dark"] .card--cobalt-frame,
+:root[data-theme="dark"] .card--teal-frame,
+:root[data-theme="dark"] .card--indigo-frame,
+:root[data-theme="dark"] .card--emerald-frame,
+:root[data-theme="dark"] .card--amber-frame,
+:root[data-theme="dark"] .card--sky-frame,
+:root[data-theme="dark"] .card--plum-frame {
+  background-image: none;
+  border-width: 1px;
+  border-top-width: 3px;
+  border-color: rgba(var(--sec-accent-rgb), 0.22);
+  border-top-color: rgba(var(--sec-accent-rgb), 0.78);
+  box-shadow: none;
+}
+
+/* 4. Inner Content Blocks — Near-White Whisper Tint & Crisp Border in Light Mode (v91) */
+.gateway-box,
+.flow-tile,
+.app-preview-card,
+.milestone--compact,
+.doc-card,
+.doc-card--live,
+.doc-card--mini,
+.kpi,
+.team-thumb,
+.fig-card,
+.person {
+  background: rgba(var(--sec-accent-rgb), 0.05);
+  border: 1px solid rgba(var(--sec-accent-rgb), 0.56);
+}
+.card--amber-frame .milestone--done {
+  background: rgba(var(--amber-rgb), 0.09) !important;
+  border-color: rgba(var(--amber-ink-rgb), 0.30) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  .gateway-box:hover,
+  .flow-tile:hover,
+  .app-preview-card:hover,
+  .milestone--compact:hover,
+  .doc-card:hover,
+  .doc-card--live:hover,
+  .doc-card--mini:hover,
+  .kpi:hover,
+  .team-thumb:hover,
+  .fig-card:hover,
+  .person:hover {
+    background: rgba(var(--sec-accent-rgb), 0.12) !important;
+    border-color: var(--sec-accent-hover) !important;
+    box-shadow: 0 8px 20px rgba(var(--sec-accent-ink-rgb), 0.09);
+  }
+}
+:root[data-theme="dark"] .gateway-box,
+:root[data-theme="dark"] .flow-tile,
+:root[data-theme="dark"] .app-preview-card,
+:root[data-theme="dark"] .milestone--compact,
+:root[data-theme="dark"] .doc-card,
+:root[data-theme="dark"] .doc-card--live,
+:root[data-theme="dark"] .doc-card--mini,
+:root[data-theme="dark"] .kpi,
+:root[data-theme="dark"] .team-thumb,
+:root[data-theme="dark"] .fig-card,
+:root[data-theme="dark"] .person {
+  background: var(--surface-inset);
+  border-color: rgba(var(--sec-accent-rgb), 0.18);
+}
+@media (hover: hover) and (pointer: fine) {
+  :root[data-theme="dark"] .gateway-box:hover,
+  :root[data-theme="dark"] .flow-tile:hover,
+  :root[data-theme="dark"] .app-preview-card:hover,
+  :root[data-theme="dark"] .milestone--compact:hover,
+  :root[data-theme="dark"] .doc-card:hover,
+  :root[data-theme="dark"] .doc-card--live:hover,
+  :root[data-theme="dark"] .doc-card--mini:hover,
+  :root[data-theme="dark"] .kpi:hover,
+  :root[data-theme="dark"] .team-thumb:hover,
+  :root[data-theme="dark"] .fig-card:hover,
+  :root[data-theme="dark"] .person:hover {
+    background: var(--surface-hover) !important;
+    border-color: rgba(var(--sec-accent-rgb), 0.56) !important;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+  }
+}
+
+/* 5. Badges, Segmented Controls, Jump Pills, & Video Scrubber Track */
+.badge--sky   { background: rgba(var(--sky-rgb), 0.34);    border-color: rgba(var(--sky-ink-rgb), 0.24);    color: var(--sky-ink); }
+.badge--plum  { background: rgba(var(--plum-rgb), 0.38);   border-color: rgba(var(--plum-ink-rgb), 0.24);   color: var(--plum-ink); }
+.badge--known { background: rgba(var(--cobalt-rgb), 0.34); border-color: rgba(var(--cobalt-ink-rgb), 0.24); color: var(--cobalt-ink); }
+.video-module__badge {
+  background: rgba(var(--cobalt-rgb), 0.42);
+  border-color: rgba(var(--cobalt-ink-rgb), 0.24);
+  color: var(--cobalt-on);
+}
+:root[data-theme="dark"] .video-module__badge {
+  background: rgba(var(--cobalt-rgb), 0.18);
+  border-color: rgba(var(--cobalt-rgb), 0.34);
+  color: var(--cobalt-ink);
+}
+.card--teal-frame .seg-btn.is-active,
+.card--teal-frame .seg-item input:checked + span {
+  background: rgba(var(--teal-rgb), 0.36);
+  border-color: rgba(var(--teal-ink-rgb), 0.28);
+  color: var(--teal-ink);
+}
+.jump-pill:hover:not(.jump-pill--disabled) {
+  background: rgba(var(--sec-accent-rgb), 0.28);
+  border-color: rgba(var(--sec-accent-ink-rgb), 0.32);
+  color: var(--sec-accent-ink);
+}
+.funnel-step--accent {
+  background: rgba(var(--indigo-rgb), 0.09);
+  border-color: rgba(var(--indigo-ink-rgb), 0.28);
+}
+.family-item--current {
+  background: rgba(var(--teal-rgb), 0.09);
+  border-color: rgba(var(--teal-ink-rgb), 0.28);
+}
+
+/* Crisp video scrubber track in Light Mode (uses readable cobalt-ink) */
+.video-module__range::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    to right,
+    var(--cobalt-ink) 0%,
+    var(--cobalt-ink) var(--vm-pct, 0%),
+    rgba(var(--cobalt-rgb), 0.65) var(--vm-pct, 0%),
+    rgba(var(--cobalt-rgb), 0.65) var(--vm-buf, 0%),
+    var(--border-strong) var(--vm-buf, 0%),
+    var(--border-strong) 100%
+  );
+}
+.video-module__range::-moz-range-progress {
+  background: var(--cobalt-ink);
+}
+.video-module__range::-webkit-slider-thumb,
+.video-module__range::-moz-range-thumb {
+  background: var(--cobalt-ink);
+}
+
+/* Fullscreen video dock (always sits on dark #24272c dock) */
+.video-module:fullscreen .vm-btn--play,
+.video-module:-webkit-full-screen .vm-btn--play {
+  background: #9ec2eb;
+  color: #0e2440;
+  border: 0;
+}
+.video-module:fullscreen .vm-btn--play:hover:not(:disabled),
+.video-module:-webkit-full-screen .vm-btn--play:hover:not(:disabled) {
+  background: #b3d0f0;
+  color: #0e2440;
+}
+.video-module:fullscreen .video-module__range::-webkit-slider-runnable-track,
+.video-module:-webkit-full-screen .video-module__range::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    to right,
+    #9ec2eb 0%,
+    #9ec2eb var(--vm-pct, 0%),
+    rgba(158, 194, 235, 0.30) var(--vm-pct, 0%),
+    rgba(158, 194, 235, 0.30) var(--vm-buf, 0%),
+    rgba(156, 163, 175, 0.28) var(--vm-buf, 0%),
+    rgba(156, 163, 175, 0.28) 100%
+  );
+}
+.video-module:fullscreen .video-module__range::-moz-range-progress,
+.video-module:-webkit-full-screen .video-module__range::-moz-range-progress {
+  background: #9ec2eb;
+}
+.video-module:fullscreen .video-module__range::-webkit-slider-thumb,
+.video-module:-webkit-full-screen .video-module__range::-webkit-slider-thumb,
+.video-module:fullscreen .video-module__range::-moz-range-thumb,
+.video-module:-webkit-full-screen .video-module__range::-moz-range-thumb {
+  background: #b3d0f0;
+  border-color: #1f2227;
+}
+
+/* Keep form focus rings crisp in Light Mode */
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--sec-accent-ink);
+  box-shadow: 0 0 0 3px rgba(var(--sec-accent-rgb), 0.42);
+}
+:root[data-theme="dark"] input:focus,
+:root[data-theme="dark"] select:focus,
+:root[data-theme="dark"] textarea:focus {
+  border-color: var(--sec-accent);
+  box-shadow: 0 0 0 3px rgba(var(--sec-accent-rgb), 0.20);
+}
+
+
+/* ================================================================
+   AtomAI v91 Additions — Near-White Whisper Card Fills (Light Mode)
+   ================================================================ */
+.milestone--detail,
+.app-detail__visual,
+.gallery-group {
+  background: rgba(var(--sec-accent-rgb), 0.05);
+}
+:root[data-theme="dark"] .milestone--detail,
+:root[data-theme="dark"] .app-detail__visual,
+:root[data-theme="dark"] .gallery-group {
+  background: var(--surface-inset);
 }

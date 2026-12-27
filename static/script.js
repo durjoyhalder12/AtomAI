@@ -1,4 +1,4 @@
-/* AtomAI v94 — Single-Flow Scrollspy, Gliding Tab Indicator, Animated Expand Transitions & Lightbox */
+/* AtomAI v97 — Single-Flow Scrollspy, Gliding Tab Indicator, Animated Expand Transitions & Lightbox */
 (function () {
   "use strict";
 

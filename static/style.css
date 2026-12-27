@@ -9,7 +9,7 @@
 }
 
 /* ================================================================
-   AtomAI v94 — Editorial Design System (VocabPulse v67 Parity)
+   AtomAI v97 — Editorial Design System (VocabPulse v67 Parity)
    Typography: Newsreader (editorial headings/brand/formulas)
              + Plus Jakarta Sans (UI/tables/tabular KPIs)
    Layout:     1040px single-column card-on-canvas with 2.5px
@@ -889,7 +889,7 @@ input.is-invalid { border-color: var(--bad); }
 }
 .data-table tbody tr:last-child td,
 .ion-table tbody tr:last-child td { border-bottom: 0; }
-.t-site { font-weight: 700; color: var(--teal) !important; }
+.t-site { font-weight: 700; color: var(--teal-ink) !important; }
 
 .ion-table tbody td:first-child { font-family: var(--serif); font-size: 15px; font-weight: 600; }
 .ion-table tbody tr { cursor: pointer; }
@@ -4827,14 +4827,14 @@ body.is-home .card--team-strip {
 #compositions .gateway-icon-tile,
 .card--teal-frame .gateway-icon-tile {
   background-color: var(--teal);
-  color: #000000;
-  box-shadow: 0 4px 12px rgba(var(--teal-ink-rgb), 0.12);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(var(--teal-rgb), 0.22);
 }
 :root[data-theme="dark"] #compositions .gateway-icon-tile,
 :root[data-theme="dark"] .card--teal-frame .gateway-icon-tile {
   background-color: var(--teal);
-  color: #000000;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.34);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.36);
 }
 #compositions .gateway-kicker,
 .card--teal-frame .gateway-kicker {
@@ -6449,7 +6449,7 @@ html.is-page-leaving main.page {
   font-size: 12px !important;
   font-weight: 700;
   letter-spacing: 0.03em;
-  color: var(--sky) !important;
+  color: var(--sky-ink) !important;
 }
 
 .doc-card--home-live h3 {
@@ -6670,7 +6670,7 @@ html.is-page-leaving main.page {
 }
 .doc-card__arrow {
   font-size: 18px;
-  color: var(--sky) !important;
+  color: var(--sky-ink) !important;
   font-weight: 700;
   flex-shrink: 0;
 }
@@ -7883,78 +7883,78 @@ body.has-active-overlay > footer.footer {
   font-feature-settings: normal;
 }
 
-/* 2. Exact Left-to-Right Set3 Swatch Palette (Light Mode, v93)
-      Existing backgrounds, neutral inks/borders, and v91 near-white card fills
-      remain unchanged. Solid buttons & icon tiles use exact swatch fills with
-      crisp black (#000000) icons/text; text/kickers/tabs use readable --*-ink. */
+/* 2. Exact 7-Section Deep Editorial Palette (Light Mode, v97)
+      Existing light backgrounds (--canvas, --surface, --surface-inset,
+      --surface-hover) and neutral inks remain unchanged. Solid buttons &
+      icon tiles use these exact 7 deep shades with crisp #ffffff text/icons. */
 :root {
-  --on-accent: #000000;
+  --on-accent: #ffffff;
   --tab-ink: #334155;
   --tab-ink-active: #0f172a;
 
-  /* Section 1: Home (Hero) — Stripe 1: Soft Seafoam Teal (#8dd3c8) */
-  --cobalt: #8dd3c8;
-  --cobalt-hover: #72c6b9;
-  --cobalt-rgb: 141, 211, 200;
-  --cobalt-ink: #136358;
-  --cobalt-ink-rgb: 19, 99, 88;
-  --cobalt-on: #000000;
+  /* Section 1. Home (Hero) — Deep Midnight Teal (#114e47) */
+  --cobalt: #114e47;
+  --cobalt-hover: #0c3d38;
+  --cobalt-rgb: 17, 78, 71;
+  --cobalt-ink: #114e47;
+  --cobalt-ink-rgb: 17, 78, 71;
+  --cobalt-on: #ffffff;
 
-  /* Section 2: Search Compositions — Soft Meadow Green (#a1d99b, updated v94) */
-  --teal: #a1d99b;
-  --teal-hover: #86ce7e;
-  --teal-rgb: 161, 217, 155;
-  --teal-ink: #20611a;
-  --teal-ink-rgb: 32, 97, 26;
-  --teal-on: #000000;
+  /* Section 2. Search Compositions — Deep Royal Navy (#153e6d) */
+  --teal: #153e6d;
+  --teal-hover: #10345c;
+  --teal-rgb: 21, 62, 109;
+  --teal-ink: #153e6d;
+  --teal-ink-rgb: 21, 62, 109;
+  --teal-on: #ffffff;
 
-  /* Section 3: Workflow — Stripe 3: Muted Lavender (#bebbda) */
-  --indigo: #bebbda;
-  --indigo-hover: #a8a4cc;
-  --indigo-rgb: 190, 187, 218;
-  --indigo-ink: #4b467a;
-  --indigo-ink-rgb: 75, 70, 122;
-  --indigo-on: #000000;
+  /* Section 3. Workflow — Deep Antique Amber (#6d4f16) */
+  --indigo: #6d4f16;
+  --indigo-hover: #5c4211;
+  --indigo-rgb: 109, 79, 22;
+  --indigo-ink: #6d4f16;
+  --indigo-ink-rgb: 109, 79, 22;
+  --indigo-on: #ffffff;
 
-  /* Section 4: Applications — Stripe 4: Warm Coral Salmon (#fb8071) */
-  --emerald: #fb8071;
-  --emerald-hover: #f96452;
-  --emerald-rgb: 251, 128, 113;
-  --emerald-ink: #962a1d;
-  --emerald-ink-rgb: 150, 42, 29;
-  --emerald-on: #000000;
+  /* Section 4. Applications — Deep Slate Navy (#243963) */
+  --emerald: #243963;
+  --emerald-hover: #1d3054;
+  --emerald-rgb: 36, 57, 99;
+  --emerald-ink: #243963;
+  --emerald-ink-rgb: 36, 57, 99;
+  --emerald-on: #ffffff;
 
-  /* Section 5: Vision — Stripe 5: Dusty Steel Blue (#80b1d2) */
-  --amber: #80b1d2;
-  --amber-hover: #67a0c7;
-  --amber-rgb: 128, 177, 210;
-  --amber-ink: #1c547a;
-  --amber-ink-rgb: 28, 84, 122;
-  --amber-on: #000000;
+  /* Section 5. Vision — Deep Forest Jade (#1b5233) */
+  --amber: #1b5233;
+  --amber-hover: #154329;
+  --amber-rgb: 27, 82, 51;
+  --amber-ink: #1b5233;
+  --amber-ink-rgb: 27, 82, 51;
+  --amber-on: #ffffff;
 
-  /* Section 6: Documents — Stripe 6: Warm Apricot Orange (#fcb462) */
-  --sky: #fcb462;
-  --sky-hover: #faa23d;
-  --sky-rgb: 252, 180, 98;
-  --sky-ink: #874a05;
-  --sky-ink-rgb: 135, 74, 5;
-  --sky-on: #000000;
+  /* Section 6. Documents — Dark Roasted Umber (#663b18) */
+  --sky: #663b18;
+  --sky-hover: #563113;
+  --sky-rgb: 102, 59, 24;
+  --sky-ink: #663b18;
+  --sky-ink-rgb: 102, 59, 24;
+  --sky-on: #ffffff;
 
-  /* Section 7: Team — Stripe 7: Fresh Sage Lime (#b3de6a) */
-  --plum: #b3de6a;
-  --plum-hover: #9ed346;
-  --plum-rgb: 179, 222, 106;
-  --plum-ink: #3f630e;
-  --plum-ink-rgb: 63, 99, 14;
-  --plum-on: #000000;
+  /* Section 7. Team — Deep Royal Indigo (#2b265e) */
+  --plum: #2b265e;
+  --plum-hover: #231f50;
+  --plum-rgb: 43, 38, 94;
+  --plum-ink: #2b265e;
+  --plum-ink-rgb: 43, 38, 94;
+  --plum-on: #ffffff;
 
-  /* Harmonized semantic tones (readable on light pills) */
-  --ok: #1f6b4e;
-  --ok-rgb: 31, 107, 78;
-  --warn: #874a05;
-  --warn-rgb: 135, 74, 5;
-  --bad: #962a1d;
-  --bad-rgb: 150, 42, 29;
+  /* Harmonized semantic tones */
+  --ok: #1b5233;
+  --ok-rgb: 27, 82, 51;
+  --warn: #6d4f16;
+  --warn-rgb: 109, 79, 22;
+  --bad: #8a2c2f;
+  --bad-rgb: 138, 44, 47;
 
   /* Default section-scoped accent variables */
   --sec-accent: var(--cobalt);
@@ -7965,80 +7965,81 @@ body.has-active-overlay > footer.footer {
   --sec-on-accent: var(--cobalt-on);
 }
 
-/* 3. Exact Set3 Swatch Palette (Night Mode, v93)
-      Uses the exact same 7 swatch hexes on existing dark backgrounds with
-      black (#000000) icons/text inside solid pastel fills. */
+/* 3. Restrained, Low-Chroma Night Mode (v97 — old v86/v87 style)
+      Existing dark backgrounds remain unchanged (#030303 / #0f0f0f / #171717).
+      Uses very subtle, desaturated shades of each section's hue with crisp
+      #ffffff text/icons on solid fills and soft --*-ink on dark surfaces. */
 :root[data-theme="dark"] {
-  --on-accent: #000000;
-  --tab-ink: #c5cdd8;
-  --tab-ink-active: #f1f5f9;
+  --on-accent: #ffffff;
+  --tab-ink: #b8c2d0;
+  --tab-ink-active: #eef2f6;
 
-  /* Section 1: Home (Hero) — Stripe 1 (#8dd3c8) */
-  --cobalt: #8dd3c8;
-  --cobalt-hover: #a4ddd4;
-  --cobalt-rgb: 141, 211, 200;
-  --cobalt-ink: #8dd3c8;
-  --cobalt-ink-rgb: 141, 211, 200;
-  --cobalt-on: #000000;
+  /* Section 1. Home (Hero) — Deep Midnight Teal (muted dark #3e6c67) */
+  --cobalt: #3e6c67;
+  --cobalt-hover: #457d77;
+  --cobalt-rgb: 62, 108, 103;
+  --cobalt-ink: #76aca5;
+  --cobalt-ink-rgb: 118, 172, 165;
+  --cobalt-on: #ffffff;
 
-  /* Section 2: Search Compositions — Soft Meadow Green (#a1d99b, updated v94) */
-  --teal: #a1d99b;
-  --teal-hover: #b7e4b2;
-  --teal-rgb: 161, 217, 155;
-  --teal-ink: #a1d99b;
-  --teal-ink-rgb: 161, 217, 155;
-  --teal-on: #000000;
+  /* Section 2. Search Compositions — Deep Royal Navy (muted dark #4b6686) */
+  --teal: #4b6686;
+  --teal-hover: #517298;
+  --teal-rgb: 75, 102, 134;
+  --teal-ink: #8fa4bd;
+  --teal-ink-rgb: 143, 164, 189;
+  --teal-on: #ffffff;
 
-  /* Section 3: Workflow — Stripe 3 (#bebbda) */
-  --indigo: #bebbda;
-  --indigo-hover: #cfcde5;
-  --indigo-rgb: 190, 187, 218;
-  --indigo-ink: #bebbda;
-  --indigo-ink-rgb: 190, 187, 218;
-  --indigo-on: #000000;
+  /* Section 3. Workflow — Deep Antique Amber (muted dark #736241) */
+  --indigo: #736241;
+  --indigo-hover: #857048;
+  --indigo-rgb: 115, 98, 65;
+  --indigo-ink: #b2a07d;
+  --indigo-ink-rgb: 178, 160, 125;
+  --indigo-on: #ffffff;
 
-  /* Section 4: Applications — Stripe 4 (#fb8071) */
-  --emerald: #fb8071;
-  --emerald-hover: #fc9c90;
-  --emerald-rgb: 251, 128, 113;
-  --emerald-ink: #fb8071;
-  --emerald-ink-rgb: 251, 128, 113;
-  --emerald-on: #000000;
+  /* Section 4. Applications — Deep Slate Navy (muted dark #556484) */
+  --emerald: #556484;
+  --emerald-hover: #5c6e95;
+  --emerald-rgb: 85, 100, 132;
+  --emerald-ink: #97a3ba;
+  --emerald-ink-rgb: 151, 163, 186;
+  --emerald-on: #ffffff;
 
-  /* Section 5: Vision — Stripe 5 (#80b1d2) */
-  --amber: #80b1d2;
-  --amber-hover: #9bc2dc;
-  --amber-rgb: 128, 177, 210;
-  --amber-ink: #80b1d2;
-  --amber-ink-rgb: 128, 177, 210;
-  --amber-on: #000000;
+  /* Section 5. Vision — Deep Forest Jade (muted dark #456c56) */
+  --amber: #456c56;
+  --amber-hover: #4d7d62;
+  --amber-rgb: 69, 108, 86;
+  --amber-ink: #82ab94;
+  --amber-ink-rgb: 130, 171, 148;
+  --amber-on: #ffffff;
 
-  /* Section 6: Documents — Stripe 6 (#fcb462) */
-  --sky: #fcb462;
-  --sky-hover: #fdc686;
-  --sky-rgb: 252, 180, 98;
-  --sky-ink: #fcb462;
-  --sky-ink-rgb: 252, 180, 98;
-  --sky-on: #000000;
+  /* Section 6. Documents — Dark Roasted Umber (muted dark #7a5f48) */
+  --sky: #7a5f48;
+  --sky-hover: #8c6b4f;
+  --sky-rgb: 122, 95, 72;
+  --sky-ink: #b69e8a;
+  --sky-ink-rgb: 182, 158, 138;
+  --sky-on: #ffffff;
 
-  /* Section 7: Team — Stripe 7 (#b3de6a) */
-  --plum: #b3de6a;
-  --plum-hover: #c4e68a;
-  --plum-rgb: 179, 222, 106;
-  --plum-ink: #b3de6a;
-  --plum-ink-rgb: 179, 222, 106;
-  --plum-on: #000000;
+  /* Section 7. Team — Deep Royal Indigo (muted dark #605b8f) */
+  --plum: #605b8f;
+  --plum-hover: #6963a0;
+  --plum-rgb: 96, 91, 143;
+  --plum-ink: #a19fbf;
+  --plum-ink-rgb: 161, 159, 191;
+  --plum-on: #ffffff;
 
-  /* Harmonized semantic tones */
-  --ok: #8dd3c8;
-  --ok-rgb: 141, 211, 200;
-  --warn: #fcb462;
-  --warn-rgb: 252, 180, 98;
-  --bad: #fb8071;
-  --bad-rgb: 251, 128, 113;
+  /* Harmonized muted semantic tones */
+  --ok: #7eab91;
+  --ok-rgb: 126, 171, 145;
+  --warn: #b4a079;
+  --warn-rgb: 180, 160, 121;
+  --bad: #c78b8d;
+  --bad-rgb: 199, 139, 141;
 
-  --tab-bg: rgba(var(--cobalt-rgb), 0.16);
-  --tab-bg-hover: rgba(var(--cobalt-rgb), 0.12);
+  --tab-bg: rgba(var(--cobalt-rgb), 0.14);
+  --tab-bg-hover: rgba(var(--cobalt-rgb), 0.10);
 }
 
 /* 4. Section-Scoped Token Binding (Distinct Hue, Identical Recipe) */
@@ -8941,18 +8942,18 @@ body[data-active-nav="team"],         .card--plum-frame    { --sec-on-accent: va
 
 
 /* ================================================================
-   AtomAI v90 Additions — Light-Mode Pastel Shading, Deep Same-Hue
-   On-Accent Ink on Pastel Fills, & Crisp Borders/Scrubbers
+   AtomAI v97 Additions — Deep Light Theme (White Text & Icons on
+   Filled Shades) & Restrained Low-Color Night Mode (v86/v87 Style)
    ================================================================ */
 
-/* Bind --sec-accent-ink-rgb per section */
-body[data-active-nav="top"],          .card--cobalt-frame  { --sec-accent-ink-rgb: var(--cobalt-ink-rgb);  --nav-ind-ink: var(--cobalt-ink); }
-body[data-active-nav="compositions"], .card--teal-frame    { --sec-accent-ink-rgb: var(--teal-ink-rgb);    --nav-ind-ink: var(--teal-ink); }
-body[data-active-nav="discovery"],    .card--indigo-frame  { --sec-accent-ink-rgb: var(--indigo-ink-rgb);  --nav-ind-ink: var(--indigo-ink); }
-body[data-active-nav="applications"], .card--emerald-frame { --sec-accent-ink-rgb: var(--emerald-ink-rgb); --nav-ind-ink: var(--emerald-ink); }
-body[data-active-nav="vision"],       .card--amber-frame   { --sec-accent-ink-rgb: var(--amber-ink-rgb);   --nav-ind-ink: var(--amber-ink); }
-body[data-active-nav="documents"],    .card--sky-frame     { --sec-accent-ink-rgb: var(--sky-ink-rgb);     --nav-ind-ink: var(--sky-ink); }
-body[data-active-nav="team"],         .card--plum-frame    { --sec-accent-ink-rgb: var(--plum-ink-rgb);    --nav-ind-ink: var(--plum-ink); }
+/* Bind --sec-accent-ink-rgb & nav indicator helpers per section */
+body[data-active-nav="top"],          .card--cobalt-frame  { --sec-accent-ink-rgb: var(--cobalt-ink-rgb);  --sec-on-accent: #ffffff; }
+body[data-active-nav="compositions"], .card--teal-frame    { --sec-accent-ink-rgb: var(--teal-ink-rgb);    --sec-on-accent: #ffffff; }
+body[data-active-nav="discovery"],    .card--indigo-frame  { --sec-accent-ink-rgb: var(--indigo-ink-rgb);  --sec-on-accent: #ffffff; }
+body[data-active-nav="applications"], .card--emerald-frame { --sec-accent-ink-rgb: var(--emerald-ink-rgb); --sec-on-accent: #ffffff; }
+body[data-active-nav="vision"],       .card--amber-frame   { --sec-accent-ink-rgb: var(--amber-ink-rgb);   --sec-on-accent: #ffffff; }
+body[data-active-nav="documents"],    .card--sky-frame     { --sec-accent-ink-rgb: var(--sky-ink-rgb);     --sec-on-accent: #ffffff; }
+body[data-active-nav="team"],         .card--plum-frame    { --sec-accent-ink-rgb: var(--plum-ink-rgb);    --sec-on-accent: #ffffff; }
 
 .nav-tab[data-nav="compositions"] { --sec-accent-ink-rgb: var(--teal-ink-rgb); }
 .nav-tab[data-nav="discovery"]    { --sec-accent-ink-rgb: var(--indigo-ink-rgb); }
@@ -8961,372 +8962,7 @@ body[data-active-nav="team"],         .card--plum-frame    { --sec-accent-ink-rg
 .nav-tab[data-nav="documents"]    { --sec-accent-ink-rgb: var(--sky-ink-rgb); }
 .nav-tab[data-nav="team"]         { --sec-accent-ink-rgb: var(--plum-ink-rgb); }
 
-.topbar__nav[data-active-nav="top"]          { --nav-ind-ink-rgb: var(--cobalt-ink-rgb);  --nav-ind-bar: var(--cobalt-ink); }
-.topbar__nav[data-active-nav="compositions"] { --nav-ind-ink-rgb: var(--teal-ink-rgb);    --nav-ind-bar: var(--teal-ink); }
-.topbar__nav[data-active-nav="discovery"]    { --nav-ind-ink-rgb: var(--indigo-ink-rgb);  --nav-ind-bar: var(--indigo-ink); }
-.topbar__nav[data-active-nav="applications"] { --nav-ind-ink-rgb: var(--emerald-ink-rgb); --nav-ind-bar: var(--emerald-ink); }
-.topbar__nav[data-active-nav="vision"]       { --nav-ind-ink-rgb: var(--amber-ink-rgb);   --nav-ind-bar: var(--amber-ink); }
-.topbar__nav[data-active-nav="documents"]    { --nav-ind-ink-rgb: var(--sky-ink-rgb);     --nav-ind-bar: var(--sky-ink); }
-.topbar__nav[data-active-nav="team"]         { --nav-ind-ink-rgb: var(--plum-ink-rgb);    --nav-ind-bar: var(--plum-ink); }
-
-/* 1. Deep same-hue dark text/icons on ALL solid pastel buttons & tiles (Light & Dark) */
-.btn--cobalt  { color: var(--cobalt-on);  border-color: rgba(var(--cobalt-ink-rgb), 0.22); }
-.btn--teal    { color: var(--teal-on);    border-color: rgba(var(--teal-ink-rgb), 0.22); }
-.btn--indigo  { color: var(--indigo-on);  border-color: rgba(var(--indigo-ink-rgb), 0.22); }
-.btn--emerald { color: var(--emerald-on); border-color: rgba(var(--emerald-ink-rgb), 0.22); }
-.btn--amber   { color: var(--amber-on);   border-color: rgba(var(--amber-ink-rgb), 0.22); }
-.btn--sky     { color: var(--sky-on);     border-color: rgba(var(--sky-ink-rgb), 0.22); }
-.btn--plum    { color: var(--plum-on);    border-color: rgba(var(--plum-ink-rgb), 0.22); }
-
-.btn--back {
-  color: var(--sec-on-accent) !important;
-  border-color: rgba(var(--sec-accent-ink-rgb), 0.24) !important;
-  box-shadow: 0 2px 6px rgba(var(--sec-accent-ink-rgb), 0.14);
-}
-.btn--back:hover:not(:disabled) {
-  color: var(--sec-on-accent) !important;
-  border-color: rgba(var(--sec-accent-ink-rgb), 0.36) !important;
-  box-shadow: 0 4px 10px rgba(var(--sec-accent-ink-rgb), 0.18);
-}
-:root[data-theme="dark"] .btn--back {
-  color: var(--sec-on-accent) !important;
-  border-color: transparent !important;
-  box-shadow: none;
-}
-
-.box-head__icon--cobalt  { color: var(--cobalt-on);  border: 1px solid rgba(var(--cobalt-ink-rgb), 0.18); }
-.box-head__icon--teal,
-.gateway-icon-tile,
-.gateway-badge--teal,
-.gateway-badge--green    { color: var(--teal-on);    border: 1px solid rgba(var(--teal-ink-rgb), 0.18); }
-.gateway-badge--blue     { color: var(--cobalt-on);  border: 1px solid rgba(var(--cobalt-ink-rgb), 0.18); }
-.box-head__icon--indigo  { color: var(--indigo-on);  border: 1px solid rgba(var(--indigo-ink-rgb), 0.18); }
-.box-head__icon--emerald { color: var(--emerald-on); border: 1px solid rgba(var(--emerald-ink-rgb), 0.18); }
-.box-head__icon--amber   { color: var(--amber-on);   border: 1px solid rgba(var(--amber-ink-rgb), 0.18); }
-.box-head__icon--sky,
-.doc-card__ico,
-.doc-reader__ico         { color: var(--sky-on);     border: 1px solid rgba(var(--sky-ink-rgb), 0.18); }
-.box-head__icon--plum    { color: var(--plum-on);    border: 1px solid rgba(var(--plum-ink-rgb), 0.18); }
-
-.video-module__overlay-btn {
-  color: var(--cobalt-on);
-  border: 1px solid rgba(var(--cobalt-ink-rgb), 0.22);
-  box-shadow: 0 8px 22px rgba(var(--cobalt-ink-rgb), 0.30), 0 0 0 4px rgba(255, 255, 255, 0.35);
-}
-.vm-btn--play,
-.vm-btn--play:hover:not(:disabled) {
-  color: var(--cobalt-on);
-  border: 1px solid rgba(var(--cobalt-ink-rgb), 0.22);
-  box-shadow: 0 1px 4px rgba(var(--cobalt-ink-rgb), 0.18);
-}
-
-/* Soft, clean pastel tile sheen & gentle shadow in Light Mode */
-.box-head__icon,
-.gateway-icon-tile {
-  background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0) 60%, rgba(0, 0, 0, 0.04) 100%);
-  box-shadow: 0 4px 12px rgba(var(--sec-accent-ink-rgb), 0.12);
-}
-.gateway-badge,
-.doc-card__ico,
-.doc-reader__ico {
-  background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0) 60%, rgba(0, 0, 0, 0.04) 100%);
-  box-shadow: 0 3px 8px rgba(var(--sec-accent-ink-rgb), 0.10);
-}
-:root[data-theme="dark"] .box-head__icon,
-:root[data-theme="dark"] .gateway-icon-tile,
-:root[data-theme="dark"] .gateway-badge,
-:root[data-theme="dark"] .doc-card__ico,
-:root[data-theme="dark"] .doc-reader__ico {
-  border-color: transparent;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.34);
-}
-:root[data-theme="dark"] .video-module__overlay-btn,
-:root[data-theme="dark"] .vm-btn--play {
-  border-color: transparent;
-}
-
-/* 2. Topbar Tabs & Gliding Indicator — Crisp Pastel Pill in Light Mode */
-@media (min-width: 921px) {
-  .nav-tab:hover {
-    background: rgba(var(--sec-accent-rgb), 0.28);
-    color: var(--sec-accent-ink);
-  }
-  .nav-indicator {
-    background: rgba(var(--nav-ind-rgb, var(--cobalt-rgb)), 0.38);
-    box-shadow:
-      inset 0 0 0 1px rgba(var(--nav-ind-ink-rgb, var(--cobalt-ink-rgb)), 0.18),
-      inset 0 -2.5px 0 var(--nav-ind-bar, var(--cobalt-ink));
-  }
-  :root[data-theme="dark"] .nav-tab:hover {
-    background: rgba(var(--sec-accent-rgb), 0.14);
-    color: var(--sec-accent-ink);
-  }
-  :root[data-theme="dark"] .nav-indicator {
-    background: rgba(var(--nav-ind-rgb, var(--cobalt-rgb)), 0.17);
-    box-shadow:
-      inset 0 0 0 1px rgba(var(--nav-ind-rgb, var(--cobalt-rgb)), 0.30),
-      inset 0 -2.5px 0 var(--nav-ind-accent, var(--cobalt));
-  }
-}
-@media (max-width: 920px) {
-  .nav-tab.active {
-    background: rgba(var(--sec-accent-rgb), 0.34);
-    color: var(--sec-accent-ink);
-    box-shadow: inset 3px 0 0 var(--sec-accent-ink);
-  }
-  :root[data-theme="dark"] .nav-tab.active {
-    background: rgba(var(--sec-accent-rgb), 0.17);
-    color: var(--sec-accent-ink);
-    box-shadow: inset 3px 0 0 var(--sec-accent);
-  }
-}
-
-.theme-toggle {
-  color: var(--cobalt-ink);
-  background: rgba(var(--cobalt-rgb), 0.26);
-  border-color: rgba(var(--cobalt-ink-rgb), 0.22);
-}
-:root[data-theme="dark"] .theme-toggle {
-  color: var(--amber-ink);
-  background: rgba(var(--amber-rgb), 0.14);
-  border-color: rgba(var(--amber-rgb), 0.28);
-}
-
-/* 3. Outer Section Cards & Subtle Pastel Shading (Light Mode) */
-.card--cobalt-frame,
-.card--teal-frame,
-.card--indigo-frame,
-.card--emerald-frame,
-.card--amber-frame,
-.card--sky-frame,
-.card--plum-frame {
-  border: 1px solid rgba(var(--sec-accent-rgb), 0.80);
-  border-top: 4px solid var(--sec-accent);
-  background-image: linear-gradient(180deg, rgba(var(--sec-accent-rgb), 0.04) 0%, rgba(var(--sec-accent-rgb), 0) 76px);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(var(--sec-accent-ink-rgb), 0.05);
-}
-@media (hover: hover) and (pointer: fine) {
-  .card--cobalt-frame:hover,
-  .card--teal-frame:hover,
-  .card--indigo-frame:hover,
-  .card--emerald-frame:hover,
-  .card--amber-frame:hover,
-  .card--sky-frame:hover,
-  .card--plum-frame:hover {
-    border-color: var(--sec-accent-hover);
-    border-top-color: var(--sec-accent-hover);
-    box-shadow: 0 10px 26px rgba(var(--sec-accent-ink-rgb), 0.11);
-  }
-}
-:root[data-theme="dark"] .card--cobalt-frame,
-:root[data-theme="dark"] .card--teal-frame,
-:root[data-theme="dark"] .card--indigo-frame,
-:root[data-theme="dark"] .card--emerald-frame,
-:root[data-theme="dark"] .card--amber-frame,
-:root[data-theme="dark"] .card--sky-frame,
-:root[data-theme="dark"] .card--plum-frame {
-  background-image: none;
-  border-width: 1px;
-  border-top-width: 3px;
-  border-color: rgba(var(--sec-accent-rgb), 0.22);
-  border-top-color: rgba(var(--sec-accent-rgb), 0.78);
-  box-shadow: none;
-}
-
-/* 4. Inner Content Blocks — Near-White Whisper Tint & Crisp Border in Light Mode (v91) */
-.gateway-box,
-.flow-tile,
-.app-preview-card,
-.milestone--compact,
-.doc-card,
-.doc-card--live,
-.doc-card--mini,
-.kpi,
-.team-thumb,
-.fig-card,
-.person {
-  background: rgba(var(--sec-accent-rgb), 0.05);
-  border: 1px solid rgba(var(--sec-accent-rgb), 0.56);
-}
-.card--amber-frame .milestone--done {
-  background: rgba(var(--amber-rgb), 0.09) !important;
-  border-color: rgba(var(--amber-ink-rgb), 0.30) !important;
-}
-@media (hover: hover) and (pointer: fine) {
-  .gateway-box:hover,
-  .flow-tile:hover,
-  .app-preview-card:hover,
-  .milestone--compact:hover,
-  .doc-card:hover,
-  .doc-card--live:hover,
-  .doc-card--mini:hover,
-  .kpi:hover,
-  .team-thumb:hover,
-  .fig-card:hover,
-  .person:hover {
-    background: rgba(var(--sec-accent-rgb), 0.12) !important;
-    border-color: var(--sec-accent-hover) !important;
-    box-shadow: 0 8px 20px rgba(var(--sec-accent-ink-rgb), 0.09);
-  }
-}
-:root[data-theme="dark"] .gateway-box,
-:root[data-theme="dark"] .flow-tile,
-:root[data-theme="dark"] .app-preview-card,
-:root[data-theme="dark"] .milestone--compact,
-:root[data-theme="dark"] .doc-card,
-:root[data-theme="dark"] .doc-card--live,
-:root[data-theme="dark"] .doc-card--mini,
-:root[data-theme="dark"] .kpi,
-:root[data-theme="dark"] .team-thumb,
-:root[data-theme="dark"] .fig-card,
-:root[data-theme="dark"] .person {
-  background: var(--surface-inset);
-  border-color: rgba(var(--sec-accent-rgb), 0.18);
-}
-@media (hover: hover) and (pointer: fine) {
-  :root[data-theme="dark"] .gateway-box:hover,
-  :root[data-theme="dark"] .flow-tile:hover,
-  :root[data-theme="dark"] .app-preview-card:hover,
-  :root[data-theme="dark"] .milestone--compact:hover,
-  :root[data-theme="dark"] .doc-card:hover,
-  :root[data-theme="dark"] .doc-card--live:hover,
-  :root[data-theme="dark"] .doc-card--mini:hover,
-  :root[data-theme="dark"] .kpi:hover,
-  :root[data-theme="dark"] .team-thumb:hover,
-  :root[data-theme="dark"] .fig-card:hover,
-  :root[data-theme="dark"] .person:hover {
-    background: var(--surface-hover) !important;
-    border-color: rgba(var(--sec-accent-rgb), 0.56) !important;
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
-  }
-}
-
-/* 5. Badges, Segmented Controls, Jump Pills, & Video Scrubber Track */
-.badge--sky   { background: rgba(var(--sky-rgb), 0.34);    border-color: rgba(var(--sky-ink-rgb), 0.24);    color: var(--sky-ink); }
-.badge--plum  { background: rgba(var(--plum-rgb), 0.38);   border-color: rgba(var(--plum-ink-rgb), 0.24);   color: var(--plum-ink); }
-.badge--known { background: rgba(var(--cobalt-rgb), 0.34); border-color: rgba(var(--cobalt-ink-rgb), 0.24); color: var(--cobalt-ink); }
-.video-module__badge {
-  background: rgba(var(--cobalt-rgb), 0.42);
-  border-color: rgba(var(--cobalt-ink-rgb), 0.24);
-  color: var(--cobalt-on);
-}
-:root[data-theme="dark"] .video-module__badge {
-  background: rgba(var(--cobalt-rgb), 0.18);
-  border-color: rgba(var(--cobalt-rgb), 0.34);
-  color: var(--cobalt-ink);
-}
-.card--teal-frame .seg-btn.is-active,
-.card--teal-frame .seg-item input:checked + span {
-  background: rgba(var(--teal-rgb), 0.36);
-  border-color: rgba(var(--teal-ink-rgb), 0.28);
-  color: var(--teal-ink);
-}
-.jump-pill:hover:not(.jump-pill--disabled) {
-  background: rgba(var(--sec-accent-rgb), 0.28);
-  border-color: rgba(var(--sec-accent-ink-rgb), 0.32);
-  color: var(--sec-accent-ink);
-}
-.funnel-step--accent {
-  background: rgba(var(--indigo-rgb), 0.09);
-  border-color: rgba(var(--indigo-ink-rgb), 0.28);
-}
-.family-item--current {
-  background: rgba(var(--teal-rgb), 0.09);
-  border-color: rgba(var(--teal-ink-rgb), 0.28);
-}
-
-/* Crisp video scrubber track in Light Mode (uses readable cobalt-ink) */
-.video-module__range::-webkit-slider-runnable-track {
-  background: linear-gradient(
-    to right,
-    var(--cobalt-ink) 0%,
-    var(--cobalt-ink) var(--vm-pct, 0%),
-    rgba(var(--cobalt-rgb), 0.65) var(--vm-pct, 0%),
-    rgba(var(--cobalt-rgb), 0.65) var(--vm-buf, 0%),
-    var(--border-strong) var(--vm-buf, 0%),
-    var(--border-strong) 100%
-  );
-}
-.video-module__range::-moz-range-progress {
-  background: var(--cobalt-ink);
-}
-.video-module__range::-webkit-slider-thumb,
-.video-module__range::-moz-range-thumb {
-  background: var(--cobalt-ink);
-}
-
-/* Fullscreen video dock (always sits on dark #24272c dock) */
-.video-module:fullscreen .vm-btn--play,
-.video-module:-webkit-full-screen .vm-btn--play {
-  background: #8dbad8;
-  color: #0b2233;
-  border: 0;
-}
-.video-module:fullscreen .vm-btn--play:hover:not(:disabled),
-.video-module:-webkit-full-screen .vm-btn--play:hover:not(:disabled) {
-  background: #a4c8e0;
-  color: #0b2233;
-}
-.video-module:fullscreen .video-module__range::-webkit-slider-runnable-track,
-.video-module:-webkit-full-screen .video-module__range::-webkit-slider-runnable-track {
-  background: linear-gradient(
-    to right,
-    #8dbad8 0%,
-    #8dbad8 var(--vm-pct, 0%),
-    rgba(141, 186, 216, 0.30) var(--vm-pct, 0%),
-    rgba(141, 186, 216, 0.30) var(--vm-buf, 0%),
-    rgba(156, 163, 175, 0.28) var(--vm-buf, 0%),
-    rgba(156, 163, 175, 0.28) 100%
-  );
-}
-.video-module:fullscreen .video-module__range::-moz-range-progress,
-.video-module:-webkit-full-screen .video-module__range::-moz-range-progress {
-  background: #8dbad8;
-}
-.video-module:fullscreen .video-module__range::-webkit-slider-thumb,
-.video-module:-webkit-full-screen .video-module__range::-webkit-slider-thumb,
-.video-module:fullscreen .video-module__range::-moz-range-thumb,
-.video-module:-webkit-full-screen .video-module__range::-moz-range-thumb {
-  background: #a4c8e0;
-  border-color: #1f2227;
-}
-
-/* Keep form focus rings crisp in Light Mode */
-input:focus,
-select:focus,
-textarea:focus {
-  border-color: var(--sec-accent-ink);
-  box-shadow: 0 0 0 3px rgba(var(--sec-accent-rgb), 0.42);
-}
-:root[data-theme="dark"] input:focus,
-:root[data-theme="dark"] select:focus,
-:root[data-theme="dark"] textarea:focus {
-  border-color: var(--sec-accent);
-  box-shadow: 0 0 0 3px rgba(var(--sec-accent-rgb), 0.20);
-}
-
-
-/* ================================================================
-   AtomAI v91 Additions — Near-White Whisper Card Fills (Light Mode)
-   ================================================================ */
-.milestone--detail,
-.app-detail__visual,
-.gallery-group {
-  background: rgba(var(--sec-accent-rgb), 0.05);
-}
-:root[data-theme="dark"] .milestone--detail,
-:root[data-theme="dark"] .app-detail__visual,
-:root[data-theme="dark"] .gallery-group {
-  background: var(--surface-inset);
-}
-
-
-/* ================================================================
-   AtomAI v93 Additions — Crisp Black Icons Across All Boxes,
-   Exact Set3 Stripe Order, & Visible Hairlines for Pale Yellow
-   ================================================================ */
-
-/* 1. Black icons & text inside ALL solid pastel boxes and buttons (Light & Dark) */
+/* 1. Crisp WHITE text & icons inside ALL solid filled boxes and buttons (Light & Dark) */
 #compositions .gateway-icon-tile,
 .card--teal-frame .gateway-icon-tile,
 .gateway-icon-tile,
@@ -9336,6 +8972,7 @@ textarea:focus {
 .doc-reader__ico,
 .video-module__badge,
 .video-module__overlay-btn,
+.video-module__fallback-ico,
 .vm-btn--play,
 .vm-btn--play:hover:not(:disabled),
 .nav-tab.active .nav-tab__ico,
@@ -9357,6 +8994,7 @@ textarea:focus {
 :root[data-theme="dark"] .doc-reader__ico,
 :root[data-theme="dark"] .video-module__badge,
 :root[data-theme="dark"] .video-module__overlay-btn,
+:root[data-theme="dark"] .video-module__fallback-ico,
 :root[data-theme="dark"] .vm-btn--play,
 :root[data-theme="dark"] .vm-btn--play:hover:not(:disabled),
 :root[data-theme="dark"] .btn--cobalt,
@@ -9368,77 +9006,348 @@ textarea:focus {
 :root[data-theme="dark"] .btn--plum,
 :root[data-theme="dark"] .btn--back,
 :root[data-theme="dark"] .btn--back:hover:not(:disabled) {
-  color: #000000 !important;
+  color: #ffffff !important;
 }
 
-/* Keep small video title badge filled with solid pastel in Dark Mode so black icon stays sharp */
-:root[data-theme="dark"] .video-module__badge {
+/* Solid fills for small video title badge & fallback icon (white play icon inside) */
+.video-module__badge,
+.video-module__fallback-ico {
   background: var(--cobalt);
   border-color: transparent;
 }
-.video-module__fallback-ico {
+:root[data-theme="dark"] .video-module__badge,
+:root[data-theme="dark"] .video-module__fallback-ico {
   background: var(--cobalt);
-  color: #000000;
+  border-color: transparent;
 }
 
-/* 2. Bare icons (no pastel box): crisp black in Light Mode, light ink in Dark Mode */
+/* Refined button borders & tile sheen */
+.btn--cobalt, .btn--teal, .btn--indigo, .btn--emerald, .btn--amber, .btn--sky, .btn--plum {
+  border-color: transparent;
+}
+.btn--back {
+  background: var(--sec-accent) !important;
+  border-color: var(--sec-accent) !important;
+  box-shadow: 0 2px 6px rgba(var(--sec-accent-rgb), 0.22);
+}
+.btn--back:hover:not(:disabled) {
+  background: var(--sec-accent-hover) !important;
+  border-color: var(--sec-accent-hover) !important;
+  box-shadow: 0 4px 10px rgba(var(--sec-accent-rgb), 0.28);
+}
+:root[data-theme="dark"] .btn--back,
+:root[data-theme="dark"] .btn--back:hover:not(:disabled) {
+  box-shadow: none;
+}
+
+.box-head__icon,
+.gateway-icon-tile {
+  border: 0;
+  background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 58%, rgba(0, 0, 0, 0.10) 100%);
+  box-shadow: 0 4px 12px rgba(var(--sec-accent-rgb), 0.22);
+}
+.gateway-badge,
+.doc-card__ico,
+.doc-reader__ico {
+  border: 0;
+  background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 58%, rgba(0, 0, 0, 0.10) 100%);
+  box-shadow: 0 3px 8px rgba(var(--sec-accent-rgb), 0.18);
+}
+:root[data-theme="dark"] .box-head__icon,
+:root[data-theme="dark"] .gateway-icon-tile,
+:root[data-theme="dark"] .gateway-badge,
+:root[data-theme="dark"] .doc-card__ico,
+:root[data-theme="dark"] .doc-reader__ico {
+  background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.10) 0%, rgba(0, 0, 0, 0.10) 100%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.36);
+}
+
+/* 2. Bare icons (no filled box): appropriate crisp ink on Light vs Dark surfaces */
 .info-bar__icon,
-.info-bar__icon--teal,
-.info-bar__icon--emerald,
-.info-bar__icon--cobalt,
-.info-bar__icon--indigo,
-.info-bar__icon--ok,
-.info-bar__icon--warn,
+.info-bar__icon--teal    { color: var(--teal-ink); }
+.info-bar__icon--emerald { color: var(--emerald-ink); }
+.info-bar__icon--cobalt  { color: var(--cobalt-ink); }
+.info-bar__icon--indigo  { color: var(--indigo-ink); }
+.info-bar__icon--ok      { color: var(--ok); }
+.info-bar__icon--warn    { color: var(--warn); }
 .btn--outline .btn__ico,
-.vm-btn--icon,
-.theme-toggle,
-.nav-tab__ico {
-  color: #000000;
-}
-.families-menu-btn svg circle {
-  fill: #000000;
-}
+.vm-btn--icon            { color: var(--ink); }
+.nav-tab:not(.active) .nav-tab__ico { color: var(--sec-accent-ink); }
+.families-menu-btn svg circle { fill: var(--ink); }
 
-:root[data-theme="dark"] .info-bar__icon,
-:root[data-theme="dark"] .info-bar__icon--teal,
-:root[data-theme="dark"] .info-bar__icon--emerald,
-:root[data-theme="dark"] .info-bar__icon--cobalt,
-:root[data-theme="dark"] .info-bar__icon--indigo,
-:root[data-theme="dark"] .info-bar__icon--ok,
-:root[data-theme="dark"] .info-bar__icon--warn,
 :root[data-theme="dark"] .btn--outline .btn__ico,
 :root[data-theme="dark"] .vm-btn--icon,
-:root[data-theme="dark"] .nav-tab:not(.active) .nav-tab__ico {
-  color: var(--ink);
-}
-:root[data-theme="dark"] .families-menu-btn svg circle {
-  fill: var(--ink);
-}
+:root[data-theme="dark"] .nav-tab:not(.active) .nav-tab__ico { color: var(--ink); }
+:root[data-theme="dark"] .families-menu-btn svg circle { fill: var(--ink); }
 
-/* Dark-mode theme-toggle sun uses warm apricot (#fcb462 = Stripe 6 / --sky) */
-:root[data-theme="dark"] .theme-toggle {
-  color: var(--sky-ink);
-  background: rgba(var(--sky-rgb), 0.16);
-  border-color: rgba(var(--sky-rgb), 0.30);
-}
-
-/* 3. Section 2 (#a1d99b Soft Meadow Green): keep kicker readable (standard v90/v91 borders apply) */
+/* Keep Search kicker readable against light & dark surfaces */
 #compositions .gateway-kicker,
 .card--teal-frame .gateway-kicker {
   color: var(--teal-ink) !important;
 }
 
-/* 4. Fullscreen video dock (always dark #24272c) — Stripe 1 (#8dd3c8) + black play icon */
+/* 3. Topbar Tabs, Theme Toggle & Gliding Indicator */
+.theme-toggle {
+  color: var(--cobalt-ink);
+  background: rgba(var(--cobalt-rgb), 0.08);
+  border-color: rgba(var(--cobalt-rgb), 0.24);
+}
+:root[data-theme="dark"] .theme-toggle {
+  color: var(--indigo-ink);
+  background: rgba(var(--indigo-rgb), 0.14);
+  border-color: rgba(var(--indigo-rgb), 0.28);
+}
+
+@media (min-width: 921px) {
+  .nav-tab:hover {
+    background: rgba(var(--sec-accent-rgb), 0.08);
+    color: var(--sec-accent-ink);
+  }
+  .nav-indicator {
+    background: rgba(var(--nav-ind-rgb, var(--cobalt-rgb)), 0.10);
+    box-shadow:
+      inset 0 0 0 1px rgba(var(--nav-ind-rgb, var(--cobalt-rgb)), 0.22),
+      inset 0 -2.5px 0 var(--nav-ind-accent, var(--cobalt));
+  }
+  :root[data-theme="dark"] .nav-tab:hover {
+    background: rgba(var(--sec-accent-rgb), 0.13);
+    color: var(--sec-accent-ink);
+  }
+  :root[data-theme="dark"] .nav-indicator {
+    background: rgba(var(--nav-ind-rgb, var(--cobalt-rgb)), 0.15);
+    box-shadow:
+      inset 0 0 0 1px rgba(var(--nav-ind-rgb, var(--cobalt-rgb)), 0.26),
+      inset 0 -2.5px 0 var(--nav-ind-accent, var(--cobalt));
+  }
+}
+@media (max-width: 920px) {
+  .nav-tab.active {
+    background: rgba(var(--sec-accent-rgb), 0.10);
+    color: var(--sec-accent-ink);
+    box-shadow: inset 3px 0 0 var(--sec-accent);
+  }
+  :root[data-theme="dark"] .nav-tab.active {
+    background: rgba(var(--sec-accent-rgb), 0.15);
+    color: var(--sec-accent-ink);
+    box-shadow: inset 3px 0 0 var(--sec-accent);
+  }
+}
+
+/* 4. Outer Section Cards — Subtle Editorial Frame (Light) & Minimal-Color (Dark) */
+.card--cobalt-frame,
+.card--teal-frame,
+.card--indigo-frame,
+.card--emerald-frame,
+.card--amber-frame,
+.card--sky-frame,
+.card--plum-frame {
+  border: 1px solid rgba(var(--sec-accent-rgb), 0.24);
+  border-top: 3.5px solid var(--sec-accent);
+  background-image: linear-gradient(180deg, rgba(var(--sec-accent-rgb), 0.035) 0%, rgba(var(--sec-accent-rgb), 0) 76px);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.03);
+}
+@media (hover: hover) and (pointer: fine) {
+  .card--cobalt-frame:hover,
+  .card--teal-frame:hover,
+  .card--indigo-frame:hover,
+  .card--emerald-frame:hover,
+  .card--amber-frame:hover,
+  .card--sky-frame:hover,
+  .card--plum-frame:hover {
+    border-color: rgba(var(--sec-accent-rgb), 0.62);
+    border-top-color: var(--sec-accent);
+    box-shadow: 0 10px 26px rgba(var(--sec-accent-rgb), 0.10);
+  }
+}
+:root[data-theme="dark"] .card--cobalt-frame,
+:root[data-theme="dark"] .card--teal-frame,
+:root[data-theme="dark"] .card--indigo-frame,
+:root[data-theme="dark"] .card--emerald-frame,
+:root[data-theme="dark"] .card--amber-frame,
+:root[data-theme="dark"] .card--sky-frame,
+:root[data-theme="dark"] .card--plum-frame {
+  background-image: none;
+  border-width: 1px;
+  border-top-width: 2.5px;
+  border-color: rgba(var(--sec-accent-rgb), 0.20);
+  border-top-color: rgba(var(--sec-accent-rgb), 0.68);
+  box-shadow: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  :root[data-theme="dark"] .card--cobalt-frame:hover,
+  :root[data-theme="dark"] .card--teal-frame:hover,
+  :root[data-theme="dark"] .card--indigo-frame:hover,
+  :root[data-theme="dark"] .card--emerald-frame:hover,
+  :root[data-theme="dark"] .card--amber-frame:hover,
+  :root[data-theme="dark"] .card--sky-frame:hover,
+  :root[data-theme="dark"] .card--plum-frame:hover {
+    border-color: rgba(var(--sec-accent-rgb), 0.48);
+    border-top-color: var(--sec-accent);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.50);
+  }
+}
+
+/* 5. Inner Content Blocks — Near-White Whisper Tint (Light) & Neutral Dark (Dark) */
+.gateway-box,
+.flow-tile,
+.app-preview-card,
+.milestone--compact,
+.milestone--detail,
+.app-detail__visual,
+.gallery-group,
+.doc-card,
+.doc-card--live,
+.doc-card--mini,
+.kpi,
+.team-thumb,
+.fig-card,
+.person {
+  background: rgba(var(--sec-accent-rgb), 0.03);
+  border: 1px solid rgba(var(--sec-accent-rgb), 0.20);
+}
+.card--amber-frame .milestone--done {
+  background: rgba(var(--amber-rgb), 0.06) !important;
+  border-color: rgba(var(--amber-rgb), 0.34) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  .gateway-box:hover,
+  .flow-tile:hover,
+  .app-preview-card:hover,
+  .milestone--compact:hover,
+  .doc-card:hover,
+  .doc-card--live:hover,
+  .doc-card--mini:hover,
+  .kpi:hover,
+  .team-thumb:hover,
+  .fig-card:hover,
+  .person:hover {
+    background: rgba(var(--sec-accent-rgb), 0.075) !important;
+    border-color: rgba(var(--sec-accent-rgb), 0.55) !important;
+    box-shadow: 0 8px 20px rgba(var(--sec-accent-rgb), 0.10);
+  }
+}
+:root[data-theme="dark"] .gateway-box,
+:root[data-theme="dark"] .flow-tile,
+:root[data-theme="dark"] .app-preview-card,
+:root[data-theme="dark"] .milestone--compact,
+:root[data-theme="dark"] .milestone--detail,
+:root[data-theme="dark"] .app-detail__visual,
+:root[data-theme="dark"] .gallery-group,
+:root[data-theme="dark"] .doc-card,
+:root[data-theme="dark"] .doc-card--live,
+:root[data-theme="dark"] .doc-card--mini,
+:root[data-theme="dark"] .kpi,
+:root[data-theme="dark"] .team-thumb,
+:root[data-theme="dark"] .fig-card,
+:root[data-theme="dark"] .person {
+  background: var(--surface-inset);
+  border-color: rgba(var(--sec-accent-rgb), 0.16);
+}
+:root[data-theme="dark"] .card--amber-frame .milestone--done {
+  background: var(--surface-inset) !important;
+  border-color: rgba(var(--amber-rgb), 0.30) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  :root[data-theme="dark"] .gateway-box:hover,
+  :root[data-theme="dark"] .flow-tile:hover,
+  :root[data-theme="dark"] .app-preview-card:hover,
+  :root[data-theme="dark"] .milestone--compact:hover,
+  :root[data-theme="dark"] .doc-card:hover,
+  :root[data-theme="dark"] .doc-card--live:hover,
+  :root[data-theme="dark"] .doc-card--mini:hover,
+  :root[data-theme="dark"] .kpi:hover,
+  :root[data-theme="dark"] .team-thumb:hover,
+  :root[data-theme="dark"] .fig-card:hover,
+  :root[data-theme="dark"] .person:hover {
+    background: var(--surface-hover) !important;
+    border-color: rgba(var(--sec-accent-rgb), 0.44) !important;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.44);
+  }
+}
+
+/* 6. Badges, Segmented Controls, Jump Pills, & Focus Rings */
+.badge--sky   { background: rgba(var(--sky-rgb), 0.10);    border-color: rgba(var(--sky-rgb), 0.30);    color: var(--sky-ink); }
+.badge--plum  { background: rgba(var(--plum-rgb), 0.10);   border-color: rgba(var(--plum-rgb), 0.30);   color: var(--plum-ink); }
+.badge--known { background: rgba(var(--cobalt-rgb), 0.10); border-color: rgba(var(--cobalt-rgb), 0.30); color: var(--cobalt-ink); }
+:root[data-theme="dark"] .badge--sky   { background: rgba(var(--sky-rgb), 0.16);    border-color: rgba(var(--sky-rgb), 0.34); }
+:root[data-theme="dark"] .badge--plum  { background: rgba(var(--plum-rgb), 0.16);   border-color: rgba(var(--plum-rgb), 0.34); }
+:root[data-theme="dark"] .badge--known { background: rgba(var(--cobalt-rgb), 0.16); border-color: rgba(var(--cobalt-rgb), 0.34); }
+
+.card--teal-frame .seg-btn.is-active,
+.card--teal-frame .seg-item input:checked + span {
+  background: rgba(var(--teal-rgb), 0.10);
+  border-color: rgba(var(--teal-rgb), 0.32);
+  color: var(--teal-ink);
+}
+:root[data-theme="dark"] .card--teal-frame .seg-btn.is-active,
+:root[data-theme="dark"] .card--teal-frame .seg-item input:checked + span {
+  background: rgba(var(--teal-rgb), 0.18);
+  border-color: rgba(var(--teal-rgb), 0.40);
+}
+
+.jump-pill:hover:not(.jump-pill--disabled) {
+  background: rgba(var(--sec-accent-rgb), 0.08);
+  border-color: rgba(var(--sec-accent-rgb), 0.42);
+  color: var(--sec-accent-ink);
+}
+:root[data-theme="dark"] .jump-pill:hover:not(.jump-pill--disabled) {
+  background: rgba(var(--sec-accent-rgb), 0.15);
+}
+
+.funnel-step--accent {
+  background: rgba(var(--indigo-rgb), 0.07);
+  border-color: rgba(var(--indigo-rgb), 0.30);
+}
+.family-item--current {
+  background: rgba(var(--teal-rgb), 0.07);
+  border-color: rgba(var(--teal-rgb), 0.30);
+}
+
+:root[data-theme="dark"] .btn--outline {
+  border-color: rgba(var(--sec-accent-rgb), 0.28);
+}
+:root[data-theme="dark"] .btn--outline:hover:not(:disabled) {
+  border-color: rgba(var(--sec-accent-rgb), 0.52);
+  background: rgba(var(--sec-accent-rgb), 0.10);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--sec-accent-ink);
+  box-shadow: 0 0 0 3px rgba(var(--sec-accent-rgb), 0.18);
+}
+
+/* 7. Video Scrubber Track & Fullscreen Dock (always dark #24272c) */
+.video-module__range::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    to right,
+    var(--cobalt) 0%,
+    var(--cobalt) var(--vm-pct, 0%),
+    rgba(var(--cobalt-rgb), 0.28) var(--vm-pct, 0%),
+    rgba(var(--cobalt-rgb), 0.28) var(--vm-buf, 0%),
+    var(--border-strong) var(--vm-buf, 0%),
+    var(--border-strong) 100%
+  );
+}
+.video-module__range::-moz-range-progress {
+  background: var(--cobalt);
+}
+.video-module__range::-webkit-slider-thumb,
+.video-module__range::-moz-range-thumb {
+  background: var(--cobalt-ink);
+}
+
 .video-module:fullscreen .vm-btn--play,
 .video-module:-webkit-full-screen .vm-btn--play {
-  background: #8dd3c8;
-  color: #000000 !important;
+  background: #3e6c67;
+  color: #ffffff !important;
   border: 0;
 }
 .video-module:fullscreen .vm-btn--play:hover:not(:disabled),
 .video-module:-webkit-full-screen .vm-btn--play:hover:not(:disabled) {
-  background: #a4ddd4;
-  color: #000000 !important;
+  background: #457d77;
+  color: #ffffff !important;
 }
 .video-module:fullscreen .vm-btn--icon,
 .video-module:-webkit-full-screen .vm-btn--icon {
@@ -9448,22 +9357,22 @@ textarea:focus {
 .video-module:-webkit-full-screen .video-module__range::-webkit-slider-runnable-track {
   background: linear-gradient(
     to right,
-    #8dd3c8 0%,
-    #8dd3c8 var(--vm-pct, 0%),
-    rgba(141, 211, 200, 0.30) var(--vm-pct, 0%),
-    rgba(141, 211, 200, 0.30) var(--vm-buf, 0%),
-    rgba(156, 163, 175, 0.28) var(--vm-buf, 0%),
-    rgba(156, 163, 175, 0.28) 100%
+    #3e6c67 0%,
+    #3e6c67 var(--vm-pct, 0%),
+    rgba(62, 108, 103, 0.34) var(--vm-pct, 0%),
+    rgba(62, 108, 103, 0.34) var(--vm-buf, 0%),
+    rgba(156, 163, 175, 0.26) var(--vm-buf, 0%),
+    rgba(156, 163, 175, 0.26) 100%
   );
 }
 .video-module:fullscreen .video-module__range::-moz-range-progress,
 .video-module:-webkit-full-screen .video-module__range::-moz-range-progress {
-  background: #8dd3c8;
+  background: #3e6c67;
 }
 .video-module:fullscreen .video-module__range::-webkit-slider-thumb,
 .video-module:-webkit-full-screen .video-module__range::-webkit-slider-thumb,
 .video-module:fullscreen .video-module__range::-moz-range-thumb,
 .video-module:-webkit-full-screen .video-module__range::-moz-range-thumb {
-  background: #a4ddd4;
+  background: #76aca5;
   border-color: #1f2227;
 }

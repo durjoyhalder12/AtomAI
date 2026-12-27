@@ -9,7 +9,7 @@
 }
 
 /* ================================================================
-   AtomAI v91 — Editorial Design System (VocabPulse v67 Parity)
+   AtomAI v94 — Editorial Design System (VocabPulse v67 Parity)
    Typography: Newsreader (editorial headings/brand/formulas)
              + Plus Jakarta Sans (UI/tables/tabular KPIs)
    Layout:     1040px single-column card-on-canvas with 2.5px
@@ -4827,18 +4827,18 @@ body.is-home .card--team-strip {
 #compositions .gateway-icon-tile,
 .card--teal-frame .gateway-icon-tile {
   background-color: var(--teal);
-  color: #ffffff;
-  box-shadow: 0 6px 15px rgba(var(--teal-rgb), 0.30);
+  color: #000000;
+  box-shadow: 0 4px 12px rgba(var(--teal-ink-rgb), 0.12);
 }
 :root[data-theme="dark"] #compositions .gateway-icon-tile,
 :root[data-theme="dark"] .card--teal-frame .gateway-icon-tile {
   background-color: var(--teal);
-  color: #090909;
-  box-shadow: 0 4px 14px rgba(var(--teal-rgb), 0.22);
+  color: #000000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.34);
 }
 #compositions .gateway-kicker,
 .card--teal-frame .gateway-kicker {
-  color: var(--teal);
+  color: var(--teal-ink);
 }
 .info-bar__icon--teal {
   color: var(--teal);
@@ -7883,78 +7883,78 @@ body.has-active-overlay > footer.footer {
   font-feature-settings: normal;
 }
 
-/* 2. Soft Pastel Section Palette (Light Mode — sampled from 7-band reference, v90)
-      Existing backgrounds and neutral inks/borders remain unchanged.
-      Solid buttons & icon tiles use the light pastel fills paired with deep
-      same-hue dark ink (--*-on); text/kickers/tabs on white cards use --*-ink. */
+/* 2. Exact Left-to-Right Set3 Swatch Palette (Light Mode, v93)
+      Existing backgrounds, neutral inks/borders, and v91 near-white card fills
+      remain unchanged. Solid buttons & icon tiles use exact swatch fills with
+      crisp black (#000000) icons/text; text/kickers/tabs use readable --*-ink. */
 :root {
-  --on-accent: #102845;
+  --on-accent: #000000;
   --tab-ink: #334155;
   --tab-ink-active: #0f172a;
 
-  /* Section 1: Home (Hero) — Soft Sky Blue (#a3c9f5) */
-  --cobalt: #a3c9f5;
-  --cobalt-hover: #86b7f0;
-  --cobalt-rgb: 163, 201, 245;
-  --cobalt-ink: #1b4f8c;
-  --cobalt-ink-rgb: 27, 79, 140;
-  --cobalt-on: #102845;
+  /* Section 1: Home (Hero) — Stripe 1: Soft Seafoam Teal (#8dd3c8) */
+  --cobalt: #8dd3c8;
+  --cobalt-hover: #72c6b9;
+  --cobalt-rgb: 141, 211, 200;
+  --cobalt-ink: #136358;
+  --cobalt-ink-rgb: 19, 99, 88;
+  --cobalt-on: #000000;
 
-  /* Section 2: Search Compositions — Soft Mint Green (#9ae097) */
-  --teal: #9ae097;
-  --teal-hover: #7ed47a;
-  --teal-rgb: 154, 224, 151;
-  --teal-ink: #1d6321;
-  --teal-ink-rgb: 29, 99, 33;
-  --teal-on: #0f3012;
+  /* Section 2: Search Compositions — Soft Meadow Green (#a1d99b, updated v94) */
+  --teal: #a1d99b;
+  --teal-hover: #86ce7e;
+  --teal-rgb: 161, 217, 155;
+  --teal-ink: #20611a;
+  --teal-ink-rgb: 32, 97, 26;
+  --teal-on: #000000;
 
-  /* Section 3: Workflow — Soft Lavender (#d7a6f7) */
-  --indigo: #d7a6f7;
-  --indigo-hover: #c789f3;
-  --indigo-rgb: 215, 166, 247;
-  --indigo-ink: #5f2a8a;
-  --indigo-ink-rgb: 95, 42, 138;
-  --indigo-on: #2a1240;
+  /* Section 3: Workflow — Stripe 3: Muted Lavender (#bebbda) */
+  --indigo: #bebbda;
+  --indigo-hover: #a8a4cc;
+  --indigo-rgb: 190, 187, 218;
+  --indigo-ink: #4b467a;
+  --indigo-ink-rgb: 75, 70, 122;
+  --indigo-on: #000000;
 
-  /* Section 4: Applications — Soft Peach Amber (#f9cc88) */
-  --emerald: #f9cc88;
-  --emerald-hover: #f5ba62;
-  --emerald-rgb: 249, 204, 136;
-  --emerald-ink: #824b08;
-  --emerald-ink-rgb: 130, 75, 8;
-  --emerald-on: #3b2204;
+  /* Section 4: Applications — Stripe 4: Warm Coral Salmon (#fb8071) */
+  --emerald: #fb8071;
+  --emerald-hover: #f96452;
+  --emerald-rgb: 251, 128, 113;
+  --emerald-ink: #962a1d;
+  --emerald-ink-rgb: 150, 42, 29;
+  --emerald-on: #000000;
 
-  /* Section 5: Vision — Soft Aqua Cyan (#8ad9de) */
-  --amber: #8ad9de;
-  --amber-hover: #6cccd2;
-  --amber-rgb: 138, 217, 222;
-  --amber-ink: #0c656c;
-  --amber-ink-rgb: 12, 101, 108;
-  --amber-on: #083034;
+  /* Section 5: Vision — Stripe 5: Dusty Steel Blue (#80b1d2) */
+  --amber: #80b1d2;
+  --amber-hover: #67a0c7;
+  --amber-rgb: 128, 177, 210;
+  --amber-ink: #1c547a;
+  --amber-ink-rgb: 28, 84, 122;
+  --amber-on: #000000;
 
-  /* Section 6: Documents — Soft Rose Coral (#f698aa) */
-  --sky: #f698aa;
-  --sky-hover: #f17990;
-  --sky-rgb: 246, 152, 170;
-  --sky-ink: #96263f;
-  --sky-ink-rgb: 150, 38, 63;
-  --sky-on: #420f1c;
+  /* Section 6: Documents — Stripe 6: Warm Apricot Orange (#fcb462) */
+  --sky: #fcb462;
+  --sky-hover: #faa23d;
+  --sky-rgb: 252, 180, 98;
+  --sky-ink: #874a05;
+  --sky-ink-rgb: 135, 74, 5;
+  --sky-on: #000000;
 
-  /* Section 7: Team — Soft Cool Slate (#c9d5e1) */
-  --plum: #c9d5e1;
-  --plum-hover: #b2c3d4;
-  --plum-rgb: 201, 213, 225;
-  --plum-ink: #384757;
-  --plum-ink-rgb: 56, 71, 87;
-  --plum-on: #18222e;
+  /* Section 7: Team — Stripe 7: Fresh Sage Lime (#b3de6a) */
+  --plum: #b3de6a;
+  --plum-hover: #9ed346;
+  --plum-rgb: 179, 222, 106;
+  --plum-ink: #3f630e;
+  --plum-ink-rgb: 63, 99, 14;
+  --plum-on: #000000;
 
   /* Harmonized semantic tones (readable on light pills) */
-  --ok: #1d6321;
-  --ok-rgb: 29, 99, 33;
-  --warn: #824b08;
-  --warn-rgb: 130, 75, 8;
-  --bad: #96263f;
-  --bad-rgb: 150, 38, 63;
+  --ok: #1f6b4e;
+  --ok-rgb: 31, 107, 78;
+  --warn: #874a05;
+  --warn-rgb: 135, 74, 5;
+  --bad: #962a1d;
+  --bad-rgb: 150, 42, 29;
 
   /* Default section-scoped accent variables */
   --sec-accent: var(--cobalt);
@@ -7965,76 +7965,77 @@ body.has-active-overlay > footer.footer {
   --sec-on-accent: var(--cobalt-on);
 }
 
-/* 3. Matching Soft Pastel Night Mode (v90 — gently toned to stay calm on dark)
-      Existing dark backgrounds remain unchanged. */
+/* 3. Exact Set3 Swatch Palette (Night Mode, v93)
+      Uses the exact same 7 swatch hexes on existing dark backgrounds with
+      black (#000000) icons/text inside solid pastel fills. */
 :root[data-theme="dark"] {
-  --on-accent: #0e2440;
+  --on-accent: #000000;
   --tab-ink: #c5cdd8;
   --tab-ink-active: #f1f5f9;
 
-  /* Section 1: Home (Hero) — Soft Sky Blue */
-  --cobalt: #9ec2eb;
-  --cobalt-hover: #b3d0f0;
-  --cobalt-rgb: 158, 194, 235;
-  --cobalt-ink: #9ec2eb;
-  --cobalt-ink-rgb: 158, 194, 235;
-  --cobalt-on: #0e2440;
+  /* Section 1: Home (Hero) — Stripe 1 (#8dd3c8) */
+  --cobalt: #8dd3c8;
+  --cobalt-hover: #a4ddd4;
+  --cobalt-rgb: 141, 211, 200;
+  --cobalt-ink: #8dd3c8;
+  --cobalt-ink-rgb: 141, 211, 200;
+  --cobalt-on: #000000;
 
-  /* Section 2: Search Compositions — Soft Mint Green */
-  --teal: #9ad997;
-  --teal-hover: #afe3ac;
-  --teal-rgb: 154, 217, 151;
-  --teal-ink: #9ad997;
-  --teal-ink-rgb: 154, 217, 151;
-  --teal-on: #0d2b10;
+  /* Section 2: Search Compositions — Soft Meadow Green (#a1d99b, updated v94) */
+  --teal: #a1d99b;
+  --teal-hover: #b7e4b2;
+  --teal-rgb: 161, 217, 155;
+  --teal-ink: #a1d99b;
+  --teal-ink-rgb: 161, 217, 155;
+  --teal-on: #000000;
 
-  /* Section 3: Workflow — Soft Lavender */
-  --indigo: #cfa5eb;
-  --indigo-hover: #dcbaef;
-  --indigo-rgb: 207, 165, 235;
-  --indigo-ink: #cfa5eb;
-  --indigo-ink-rgb: 207, 165, 235;
-  --indigo-on: #261038;
+  /* Section 3: Workflow — Stripe 3 (#bebbda) */
+  --indigo: #bebbda;
+  --indigo-hover: #cfcde5;
+  --indigo-rgb: 190, 187, 218;
+  --indigo-ink: #bebbda;
+  --indigo-ink-rgb: 190, 187, 218;
+  --indigo-on: #000000;
 
-  /* Section 4: Applications — Soft Peach Amber */
-  --emerald: #efc68b;
-  --emerald-hover: #f4d3a4;
-  --emerald-rgb: 239, 198, 139;
-  --emerald-ink: #efc68b;
-  --emerald-ink-rgb: 239, 198, 139;
-  --emerald-on: #361e04;
+  /* Section 4: Applications — Stripe 4 (#fb8071) */
+  --emerald: #fb8071;
+  --emerald-hover: #fc9c90;
+  --emerald-rgb: 251, 128, 113;
+  --emerald-ink: #fb8071;
+  --emerald-ink-rgb: 251, 128, 113;
+  --emerald-on: #000000;
 
-  /* Section 5: Vision — Soft Aqua Cyan */
-  --amber: #8ed1d6;
-  --amber-hover: #a4dce0;
-  --amber-rgb: 142, 209, 214;
-  --amber-ink: #8ed1d6;
-  --amber-ink-rgb: 142, 209, 214;
-  --amber-on: #072b2e;
+  /* Section 5: Vision — Stripe 5 (#80b1d2) */
+  --amber: #80b1d2;
+  --amber-hover: #9bc2dc;
+  --amber-rgb: 128, 177, 210;
+  --amber-ink: #80b1d2;
+  --amber-ink-rgb: 128, 177, 210;
+  --amber-on: #000000;
 
-  /* Section 6: Documents — Soft Rose Coral */
-  --sky: #eb9aa9;
-  --sky-hover: #f0b0bc;
-  --sky-rgb: 235, 154, 169;
-  --sky-ink: #eb9aa9;
-  --sky-ink-rgb: 235, 154, 169;
-  --sky-on: #3b0d19;
+  /* Section 6: Documents — Stripe 6 (#fcb462) */
+  --sky: #fcb462;
+  --sky-hover: #fdc686;
+  --sky-rgb: 252, 180, 98;
+  --sky-ink: #fcb462;
+  --sky-ink-rgb: 252, 180, 98;
+  --sky-on: #000000;
 
-  /* Section 7: Team — Soft Cool Slate */
-  --plum: #c5d0dc;
-  --plum-hover: #d4dde6;
-  --plum-rgb: 197, 208, 220;
-  --plum-ink: #c5d0dc;
-  --plum-ink-rgb: 197, 208, 220;
-  --plum-on: #151f29;
+  /* Section 7: Team — Stripe 7 (#b3de6a) */
+  --plum: #b3de6a;
+  --plum-hover: #c4e68a;
+  --plum-rgb: 179, 222, 106;
+  --plum-ink: #b3de6a;
+  --plum-ink-rgb: 179, 222, 106;
+  --plum-on: #000000;
 
-  /* Harmonized soft pastel semantic tones */
-  --ok: #9ad997;
-  --ok-rgb: 154, 217, 151;
-  --warn: #efc68b;
-  --warn-rgb: 239, 198, 139;
-  --bad: #eb9aa9;
-  --bad-rgb: 235, 154, 169;
+  /* Harmonized semantic tones */
+  --ok: #8dd3c8;
+  --ok-rgb: 141, 211, 200;
+  --warn: #fcb462;
+  --warn-rgb: 252, 180, 98;
+  --bad: #fb8071;
+  --bad-rgb: 251, 128, 113;
 
   --tab-bg: rgba(var(--cobalt-rgb), 0.16);
   --tab-bg-hover: rgba(var(--cobalt-rgb), 0.12);
@@ -9086,9 +9087,9 @@ body[data-active-nav="team"],         .card--plum-frame    { --sec-accent-ink-rg
   border-color: rgba(var(--cobalt-ink-rgb), 0.22);
 }
 :root[data-theme="dark"] .theme-toggle {
-  color: var(--emerald-ink);
-  background: rgba(var(--emerald-rgb), 0.14);
-  border-color: rgba(var(--emerald-rgb), 0.28);
+  color: var(--amber-ink);
+  background: rgba(var(--amber-rgb), 0.14);
+  border-color: rgba(var(--amber-rgb), 0.28);
 }
 
 /* 3. Outer Section Cards & Subtle Pastel Shading (Light Mode) */
@@ -9257,36 +9258,36 @@ body[data-active-nav="team"],         .card--plum-frame    { --sec-accent-ink-rg
 /* Fullscreen video dock (always sits on dark #24272c dock) */
 .video-module:fullscreen .vm-btn--play,
 .video-module:-webkit-full-screen .vm-btn--play {
-  background: #9ec2eb;
-  color: #0e2440;
+  background: #8dbad8;
+  color: #0b2233;
   border: 0;
 }
 .video-module:fullscreen .vm-btn--play:hover:not(:disabled),
 .video-module:-webkit-full-screen .vm-btn--play:hover:not(:disabled) {
-  background: #b3d0f0;
-  color: #0e2440;
+  background: #a4c8e0;
+  color: #0b2233;
 }
 .video-module:fullscreen .video-module__range::-webkit-slider-runnable-track,
 .video-module:-webkit-full-screen .video-module__range::-webkit-slider-runnable-track {
   background: linear-gradient(
     to right,
-    #9ec2eb 0%,
-    #9ec2eb var(--vm-pct, 0%),
-    rgba(158, 194, 235, 0.30) var(--vm-pct, 0%),
-    rgba(158, 194, 235, 0.30) var(--vm-buf, 0%),
+    #8dbad8 0%,
+    #8dbad8 var(--vm-pct, 0%),
+    rgba(141, 186, 216, 0.30) var(--vm-pct, 0%),
+    rgba(141, 186, 216, 0.30) var(--vm-buf, 0%),
     rgba(156, 163, 175, 0.28) var(--vm-buf, 0%),
     rgba(156, 163, 175, 0.28) 100%
   );
 }
 .video-module:fullscreen .video-module__range::-moz-range-progress,
 .video-module:-webkit-full-screen .video-module__range::-moz-range-progress {
-  background: #9ec2eb;
+  background: #8dbad8;
 }
 .video-module:fullscreen .video-module__range::-webkit-slider-thumb,
 .video-module:-webkit-full-screen .video-module__range::-webkit-slider-thumb,
 .video-module:fullscreen .video-module__range::-moz-range-thumb,
 .video-module:-webkit-full-screen .video-module__range::-moz-range-thumb {
-  background: #b3d0f0;
+  background: #a4c8e0;
   border-color: #1f2227;
 }
 
@@ -9317,4 +9318,152 @@ textarea:focus {
 :root[data-theme="dark"] .app-detail__visual,
 :root[data-theme="dark"] .gallery-group {
   background: var(--surface-inset);
+}
+
+
+/* ================================================================
+   AtomAI v93 Additions — Crisp Black Icons Across All Boxes,
+   Exact Set3 Stripe Order, & Visible Hairlines for Pale Yellow
+   ================================================================ */
+
+/* 1. Black icons & text inside ALL solid pastel boxes and buttons (Light & Dark) */
+#compositions .gateway-icon-tile,
+.card--teal-frame .gateway-icon-tile,
+.gateway-icon-tile,
+.box-head__icon,
+.gateway-badge,
+.doc-card__ico,
+.doc-reader__ico,
+.video-module__badge,
+.video-module__overlay-btn,
+.vm-btn--play,
+.vm-btn--play:hover:not(:disabled),
+.nav-tab.active .nav-tab__ico,
+.btn--cobalt,
+.btn--teal,
+.btn--indigo,
+.btn--emerald,
+.btn--amber,
+.btn--sky,
+.btn--plum,
+.btn--back,
+.btn--back:hover:not(:disabled),
+:root[data-theme="dark"] #compositions .gateway-icon-tile,
+:root[data-theme="dark"] .card--teal-frame .gateway-icon-tile,
+:root[data-theme="dark"] .gateway-icon-tile,
+:root[data-theme="dark"] .box-head__icon,
+:root[data-theme="dark"] .gateway-badge,
+:root[data-theme="dark"] .doc-card__ico,
+:root[data-theme="dark"] .doc-reader__ico,
+:root[data-theme="dark"] .video-module__badge,
+:root[data-theme="dark"] .video-module__overlay-btn,
+:root[data-theme="dark"] .vm-btn--play,
+:root[data-theme="dark"] .vm-btn--play:hover:not(:disabled),
+:root[data-theme="dark"] .btn--cobalt,
+:root[data-theme="dark"] .btn--teal,
+:root[data-theme="dark"] .btn--indigo,
+:root[data-theme="dark"] .btn--emerald,
+:root[data-theme="dark"] .btn--amber,
+:root[data-theme="dark"] .btn--sky,
+:root[data-theme="dark"] .btn--plum,
+:root[data-theme="dark"] .btn--back,
+:root[data-theme="dark"] .btn--back:hover:not(:disabled) {
+  color: #000000 !important;
+}
+
+/* Keep small video title badge filled with solid pastel in Dark Mode so black icon stays sharp */
+:root[data-theme="dark"] .video-module__badge {
+  background: var(--cobalt);
+  border-color: transparent;
+}
+.video-module__fallback-ico {
+  background: var(--cobalt);
+  color: #000000;
+}
+
+/* 2. Bare icons (no pastel box): crisp black in Light Mode, light ink in Dark Mode */
+.info-bar__icon,
+.info-bar__icon--teal,
+.info-bar__icon--emerald,
+.info-bar__icon--cobalt,
+.info-bar__icon--indigo,
+.info-bar__icon--ok,
+.info-bar__icon--warn,
+.btn--outline .btn__ico,
+.vm-btn--icon,
+.theme-toggle,
+.nav-tab__ico {
+  color: #000000;
+}
+.families-menu-btn svg circle {
+  fill: #000000;
+}
+
+:root[data-theme="dark"] .info-bar__icon,
+:root[data-theme="dark"] .info-bar__icon--teal,
+:root[data-theme="dark"] .info-bar__icon--emerald,
+:root[data-theme="dark"] .info-bar__icon--cobalt,
+:root[data-theme="dark"] .info-bar__icon--indigo,
+:root[data-theme="dark"] .info-bar__icon--ok,
+:root[data-theme="dark"] .info-bar__icon--warn,
+:root[data-theme="dark"] .btn--outline .btn__ico,
+:root[data-theme="dark"] .vm-btn--icon,
+:root[data-theme="dark"] .nav-tab:not(.active) .nav-tab__ico {
+  color: var(--ink);
+}
+:root[data-theme="dark"] .families-menu-btn svg circle {
+  fill: var(--ink);
+}
+
+/* Dark-mode theme-toggle sun uses warm apricot (#fcb462 = Stripe 6 / --sky) */
+:root[data-theme="dark"] .theme-toggle {
+  color: var(--sky-ink);
+  background: rgba(var(--sky-rgb), 0.16);
+  border-color: rgba(var(--sky-rgb), 0.30);
+}
+
+/* 3. Section 2 (#a1d99b Soft Meadow Green): keep kicker readable (standard v90/v91 borders apply) */
+#compositions .gateway-kicker,
+.card--teal-frame .gateway-kicker {
+  color: var(--teal-ink) !important;
+}
+
+/* 4. Fullscreen video dock (always dark #24272c) — Stripe 1 (#8dd3c8) + black play icon */
+.video-module:fullscreen .vm-btn--play,
+.video-module:-webkit-full-screen .vm-btn--play {
+  background: #8dd3c8;
+  color: #000000 !important;
+  border: 0;
+}
+.video-module:fullscreen .vm-btn--play:hover:not(:disabled),
+.video-module:-webkit-full-screen .vm-btn--play:hover:not(:disabled) {
+  background: #a4ddd4;
+  color: #000000 !important;
+}
+.video-module:fullscreen .vm-btn--icon,
+.video-module:-webkit-full-screen .vm-btn--icon {
+  color: #f3f4f6;
+}
+.video-module:fullscreen .video-module__range::-webkit-slider-runnable-track,
+.video-module:-webkit-full-screen .video-module__range::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    to right,
+    #8dd3c8 0%,
+    #8dd3c8 var(--vm-pct, 0%),
+    rgba(141, 211, 200, 0.30) var(--vm-pct, 0%),
+    rgba(141, 211, 200, 0.30) var(--vm-buf, 0%),
+    rgba(156, 163, 175, 0.28) var(--vm-buf, 0%),
+    rgba(156, 163, 175, 0.28) 100%
+  );
+}
+.video-module:fullscreen .video-module__range::-moz-range-progress,
+.video-module:-webkit-full-screen .video-module__range::-moz-range-progress {
+  background: #8dd3c8;
+}
+.video-module:fullscreen .video-module__range::-webkit-slider-thumb,
+.video-module:-webkit-full-screen .video-module__range::-webkit-slider-thumb,
+.video-module:fullscreen .video-module__range::-moz-range-thumb,
+.video-module:-webkit-full-screen .video-module__range::-moz-range-thumb {
+  background: #a4ddd4;
+  border-color: #1f2227;
 }

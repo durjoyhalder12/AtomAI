@@ -341,7 +341,7 @@
 
           <ul class="detail-list justify-text">
             <li><strong>Search by Formula:</strong> Performs exact <em>O</em>(1) in-memory indexed lookups using <em>A</em>, <em>A&#x2032;</em>, <em>B</em>, and <em>B&#x2032;</em> site elements. Ordering within a pair is ignored (Ag/Bi = Bi/Ag), while <em>A/A&#x2032;</em> and <em>B/B&#x2032;</em> sublattices remain strictly distinct.</li>
-            <li><strong>Search by Properties:</strong> Filters compounds by minimum and maximum band gap (eV), optional target application (<em>Photocatalyst</em> or <em>Solar Cell</em>), and independent <em>Known</em> / <em>Predicted</em> status toggles.</li>
+            <li><strong>Search by Properties:</strong> Filters compounds by minimum and maximum band gap (eV), target application (currently <em>Photocatalyst</em>; PEC water splitting and solar cell screening are still in progress), and <em>Known</em> / <em>Predicted</em> status toggles.</li>
             <li><strong>Server-Side Sorting &amp; Pagination:</strong> Sorts across the full matching slice by formula, DPO type, band gap, tolerance factor, octahedral factor (&mu;), stability, status, or confidence, streaming 25 rows per page for rapid response times and minimal memory overhead.</li>
             <li><strong>Detailed Compound Modal:</strong> Clicking any row opens a complete profile containing formatted oxidation-state ions, structural descriptors, confidence score, and the 12-column per-site ionic composition table.</li>
           </ul>
@@ -424,7 +424,7 @@
           </div>
 
           <ul class="detail-list justify-text">
-            <li><strong>Application-Driven Shortlisting:</strong> Isolates stable, high-confidence candidates with band gaps and conduction/valence band-edge (CBM/VBM) alignments suited for solar cells, photocatalysis, and photoelectrochemical (PEC) water splitting.</li>
+            <li><strong>Application-Driven Shortlisting:</strong> Currently isolates stable, high-confidence photocatalyst candidates with suitable band gaps and conduction/valence band-edge (CBM/VBM) alignments (with PEC water splitting and solar cell screening in progress).</li>
             <li><strong>First-Principles Validation:</strong> Directs follow-up computational studies (such as DFT structural relaxation, electronic band structure, density of states, and phonon/vibrational stability checks) toward top-ranked candidates first.</li>
             <li><strong>Experimental Synthesis Guidance:</strong> Prioritizes viable, charge-balanced chemistries with favorable geometric descriptors &mdash; such as Sr<sub>2</sub>NiWO<sub>6</sub> &mdash; to reduce trial-and-error time, reagent cost, and characterization overhead.</li>
             <li><strong>Continuous Expansion:</strong> As newly validated oxides are confirmed and upcoming material families (Double Perovskite Halides, MXenes, and MOFs) are integrated, <span class="brand-case">AtomAI</span> evolves into a broader multi-family discovery hub.</li>

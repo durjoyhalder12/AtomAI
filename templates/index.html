@@ -139,8 +139,8 @@
       <div class="gateway-grid">
         <a href="{{ url_for('compositions_formula') }}" class="gateway-box" data-expand-transition="Search by Formula" data-expand-sub="Preparing 4-site lookup workspace…" data-expand-accent="teal" data-return-section="compositions">
           <div class="gateway-box__head">
-            <span class="gateway-badge gateway-badge--teal" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.8 19.1 7.9v8.2L12 20.2 4.9 16.1V7.9L12 3.8Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" opacity="0.88"/><circle cx="12" cy="3.8" r="1.8" fill="currentColor"/><circle cx="19.1" cy="16.1" r="1.8" fill="currentColor"/><circle cx="4.9" cy="16.1" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="2.1" fill="currentColor"/></svg>
+            <span class="gateway-badge gateway-badge--img" aria-hidden="true">
+              {{ asset('search_formula', 'search', '') }}
             </span>
             <h4>Search by Formula</h4>
           </div>
@@ -154,13 +154,13 @@
 
         <a href="{{ url_for('compositions_properties') }}" class="gateway-box" data-expand-transition="Search by Properties" data-expand-sub="Loading band-gap screening filters…" data-expand-accent="teal" data-return-section="compositions">
           <div class="gateway-box__head">
-            <span class="gateway-badge gateway-badge--teal" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/><circle cx="8.8" cy="6.5" r="2.15" fill="currentColor"/><circle cx="15.5" cy="12" r="2.15" fill="currentColor"/><circle cx="10.5" cy="17.5" r="2.15" fill="currentColor"/></svg>
+            <span class="gateway-badge gateway-badge--img" aria-hidden="true">
+              {{ asset('search_properties', 'search', '') }}
             </span>
             <h4>Search by Properties</h4>
           </div>
           <p class="gateway-box__desc justify-text">
-            Screen compounds across the indexed catalog by target application, band-gap range, and material status.
+            Screen photocatalyst candidates across the indexed catalog by band-gap range and material status (PEC and solar cell screening in progress).
           </p>
           <div class="gateway-box__foot">
             <span class="btn btn--teal gateway-btn">Start Search &rarr;</span>
@@ -281,13 +281,15 @@
             <span class="badge badge--stable">Phase 01 &middot; Completed</span>
           </div>
           <h3>Proof of Concept</h3>
+          <p class="milestone__desc">Photocatalyst ML, band edges, and 2 lab-verified DPOs.</p>
         </a>
-        <a href="{{ url_for('vision_page') }}#milestone-2028" class="milestone milestone--compact" role="listitem" data-expand-transition="2028 · Multi-Family Expansion" data-expand-sub="Loading Phase 02 milestone details…" data-expand-accent="amber" data-return-section="vision">
+        <a href="{{ url_for('vision_page') }}#milestone-2028" class="milestone milestone--compact milestone--active" role="listitem" data-expand-transition="2028 · Multi-Family Expansion" data-expand-sub="Loading Phase 02 milestone details…" data-expand-accent="amber" data-return-section="vision">
           <div class="milestone__head-row">
             <span class="milestone__year">2028</span>
-            <span class="badge badge--muted">Phase 02</span>
+            <span class="badge badge--progress">Phase 02 &middot; Progressing</span>
           </div>
           <h3>Multi-Family Expansion</h3>
+          <p class="milestone__desc">New families and properties for PEC and solar cells.</p>
         </a>
         <a href="{{ url_for('vision_page') }}#milestone-2032" class="milestone milestone--compact" role="listitem" data-expand-transition="2032 · Closed-Loop Discovery" data-expand-sub="Loading Phase 03 milestone details…" data-expand-accent="amber" data-return-section="vision">
           <div class="milestone__head-row">
@@ -295,6 +297,7 @@
             <span class="badge badge--muted">Phase 03</span>
           </div>
           <h3>Closed-Loop Discovery</h3>
+          <p class="milestone__desc">Active-learning loops driving clean-energy prototypes.</p>
         </a>
         <a href="{{ url_for('vision_page') }}#milestone-2036" class="milestone milestone--compact" role="listitem" data-expand-transition="2036 · Global Deployment" data-expand-sub="Loading Phase 04 milestone details…" data-expand-accent="amber" data-return-section="vision">
           <div class="milestone__head-row">
@@ -302,6 +305,7 @@
             <span class="badge badge--muted">Phase 04</span>
           </div>
           <h3>Global Deployment</h3>
+          <p class="milestone__desc">Open APIs, AI synthesis planning, and global adoption.</p>
         </a>
       </div>
     </div>
@@ -397,6 +401,7 @@
           <span class="team-inline-header__divider" aria-hidden="true"></span>
           {{ asset('du_logo', 'du', 'University of Dhaka') }}
         </div>
+        <span class="team-inline-header__divider team-inline-header__divider--text" aria-hidden="true"></span>
         <div class="team-inline-header__stack">
           <h3 class="team-inline-header__lab">Materials Science Research Laboratory (MSRL)</h3>
           <p class="team-inline-header__dept">Department of Electrical and Electronic Engineering</p>

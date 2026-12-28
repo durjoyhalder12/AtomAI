@@ -1,4 +1,4 @@
-/* AtomAI v97 — Single-Flow Scrollspy, Gliding Tab Indicator, Animated Expand Transitions & Lightbox */
+/* AtomAI v101 — Single-Flow Scrollspy, Gliding Tab Indicator, Animated Expand Transitions & Lightbox */
 (function () {
   "use strict";
 
@@ -951,7 +951,7 @@
       const btns = groupEl ? Array.from(groupEl.querySelectorAll("[data-zoom-src]")) : [btn];
       const items = btns.map((b) => ({
         src: b.dataset.zoomSrc,
-        alt: b.querySelector("img")?.alt || "",
+        alt: b.dataset.zoomAlt || b.querySelector("img")?.alt || "",
         caption: b.dataset.zoomCaption || "",
       }));
       openLightbox(items, Math.max(0, btns.indexOf(btn)), btn);
@@ -1165,7 +1165,9 @@
       });
     }
 
-    form.querySelectorAll("input[data-el-input]").forEach((inputEl) => {
+    const elInputs = Array.from(form.querySelectorAll("input[data-el-input]"));
+
+    elInputs.forEach((inputEl, inputIdx) => {
       const field = inputEl.closest(".field") || inputEl.parentElement;
       const listEl = document.createElement("ul");
       listEl.className = "el-suggest";
@@ -1176,11 +1178,17 @@
       let matches = [];
       let activeIdx = -1;
 
-      function renderList() {
-        matches = getTop5Matches(inputEl.value);
+      function hideList() {
+        listEl.hidden = true;
         activeIdx = -1;
-        if (!matches.length) {
-          listEl.hidden = true;
+      }
+
+      function renderList() {
+        const val = inputEl.value.trim();
+        matches = getTop5Matches(val);
+        activeIdx = -1;
+        if (!matches.length || (matches.length === 1 && matches[0].toLowerCase() === val.toLowerCase())) {
+          hideList();
           listEl.innerHTML = "";
           return;
         }
@@ -1199,7 +1207,7 @@
       function pick(sym) {
         inputEl.value = sym;
         inputEl.classList.remove("is-invalid");
-        listEl.hidden = true;
+        hideList();
         inputEl.focus();
       }
 
@@ -1209,26 +1217,50 @@
         renderList();
       });
 
-      inputEl.addEventListener("change", () => normalizeElementInput(inputEl));
+      inputEl.addEventListener("change", () => {
+        normalizeElementInput(inputEl);
+        hideList();
+      });
+
       inputEl.addEventListener("focus", () => {
-        if (inputEl.value.trim()) renderList();
+        closeAllSuggests(listEl);
+        renderList();
+      });
+
+      inputEl.addEventListener("blur", () => {
+        hideList();
       });
 
       inputEl.addEventListener("keydown", (e) => {
-        if (listEl.hidden || !matches.length) return;
-        if (e.key === "ArrowDown") {
+        if (e.key === "ArrowDown" && !listEl.hidden && matches.length) {
           e.preventDefault();
           activeIdx = (activeIdx + 1) % matches.length;
           highlight(activeIdx);
-        } else if (e.key === "ArrowUp") {
+        } else if (e.key === "ArrowUp" && !listEl.hidden && matches.length) {
           e.preventDefault();
           activeIdx = (activeIdx - 1 + matches.length) % matches.length;
           highlight(activeIdx);
-        } else if (e.key === "Enter" && activeIdx >= 0) {
+        } else if (e.key === "Enter") {
+          if (!listEl.hidden && activeIdx >= 0 && matches[activeIdx]) {
+            e.preventDefault();
+            pick(matches[activeIdx]);
+            return;
+          }
+          closeAllSuggests(null);
+          if (inputEl.value.trim()) {
+            const nextEmpty =
+              elInputs.slice(inputIdx + 1).find((el) => !el.value.trim()) ||
+              elInputs.find((el) => !el.value.trim());
+            if (nextEmpty) {
+              e.preventDefault();
+              nextEmpty.focus();
+            }
+          }
+        } else if (e.key === "Tab") {
+          closeAllSuggests(null);
+        } else if (e.key === "Escape" && !listEl.hidden) {
           e.preventDefault();
-          pick(matches[activeIdx]);
-        } else if (e.key === "Escape") {
-          listEl.hidden = true;
+          hideList();
         }
       });
 
@@ -1242,11 +1274,12 @@
     });
 
     document.addEventListener("click", (e) => {
-      if (!form.contains(e.target)) closeAllSuggests(null);
+      if (!e.target.closest("#searchForm .field")) closeAllSuggests(null);
     });
 
     form.querySelectorAll("[data-fill-formula]").forEach((btn) => {
       btn.addEventListener("click", () => {
+        closeAllSuggests(null);
         const parts = btn.dataset.fillFormula.split(",");
         ["A", "Ap", "B", "Bp"].forEach((id, idx) => {
           const el = form.querySelector("#" + id);
@@ -1261,6 +1294,7 @@
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      closeAllSuggests(null);
 
       const requiredInputs = Array.from(form.querySelectorAll("input[required]"));
       const empty = requiredInputs.filter((i) => !i.value.trim());
@@ -1302,7 +1336,15 @@
         }
 
         if (!data.materials || !data.materials.length) {
-          resultsWrapper.innerHTML = `<div class="notice notice--error"><strong>No match found</strong><p class="justify-text">${escapeHtml(data.message || "No Double Perovskite Oxide found.")}</p></div>`;
+          const noticeType = data.notice_type === "error" ? "error" : "info";
+          const title =
+            data.title ||
+            (noticeType === "error" ? "Unable to search" : "This combination is not structurally feasible");
+          const msg =
+            data.message ||
+            "No valid AA\u2032BB\u2032O\u2086 double perovskite oxide is available for this cation arrangement. With these elements on the selected A/A\u2032 and B/B\u2032 sites, charge neutrality cannot be satisfied or the composition is not favorable for the double perovskite geometry.";
+          resultsWrapper.innerHTML = `<div class="notice notice--${noticeType}"><strong>${escapeHtml(title)}</strong><p class="justify-text">${escapeHtml(msg)}</p></div>`;
+          triggerResultFade(resultsWrapper);
           return;
         }
 
@@ -1356,13 +1398,16 @@
       totalPages: 1,
       hasMore: false,
       application: null,
+      min: null,
+      max: null,
+      statuses: ["Known"],
       materials: [],
       abortController: null,
     };
 
     function selectedApplication() {
-      const r = document.querySelector('#applicationChoice input[name="application"]:checked');
-      return r ? r.value : null;
+      const r = document.querySelector('#applicationChoice input[name="application"]:checked:not(:disabled)');
+      return r && r.value === "Photocatalyst" ? r.value : "Photocatalyst";
     }
 
     function activeStatuses() {
@@ -1373,8 +1418,14 @@
 
     function renderServerTable() {
       if (!queryState.materials.length) {
+        const statusText = (queryState.statuses && queryState.statuses.length)
+          ? queryState.statuses.join(" or ").toLowerCase() + " "
+          : "";
+        const rangeText = (queryState.min != null && queryState.max != null)
+          ? `between ${escapeHtml(String(queryState.min))} and ${escapeHtml(String(queryState.max))} eV`
+          : "in this band gap range";
         bgResultsWrapper.innerHTML =
-          '<div class="notice notice--empty"><strong>No matches</strong><p class="justify-text no-hyphen">Enter a band gap range above, or choose a quick preset to load matching compounds.</p></div>';
+          `<div class="notice notice--info"><strong>No matching compounds found</strong><p class="justify-text no-hyphen">No ${statusText}double perovskite oxides were found ${rangeText}. Try widening the band gap range, switching between Known and Predicted status, or clicking &ldquo;See Band Gap Distribution&rdquo; to inspect the indexed range.</p></div>`;
         return;
       }
 
@@ -1442,11 +1493,30 @@
     async function runBandGapSearch(targetPage = 1) {
       const min = parseFloat(bgMin.value);
       const max = parseFloat(bgMax.value);
-      bgMin.classList.toggle("is-invalid", Number.isNaN(min));
-      bgMax.classList.toggle("is-invalid", Number.isNaN(max));
-      if (Number.isNaN(min) || Number.isNaN(max)) {
+      const minMissing = !Number.isFinite(min);
+      const maxMissing = !Number.isFinite(max);
+      bgMin.classList.toggle("is-invalid", minMissing);
+      bgMax.classList.toggle("is-invalid", maxMissing);
+      if (minMissing || maxMissing) {
         bgResultsWrapper.innerHTML =
-          '<div class="notice notice--error"><strong>Missing values</strong><p class="justify-text">Please provide both a minimum and maximum band gap.</p></div>';
+          '<div class="notice notice--error"><strong>Missing band gap values</strong><p class="justify-text">Please provide both a valid minimum and maximum band gap (eV).</p></div>';
+        (minMissing ? bgMin : bgMax).focus();
+        return;
+      }
+      if (min < 0 || max < 0) {
+        bgMin.classList.toggle("is-invalid", min < 0);
+        bgMax.classList.toggle("is-invalid", max < 0);
+        bgResultsWrapper.innerHTML =
+          '<div class="notice notice--error"><strong>Invalid band gap range</strong><p class="justify-text">Band gap values cannot be negative. Enter values of 0 eV or greater.</p></div>';
+        (min < 0 ? bgMin : bgMax).focus();
+        return;
+      }
+      if (min > max) {
+        bgMin.classList.add("is-invalid");
+        bgMax.classList.add("is-invalid");
+        bgResultsWrapper.innerHTML =
+          '<div class="notice notice--error"><strong>Invalid band gap range</strong><p class="justify-text">The minimum band gap cannot be greater than the maximum band gap. Adjust the range and try again.</p></div>';
+        bgMin.focus();
         return;
       }
 
@@ -1457,7 +1527,7 @@
       bgSearchBtn.disabled = true;
       bgSearchBtn.textContent = "Searching\u2026";
       const loadStart = performance.now();
-      showSearchLoading(bgResultsWrapper, "Filtering compounds\u2026", "cobalt");
+      showSearchLoading(bgResultsWrapper, "Filtering compounds\u2026", "teal");
 
       try {
         const res = await fetch("/api/band-gap-search", {
@@ -1478,7 +1548,8 @@
         const data = await res.json();
         await waitMinDelay(loadStart);
         if (data.error) {
-          bgResultsWrapper.innerHTML = `<div class="notice notice--error"><strong>Search failed</strong><p class="justify-text">${escapeHtml(data.error)}</p></div>`;
+          const errTitle = data.title || "Search failed";
+          bgResultsWrapper.innerHTML = `<div class="notice notice--error"><strong>${escapeHtml(errTitle)}</strong><p class="justify-text">${escapeHtml(data.error)}</p></div>`;
           return;
         }
         queryState.materials = data.materials || [];
@@ -1487,6 +1558,9 @@
         queryState.page = data.page || 1;
         queryState.hasMore = Boolean(data.has_more);
         queryState.application = data.application || null;
+        queryState.min = data.min != null ? data.min : min;
+        queryState.max = data.max != null ? data.max : max;
+        queryState.statuses = Array.isArray(data.statuses) && data.statuses.length ? data.statuses : activeStatuses();
         queryState.sortKey = data.sortKey || queryState.sortKey;
         queryState.sortDir = data.sortDir || queryState.sortDir;
         renderServerTable();
@@ -1504,6 +1578,7 @@
     if (bgCard) {
       bgCard.querySelectorAll("[data-fill-bg]").forEach((btn) => {
         btn.addEventListener("click", () => {
+          if (btn.disabled || btn.classList.contains("jump-pill--disabled")) return;
           const [minVal, maxVal, appVal] = btn.dataset.fillBg.split(",");
           bgMin.value = minVal;
           bgMax.value = maxVal;
@@ -1518,8 +1593,23 @@
     }
 
     [bgMin, bgMax].forEach((el) => {
-      el.addEventListener("input", () => el.classList.remove("is-invalid"));
-      el.addEventListener("keydown", (e) => { if (e.key === "Enter") runBandGapSearch(1); });
+      el.addEventListener("input", () => {
+        bgMin.classList.remove("is-invalid");
+        bgMax.classList.remove("is-invalid");
+      });
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          if (el === bgMin && bgMin.value.trim() && !bgMax.value.trim()) {
+            bgMax.focus();
+          } else {
+            el.blur();
+            runBandGapSearch(1);
+          }
+        } else if (e.key === "Escape") {
+          el.blur();
+        }
+      });
     });
 
     if (bgStatusToggle) {

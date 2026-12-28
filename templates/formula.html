@@ -31,11 +31,11 @@
             <p class="site-group__title" id="aSitePairLabel">A-Site Pair</p>
             <div class="field">
               <label for="A">A Site</label>
-              <input id="A" data-el-input autocomplete="off" name="A" placeholder="e.g. Sr" value="{{ submitted.A or '' }}" required spellcheck="false">
+              <input id="A" data-el-input autocomplete="off" name="A" placeholder="e.g. La" value="{{ submitted.A or '' }}" required spellcheck="false">
             </div>
             <div class="field">
               <label for="Ap">A&#x2032; Site</label>
-              <input id="Ap" data-el-input autocomplete="off" name="Ap" placeholder="e.g. Sr" value="{{ submitted.Ap or '' }}" required spellcheck="false">
+              <input id="Ap" data-el-input autocomplete="off" name="Ap" placeholder="e.g. Rb" value="{{ submitted.Ap or '' }}" required spellcheck="false">
             </div>
           </div>
 
@@ -43,11 +43,11 @@
             <p class="site-group__title" id="bSitePairLabel">B-Site Pair</p>
             <div class="field">
               <label for="B">B Site</label>
-              <input id="B" data-el-input autocomplete="off" name="B" placeholder="e.g. Ni" value="{{ submitted.B or '' }}" required spellcheck="false">
+              <input id="B" data-el-input autocomplete="off" name="B" placeholder="e.g. Ta" value="{{ submitted.B or '' }}" required spellcheck="false">
             </div>
             <div class="field">
               <label for="Bp">B&#x2032; Site</label>
-              <input id="Bp" data-el-input autocomplete="off" name="Bp" placeholder="e.g. W" value="{{ submitted.Bp or '' }}" required spellcheck="false">
+              <input id="Bp" data-el-input autocomplete="off" name="Bp" placeholder="e.g. Er" value="{{ submitted.Bp or '' }}" required spellcheck="false">
             </div>
           </div>
         </div>
@@ -56,27 +56,26 @@
           <span class="example-row__label">Quick examples:</span>
           <button type="button" class="jump-pill" data-fill-formula="Sr,Sr,Ni,W">Sr<sub>2</sub>NiWO<sub>6</sub></button>
           <button type="button" class="jump-pill" data-fill-formula="Ba,Ba,Fe,Mo">Ba<sub>2</sub>FeMoO<sub>6</sub></button>
-          <button type="button" class="jump-pill" data-fill-formula="Ag,Bi,Nb,Ta">AgBiNbTaO<sub>6</sub></button>
-          <button type="button" class="jump-pill" data-fill-formula="La,Sr,Mn,Ni">LaSrMnNiO<sub>6</sub></button>
+          <button type="button" class="jump-pill" data-fill-formula="Na,Y,Mg,W">NaYMgWO<sub>6</sub></button>
         </div>
 
-        <div class="box-foot">
-          <p class="box-hint justify-text">Supports {{ total_elements }} candidate elements. Case is normalized automatically (e.g., <code>sr</code> &rarr; <code>Sr</code>).</p>
+        <div class="box-foot box-foot--actions">
+          <button type="button" class="btn btn--outline" id="supportedElementsBtn" data-zoom-src="{{ url_for('static', filename='supported_elements.png') }}?v={{ app_version }}" data-zoom-alt="Periodic table of 67 supported candidate elements" data-zoom-caption="67 supported candidate elements in AtomAI">
+            <svg class="btn__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            <span>See Supported Elements</span>
+          </button>
           <button type="submit" class="btn btn--teal" id="searchBtn">Find Formula</button>
         </div>
 
 
       </form>
 
-      <div id="resultsWrapper" class="results-area" aria-live="polite">
-        {% if message %}
-        <div class="notice notice--error">
-          <strong>No match found</strong>
+      <div id="resultsWrapper" class="results-area" aria-live="polite">{%- if message %}
+        <div class="notice notice--{{ notice_type or 'info' }}">
+          <strong>{{ message_title or 'Notice' }}</strong>
           <p class="justify-text">{{ message }}</p>
         </div>
-        {% endif %}
-
-        {% if materials %}
+        {%- endif -%}{%- if materials %}
           {% if materials|length > 1 %}
           <p class="match-count">{{ materials|length }} matching compounds found for this site combination.</p>
           {% endif %}
@@ -164,13 +163,7 @@
             </div>
           </article>
           {% endfor %}
-        {% else %}
-        <div class="notice notice--empty">
-          <strong>Ready to search</strong>
-          <p class="justify-text">Enter four cation elements above or click a quick example to inspect structural stability, band gap, and oxidation-state ionic properties.</p>
-        </div>
-        {% endif %}
-      </div>
+        {%- endif -%}</div>
     </div>
   </section>
   <div class="page-bottom-bar">

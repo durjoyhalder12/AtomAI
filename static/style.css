@@ -9,7 +9,7 @@
 }
 
 /* ================================================================
-   AtomAI v97 — Editorial Design System (VocabPulse v67 Parity)
+   AtomAI v101 — Editorial Design System (VocabPulse v67 Parity)
    Typography: Newsreader (editorial headings/brand/formulas)
              + Plus Jakarta Sans (UI/tables/tabular KPIs)
    Layout:     1040px single-column card-on-canvas with 2.5px
@@ -9375,4 +9375,432 @@ textarea:focus {
 .video-module:-webkit-full-screen .video-module__range::-moz-range-thumb {
   background: #76aca5;
   border-color: #1f2227;
+}
+
+
+/* ================================================================
+   AtomAI v98 Additions — Clean Search Action Bar, Empty Results
+   Collapse, Disabled Application Wrapper, Vision Card Subtitles,
+   & Evenly Spread Team Institution Strips (Home & /team)
+   ================================================================ */
+.results-area:empty {
+  display: none;
+  margin-top: 0;
+}
+.box-foot--actions {
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.btn-disabled-wrap {
+  position: relative;
+  display: inline-flex;
+  cursor: not-allowed;
+}
+.btn--disabled,
+.btn--disabled:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Vision compact roadmap cards: balanced 2-line descriptions & top alignment */
+.milestone--compact {
+  justify-content: flex-start;
+}
+.milestone--compact .milestone__desc {
+  margin: 7px 0 0;
+  font-family: var(--sans);
+  font-size: clamp(11.5px, 0.96vw, 12.8px);
+  line-height: 1.46;
+  color: var(--ink-soft);
+  text-align: left !important;
+  hyphens: none !important;
+  -webkit-hyphens: none !important;
+  word-break: normal !important;
+}
+.milestone--compact .milestone__desc sub {
+  font-size: 0.72em;
+  line-height: 0;
+  vertical-align: baseline;
+  position: relative;
+  bottom: -0.22em;
+}
+
+/* Phase 02 "Progressing" badge (warm amber --warn, distinct from green Completed) */
+.badge--progress {
+  color: var(--warn);
+  border-color: rgba(var(--warn-rgb), 0.38);
+  background: rgba(var(--warn-rgb), 0.10);
+}
+:root[data-theme="dark"] .badge--progress {
+  color: var(--warn);
+  border-color: rgba(var(--warn-rgb), 0.36);
+  background: rgba(var(--warn-rgb), 0.16);
+}
+
+/* Ensure "2028" + "PHASE 02 · PROGRESSING" fits cleanly on 1021-1140px laptops */
+@media (min-width: 1021px) and (max-width: 1140px) {
+  .milestone--compact {
+    padding: 16px 13px 18px;
+  }
+  .milestone--compact .badge {
+    font-size: 7.8px;
+    letter-spacing: 0.02em;
+    padding: 3px 5.5px;
+  }
+}
+@media (max-width: 1020px) {
+  .milestone--compact .milestone__desc {
+    font-size: 13px;
+    margin-top: 6px;
+  }
+}
+@media (max-width: 540px) {
+  .milestone--compact .milestone__desc {
+    font-size: 12.5px;
+    margin-top: 4px;
+  }
+}
+
+/* Team Institution Header — Evenly Spread 3-Element Layout (Home & /team) */
+.team-inline-header--organized {
+  justify-content: center;
+  align-items: center;
+  gap: clamp(20px, 2.8vw, 36px);
+  padding: 6px 0 26px;
+}
+.team-inline-header__logos--lg {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 2.8vw, 36px);
+}
+.team-inline-header__logos--lg .lab-logo {
+  height: 64px;
+  max-width: 196px;
+  width: auto;
+  margin-right: 0;
+}
+.team-inline-header__logos--lg .asset--du {
+  height: 62px;
+  width: auto;
+}
+.team-inline-header__divider {
+  width: 1px;
+  height: 54px;
+  background: var(--border-strong);
+  flex-shrink: 0;
+}
+.team-inline-header__stack {
+  gap: 4px;
+}
+
+/* Match balanced spread on /team internal Institution card */
+.team-strip {
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 28px;
+}
+.team-strip__info {
+  align-items: center;
+  gap: clamp(18px, 2.2vw, 28px);
+  min-width: 0;
+}
+.team-strip__logos {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.2vw, 28px);
+  flex-shrink: 0;
+}
+.team-strip__logos .lab-logo {
+  height: 62px;
+  max-width: 192px;
+  width: auto;
+}
+.team-strip__logos .asset--du {
+  height: 60px;
+  width: auto;
+}
+.team-strip__divider {
+  height: 52px;
+}
+.team-strip__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+@media (max-width: 1080px) {
+  .team-inline-header--organized,
+  .team-inline-header__logos--lg {
+    gap: 22px;
+  }
+  .team-strip__info,
+  .team-strip__logos {
+    gap: 18px;
+  }
+}
+
+@media (max-width: 820px) {
+  .team-inline-header--organized {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 4px 0 20px;
+  }
+  .team-inline-header__divider--text,
+  .team-strip__divider--text {
+    display: none;
+  }
+  .team-strip__info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  .team-inline-header__logos--lg,
+  .team-strip__logos {
+    gap: 14px;
+    flex-wrap: nowrap;
+  }
+  .team-inline-header__logos--lg .lab-logo,
+  .team-strip__logos .lab-logo {
+    max-width: 148px;
+    height: 44px;
+    width: auto;
+  }
+  .team-inline-header__logos--lg .asset--du,
+  .team-strip__logos .asset--du {
+    height: 46px;
+    width: auto;
+  }
+  .team-inline-header__divider,
+  .team-strip__divider {
+    height: 36px;
+  }
+}
+
+
+/* ================================================================
+   AtomAI v100 Additions — Dual-Theme Icon Pack (icons/light & dark)
+   Uses exact 512x512 transparent PNGs with built-in margins (~62%
+   glyph height) and hand-tuned dark-mode variants for all 13 icons.
+   ================================================================ */
+
+/* 1. Dual-theme PNG swap (matches .lab-logo--light / --dark) */
+.asset--dark {
+  display: none;
+}
+:root[data-theme="dark"] .asset--light {
+  display: none;
+}
+:root[data-theme="dark"] .asset--dark {
+  display: block;
+}
+.model-viewer.is-ready > .asset {
+  display: none !important;
+}
+
+/* 2. Center every 512x512 PNG icon (overrides legacy left-center) */
+img.asset--stat,
+img.asset--flow,
+img.asset--stage,
+img.asset--search,
+img.asset--app {
+  object-fit: contain;
+  object-position: center;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+/* 3. Hero KPI Metric Icons (56x56 desktop; 46x46 mobile) */
+img.asset--stat {
+  width: 56px;
+  height: 56px;
+  padding: 1px;
+  border-radius: 13px;
+  background: #ffffff;
+  border: 1px solid rgba(var(--cobalt-rgb), 0.16);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  margin: 0 auto 10px;
+  transition: transform 0.22s var(--ease), border-color 0.22s var(--ease);
+}
+:root[data-theme="dark"] img.asset--stat {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(var(--cobalt-rgb), 0.26);
+  box-shadow: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .kpi:hover img.asset--stat {
+    transform: scale(1.04);
+    border-color: rgba(var(--cobalt-rgb), 0.36);
+  }
+}
+
+/* 4. Search Mode Gateway Badges (50x50 desktop; 44x44 mobile) */
+.gateway-badge--img {
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border-radius: 12px;
+  background: #ffffff !important;
+  background-image: none !important;
+  border: 1px solid rgba(var(--teal-rgb), 0.22) !important;
+  box-shadow: 0 2px 6px rgba(var(--teal-rgb), 0.08) !important;
+  overflow: hidden;
+  transition: transform 0.22s var(--ease), border-color 0.22s var(--ease);
+}
+.gateway-badge--img img.asset--search {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  background: transparent;
+}
+:root[data-theme="dark"] .gateway-badge--img {
+  background: rgba(var(--teal-rgb), 0.12) !important;
+  border-color: rgba(var(--teal-rgb), 0.30) !important;
+  box-shadow: none !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  .gateway-box:hover .gateway-badge--img {
+    transform: scale(1.04);
+    border-color: rgba(var(--teal-rgb), 0.44) !important;
+  }
+}
+
+/* 5. Workflow Tile Icons on Home (60x60 desktop; 50x50 mobile) */
+.flow-tile img.asset--flow,
+img.asset--flow {
+  width: 60px;
+  height: 60px;
+  padding: 1px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(var(--indigo-rgb), 0.18);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  margin-bottom: 14px;
+  transition: transform 0.22s var(--ease), border-color 0.22s var(--ease);
+}
+:root[data-theme="dark"] .flow-tile img.asset--flow,
+:root[data-theme="dark"] img.asset--flow {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(var(--indigo-rgb), 0.26);
+  box-shadow: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .flow-tile:hover img.asset--flow {
+    transform: scale(1.04);
+    border-color: rgba(var(--indigo-rgb), 0.38);
+  }
+}
+
+/* 6. Workflow Stage Header Icons on /discovery (54x54 desktop; 46x46 mobile) */
+img.asset--stage {
+  width: 54px;
+  height: 54px;
+  padding: 1px;
+  border-radius: 13px;
+  background: #ffffff;
+  border: 1px solid rgba(var(--indigo-rgb), 0.18);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+:root[data-theme="dark"] img.asset--stage {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(var(--indigo-rgb), 0.26);
+  box-shadow: none;
+}
+
+/* 7. Application Fallback Illustrations inside .model-viewer */
+img.asset--app {
+  width: 124px;
+  height: 124px;
+  max-height: 124px;
+  padding-top: 4px;
+  margin: 0 auto;
+}
+.model-viewer--detail > img.asset--app {
+  width: 152px;
+  height: 152px;
+  max-height: 152px;
+  padding-top: 6px;
+}
+
+/* 8. Mobile Responsive Proportions (<= 640px) */
+@media (max-width: 640px) {
+  .kpi img.asset--stat,
+  img.asset--stat {
+    width: 46px;
+    height: 46px;
+    max-height: 46px;
+    padding: 0;
+    border-radius: 11px;
+    margin-bottom: 6px;
+  }
+  .gateway-badge--img {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 10px;
+  }
+  .flow-tile img.asset--flow,
+  img.asset--flow {
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    border-radius: 12px;
+    margin-bottom: 10px;
+  }
+  img.asset--stage {
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border-radius: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  img.asset--stat,
+  .gateway-badge--img,
+  img.asset--flow {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+
+/* ================================================================
+   AtomAI v101 Additions — Calm Scientific Notice, Search Autocomplete
+   Highlight Alignment, & Action Button Icon Gap
+   ================================================================ */
+.notice--info {
+  border-color: rgba(var(--sec-accent-rgb), 0.28);
+  border-left: 3px solid var(--sec-accent);
+  background: rgba(var(--sec-accent-rgb), 0.05);
+}
+:root[data-theme="dark"] .notice--info {
+  border-color: rgba(var(--sec-accent-rgb), 0.30);
+  border-left-color: var(--sec-accent);
+  background: rgba(var(--sec-accent-rgb), 0.10);
+}
+:root[data-theme="dark"] .notice--error {
+  border-color: rgba(var(--bad-rgb), 0.38);
+  border-left-color: var(--bad);
+  background: rgba(var(--bad-rgb), 0.10);
+}
+.el-suggest__item:hover,
+.el-suggest__item.is-active {
+  background: rgba(var(--teal-rgb), 0.10);
+  color: var(--teal-ink);
+}
+:root[data-theme="dark"] .el-suggest__item:hover,
+:root[data-theme="dark"] .el-suggest__item.is-active {
+  background: rgba(var(--teal-rgb), 0.18);
+  color: var(--teal-ink);
+}
+.box-foot--actions .btn {
+  gap: 8px;
 }

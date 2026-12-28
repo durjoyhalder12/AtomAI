@@ -10,7 +10,7 @@
       <span class="segment-tag segment-tag--teal">Property Screening</span>
       <h1 class="section-outer-title">Search by Properties</h1>
       <p class="section-outer-lede justify-text no-hyphen">
-        Filter <strong>{{ total_materials }}</strong> double perovskite oxides by predicted or literature PBE band gap (eV), target application, and material status. Select any result to open its full composition card.
+        Filter <strong>{{ total_materials }}</strong> double perovskite oxides for photocatalyst screening by predicted or literature PBE band gap (eV) and material status. PEC water splitting and solar cell screening are currently in progress. Select any result to open its full composition card.
       </p>
     </div>
 
@@ -30,11 +30,11 @@
           <span class="option-row__label" id="applicationLabel">Target Application</span>
           <div class="seg-track seg-track--radio" id="applicationChoice" role="radiogroup" aria-labelledby="applicationLabel">
             <label class="seg-item">
-              <input type="radio" name="application" value="Photocatalyst" {% if preset_app != 'PEC Water Splitting' %}checked{% endif %}>
+              <input type="radio" name="application" value="Photocatalyst" checked>
               <span>Photocatalyst</span>
             </label>
-            <label class="seg-item">
-              <input type="radio" name="application" value="PEC Water Splitting" {% if preset_app == 'PEC Water Splitting' %}checked{% endif %}>
+            <label class="seg-item seg-item--disabled" aria-disabled="true" data-tooltip="Still in progress" title="Still in progress">
+              <input type="radio" name="application" value="PEC Water Splitting" disabled>
               <span>PEC Water Splitting</span>
             </label>
             <label class="seg-item seg-item--disabled" aria-disabled="true" data-tooltip="Still in progress" title="Still in progress">
@@ -47,11 +47,11 @@
         <div class="filters">
           <div class="field">
             <label for="bgMin">Minimum Band Gap (eV)</label>
-            <input type="number" step="0.0001" id="bgMin" placeholder="e.g. 0.5" value="{{ preset_min }}" inputmode="decimal">
+            <input type="number" min="0" step="0.0001" id="bgMin" autocomplete="off" placeholder="e.g. 0.5" value="{{ preset_min }}" inputmode="decimal">
           </div>
           <div class="field">
             <label for="bgMax">Maximum Band Gap (eV)</label>
-            <input type="number" step="0.0001" id="bgMax" placeholder="e.g. 2.5" value="{{ preset_max }}" inputmode="decimal">
+            <input type="number" min="0" step="0.0001" id="bgMax" autocomplete="off" placeholder="e.g. 2.5" value="{{ preset_max }}" inputmode="decimal">
           </div>
           <div class="field">
             <span class="group-label" id="statusLabel">Material Status</span>
@@ -65,22 +65,20 @@
         <div class="example-row" aria-label="Quick band-gap presets">
           <span class="example-row__label">Quick presets:</span>
           <button type="button" class="jump-pill" data-fill-bg="1.8,2.8,Photocatalyst">Visible Photocatalyst (1.8&ndash;2.8 eV)</button>
-          <button type="button" class="jump-pill" data-fill-bg="1.23,2.5,PEC Water Splitting">PEC Water Splitting (1.23&ndash;2.5 eV)</button>
+          <button type="button" class="jump-pill jump-pill--disabled" disabled aria-disabled="true" data-tooltip="Still in progress" title="Still in progress">PEC Water Splitting (1.23&ndash;2.5 eV)</button>
           <button type="button" class="jump-pill jump-pill--disabled" disabled aria-disabled="true" data-tooltip="Still in progress" title="Still in progress">Solar Cell (1.0&ndash;1.6 eV)</button>
         </div>
 
-        <div class="box-foot box-foot--end">
-          <p class="box-hint justify-text no-hyphen">Note: Values are PBE-level DFT band gaps, which typically underestimate experimental optical gaps.</p>
+        <div class="box-foot box-foot--actions">
+          <button type="button" class="btn btn--outline" id="bandGapDistBtn" data-zoom-src="{{ url_for('static', filename='bandgap_distribution.png') }}?v={{ app_version }}" data-zoom-alt="Distribution of predicted band gaps (n = 15,523)" data-zoom-caption="Distribution of predicted band gaps (n = 15,523)">
+            <svg class="btn__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="7" width="3" height="11"/><rect x="17" y="10" width="3" height="8"/></svg>
+            <span>See Band Gap Distribution</span>
+          </button>
           <button type="button" class="btn btn--teal" id="bgSearchBtn">Search Compounds</button>
         </div>
       </div>
 
-      <div class="results-area" id="bgResultsWrapper" aria-live="polite">
-        <div class="notice notice--empty">
-          <strong>No results yet</strong>
-          <p class="justify-text no-hyphen">Enter a band gap range above, or choose a quick preset to load matching compounds.</p>
-        </div>
-      </div>
+      <div class="results-area" id="bgResultsWrapper" aria-live="polite"></div>
     </div>
   </section>
 

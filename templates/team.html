@@ -101,9 +101,11 @@
         <div class="team-strip__logos">
           <img class="lab-logo lab-logo--light" src="{{ url_for('static', filename='msrl-logo-light.png') }}?v={{ app_version }}" alt="MSRL — Materials Science Research Laboratory">
           <img class="lab-logo lab-logo--dark" src="{{ url_for('static', filename='msrl-logo-dark.png') }}?v={{ app_version }}" alt="MSRL — Materials Science Research Laboratory">
+          <span class="team-inline-header__divider team-strip__divider" aria-hidden="true"></span>
           {{ asset('du_logo', 'du', 'University of Dhaka') }}
         </div>
-        <div>
+        <span class="team-inline-header__divider team-strip__divider team-strip__divider--text" aria-hidden="true"></span>
+        <div class="team-strip__text">
           <p class="eyebrow">Institution</p>
           <h3>Materials Science Research Laboratory (MSRL)</h3>
           <p class="team-strip__sub">Department of Electrical and Electronic Engineering,<br>University of Dhaka, Dhaka-1000, Bangladesh.</p>

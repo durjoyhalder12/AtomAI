@@ -1,5 +1,5 @@
 """
-AtomAI — DPO Explorer (v97 — PythonAnywhere Editorial Edition)
+AtomAI — DPO Explorer (v101 — PythonAnywhere Editorial Edition)
 ==============================================================
 Flask web application for the AtomAI double-perovskite-oxide search engine,
 combining the v51/v52 Cloudflare server-side pagination/sorting API and
@@ -17,14 +17,13 @@ import mimetypes
 import os
 import re
 from collections import defaultdict
-from functools import lru_cache
 from pathlib import Path
 
 import pandas as pd
 from flask import Flask, Response, abort, jsonify, redirect, render_template, request, url_for
 from markupsafe import Markup, escape
 
-APP_VERSION = "v97"
+APP_VERSION = "v101"
 GLB_VERSION = "4"
 
 # Ensure 3D .glb models always get the proper glTF binary MIME type
@@ -152,6 +151,7 @@ dpo_df.drop(columns=["A_site_key", "B_site_key"], inplace=True)
 
 elements_index = elements_df.set_index("Atom_Key").to_dict(orient="index")
 element_symbols = sorted(elements_df["Element"].dropna().unique())
+element_symbol_set = set(element_symbols)
 total_unique_elements = int(elements_df["Element"].nunique())
 
 known_count = int((dpo_df["Material_Status"] == "Known").sum())
@@ -191,7 +191,7 @@ def to_number(value, default=None):
         value = float(value)
     except (TypeError, ValueError):
         return default
-    return default if value != value else value
+    return default if not math.isfinite(value) else value
 
 
 def format_oxidation_state(raw: str) -> str:
@@ -274,54 +274,46 @@ app.jinja_env.filters["sci"] = sci_number
 
 
 # ----------------------------------------------------------------------
-# Custom PNG assets (cached in memory to avoid repeated disk scans on NFS)
+# Static PNG assets (direct paths; dual-theme icons swap light/ & dark/)
 # ----------------------------------------------------------------------
 
-ASSET_SLOTS = {
-    "stat_elements": ("Elements supported", "Elements Supported"),
-    "stat_known": ("Previously known DPOs", "Previously known", "Known DPOs"),
-    "stat_predicted": ("Predicted DPOs", "Predicted"),
-    "stat_accuracy": ("ML Prediction Accuracy", "ML accuracy", "Prediction accuracy"),
-    "flow_predict": ("AI-Based Property Prediction", "AI Based Property Prediction"),
-    "flow_database": ("Curated Materials Database", "Curated Database"),
-    "flow_search": ("Interactive Search Platform", "Interactive Search"),
-    "flow_discovery": ("New Materials Discovery", "New Material Discovery"),
-    "app_solar": ("Solar Cell Materials", "Solar Cell"),
-    "app_photo": ("Photocatalysts", "Photocatalyst"),
-    "app_pec": ("PEC Water Splitting Materials", "PEC Water Splitting", "PEC"),
-    "du_logo": ("DU",),
-    "supervisor_photo": (
-        "Supervisor",
-        "Imtiaz Ahmed",
-        "Dr Imtiaz Ahmed",
-        "Imtiaz",
-        "Principal Investigator",
-        "PI",
-    ),
+ICON_SLOTS = {
+    "stat_elements": "metrics/elements-supported.png",
+    "stat_known": "metrics/previously-known-dpos.png",
+    "stat_predicted": "metrics/predicted-dpos.png",
+    "stat_accuracy": "metrics/ml-prediction-accuracy.png",
+    "flow_predict": "workflow/01-ai-property-prediction.png",
+    "flow_database": "workflow/02-curated-materials-database.png",
+    "flow_search": "workflow/03-interactive-search-platform.png",
+    "flow_discovery": "workflow/04-new-materials-discovery.png",
+    "search_formula": "search-modes/search-by-formula.png",
+    "search_properties": "search-modes/search-by-properties.png",
+    "app_photo": "applications/photocatalyst-materials.png",
+    "app_pec": "applications/pec-water-splitting-materials.png",
+    "app_solar": "applications/solar-cell-materials.png",
+}
+
+STATIC_SLOTS = {
+    "du_logo": "DU.png",
+    "supervisor_photo": "Supervisor.png",
 }
 
 
-def _norm(name: str) -> str:
-    return re.sub(r"[^a-z0-9]", "", name.lower())
-
-
-@lru_cache(maxsize=64)
-def _find_asset(aliases: tuple):
-    wanted = {_norm(a) for a in aliases}
-    for folder in (BASE_DIR / "static" / "icons", BASE_DIR / "static"):
-        if not folder.is_dir():
-            continue
-        for f in sorted(folder.iterdir()):
-            if f.suffix.lower() == ".png" and _norm(f.stem) in wanted:
-                return f.relative_to(BASE_DIR / "static").as_posix()
-    return None
-
-
 def asset(slot: str, kind: str, alt: str = "") -> Markup:
-    path = _find_asset(ASSET_SLOTS.get(slot, (slot,)))
-    if path:
+    icon_rel = ICON_SLOTS.get(slot)
+    if icon_rel:
+        light_url = url_for("static", filename=f"icons/light/{icon_rel}")
+        dark_url = url_for("static", filename=f"icons/dark/{icon_rel}")
         return Markup(
-            f'<img class="asset asset--{kind}" src="{url_for("static", filename=path)}?v={APP_VERSION}" '
+            f'<img class="asset asset--{kind} asset--light" src="{light_url}?v={APP_VERSION}" '
+            f'alt="{escape(alt)}">'
+            f'<img class="asset asset--{kind} asset--dark" src="{dark_url}?v={APP_VERSION}" '
+            f'alt="" aria-hidden="true">'
+        )
+    static_rel = STATIC_SLOTS.get(slot)
+    if static_rel:
+        return Markup(
+            f'<img class="asset asset--{kind}" src="{url_for("static", filename=static_rel)}?v={APP_VERSION}" '
             f'alt="{escape(alt)}">'
         )
     return Markup(f'<span class="asset asset--{kind} asset--blank" role="presentation"></span>')
@@ -393,20 +385,48 @@ def query_formula(A: str, Ap: str, B: str, Bp: str):
     )
     submitted = {"A": A, "Ap": Ap, "B": B, "Bp": Bp}
     if not all([A, Ap, B, Bp]):
-        return None, "Please provide all four site elements (A, A\u2032, B, B\u2032).", submitted
+        return (
+            None,
+            "Please provide all four site elements (A, A\u2032, B, B\u2032).",
+            submitted,
+            "Missing elements",
+            "error",
+        )
+
+    unsupported = [sym for sym in dict.fromkeys((A, Ap, B, Bp)) if sym not in element_symbol_set]
+    if unsupported:
+        title = "Unsupported element" if len(unsupported) == 1 else "Unsupported elements"
+        verb = "is" if len(unsupported) == 1 else "are"
+        return (
+            None,
+            f"{', '.join(unsupported)} {verb} not among the {total_unique_elements} supported "
+            "cation elements in AtomAI. Click \"See Supported Elements\" to view valid A- and B-site options.",
+            submitted,
+            title,
+            "error",
+        )
 
     a_key = tuple(sorted([A, Ap]))
     b_key = tuple(sorted([B, Bp]))
     positions = dpo_index.get((a_key, b_key))
     if not positions:
+        swap_hint = (
+            " Note: swapping the A/A\u2032 and B/B\u2032 site pairs matches a compound in the database."
+            if dpo_index.get((b_key, a_key))
+            else ""
+        )
         return (
             None,
-            "No Double Perovskite Oxide was found for this combination "
-            "in the current AtomAI database. Try another set of elements.",
+            "No valid AA\u2032BB\u2032O\u2086 double perovskite oxide is available for this cation arrangement. "
+            "With these elements on the selected A/A\u2032 and B/B\u2032 sites, charge neutrality cannot be "
+            "satisfied or the composition is not favorable for the double perovskite geometry "
+            "(tolerance and octahedral factors)." + swap_hint,
             submitted,
+            "This combination is not structurally feasible",
+            "info",
         )
     materials = [build_material_dict(dpo_df.iloc[pos].to_dict()) for pos in positions]
-    return materials, None, submitted
+    return materials, None, submitted, None, None
 
 
 def filter_by_band_gap_paginated(
@@ -570,20 +590,22 @@ def health():
 @app.route("/api/formula-search", methods=["POST"])
 def formula_search_api():
     data = request.get_json(silent=True) or request.form
-    materials, message, submitted = query_formula(
+    materials, message, submitted, message_title, notice_type = query_formula(
         data.get("A", ""),
         data.get("Ap", ""),
         data.get("B", ""),
         data.get("Bp", ""),
     )
     if message:
-        status_code = 400 if not all(submitted.values()) else 200
+        status_code = 400 if notice_type == "error" else 200
         return (
             jsonify(
                 {
                     "materials": [],
                     "total_matches": 0,
+                    "title": message_title,
                     "message": message,
+                    "notice_type": notice_type,
                     "submitted": submitted,
                 }
             ),
@@ -602,7 +624,7 @@ def formula_search_api():
 @app.route("/", methods=["GET", "POST"])
 def home():
     if request.method == "POST":
-        materials, message, submitted = query_formula(
+        materials, message, submitted, message_title, notice_type = query_formula(
             request.form.get("A", ""),
             request.form.get("Ap", ""),
             request.form.get("B", ""),
@@ -615,6 +637,8 @@ def home():
             elements=element_symbols,
             materials=materials,
             message=message,
+            message_title=message_title,
+            notice_type=notice_type,
             submitted=submitted,
         )
     return render_template(
@@ -634,17 +658,19 @@ def compositions_gateway():
 def compositions_formula():
     materials = None
     message = None
+    message_title = None
+    notice_type = None
     submitted = {}
 
     if request.method == "POST":
-        materials, message, submitted = query_formula(
+        materials, message, submitted, message_title, notice_type = query_formula(
             request.form.get("A", ""),
             request.form.get("Ap", ""),
             request.form.get("B", ""),
             request.form.get("Bp", ""),
         )
     elif any(request.args.get(k) for k in ("A", "Ap", "B", "Bp")):
-        materials, message, submitted = query_formula(
+        materials, message, submitted, message_title, notice_type = query_formula(
             request.args.get("A", ""),
             request.args.get("Ap", ""),
             request.args.get("B", ""),
@@ -658,17 +684,22 @@ def compositions_formula():
         elements=element_symbols,
         materials=materials,
         message=message,
+        message_title=message_title,
+        notice_type=notice_type,
         submitted=submitted,
     )
 
 
 @app.route("/compositions/properties", methods=["GET"])
 def compositions_properties():
-    preset_app = request.args.get("app", "")
-    if preset_app not in ("Photocatalyst", "PEC Water Splitting"):
-        preset_app = "Photocatalyst"
-    preset_min = request.args.get("min", "").strip()
-    preset_max = request.args.get("max", "").strip()
+    raw_app = request.args.get("app", "").strip()
+    preset_app = "Photocatalyst"
+    if raw_app and raw_app != "Photocatalyst":
+        preset_min = ""
+        preset_max = ""
+    else:
+        preset_min = request.args.get("min", "").strip()
+        preset_max = request.args.get("max", "").strip()
     return render_template(
         "properties.html",
         active_nav="compositions",
@@ -849,9 +880,7 @@ def band_gap_search():
     valid_statuses = {"Known", "Predicted"}
     statuses = [s for s in statuses if s in valid_statuses]
 
-    application = data.get("application")
-    if application not in ("Photocatalyst", "PEC Water Splitting"):
-        application = None
+    application = "Photocatalyst"
 
     try:
         page = max(1, int(data.get("page", 1)))
@@ -869,9 +898,20 @@ def band_gap_search():
     sort_dir = "desc" if str(data.get("sortDir", "asc")).lower() == "desc" else "asc"
 
     if min_v is None or max_v is None:
-        return jsonify({"error": "Please provide a valid minimum and maximum band gap."}), 400
+        return jsonify({
+            "title": "Missing band gap values",
+            "error": "Please provide both a valid minimum and maximum band gap (eV).",
+        }), 400
+    if min_v < 0 or max_v < 0:
+        return jsonify({
+            "title": "Invalid band gap range",
+            "error": "Band gap values cannot be negative. Enter values of 0 eV or greater.",
+        }), 400
     if min_v > max_v:
-        min_v, max_v = max_v, min_v
+        return jsonify({
+            "title": "Invalid band gap range",
+            "error": "The minimum band gap cannot be greater than the maximum band gap. Adjust the range and try again.",
+        }), 400
 
     result = filter_by_band_gap_paginated(
         min_v,
